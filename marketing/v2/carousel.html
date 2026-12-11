@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Nigahban — carousel</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<div id="board">
+  <canvas id="gl" width="1080" height="1350"></canvas>
+  <div id="scrim"></div>
+  <div id="head">
+    <span class="l"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M1.6 12C4.2 7.2 7.9 4.8 12 4.8s7.8 2.4 10.4 7.2c-2.6 4.8-6.3 7.2-10.4 7.2S4.2 16.8 1.6 12Z" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="#fff"/></svg></span>NIGAHBAN</span>
+    <span class="n" id="pager">01 / 08</span>
+  </div>
+  <div id="body"></div>
+  <div id="mascot2"><img src="mascot/point-right.webp" alt=""></div>
+  <div id="foot2">
+    <span><b>Dr Uzair Ahmad, R.Ph.</b> &middot; @dr.uzair.m.ahmad</span>
+    <span class="swipe" id="swipe">SWIPE &rsaquo;</span>
+  </div>
+</div>
+
+<script type="module">
+import { makeWorld } from './world.js';
+
+/* =====================================================================
+   Eight boards, one argument, the same stage as the films behind them.
+
+   Each board names a formation and a camera, so the 3D field continues
+   from card to card the way it continues from cut to cut in the reels —
+   the reader swipes through one world, not eight backgrounds.
+   ===================================================================== */
+const BOARDS = [
+  {
+    form: 'iris', cam: { p: [0, -.05, 5.2], l: [0, .25, 0], fov: 44 }, lit: .88, hot: .22,
+    html: `<div class="eyebrow">Diabetic retinopathy</div>
+      <h1>You will <em>not</em> feel your eyes going blind.</h1>
+      <p class="lede">34 million Pakistanis are inside that window right now, and most of them have no idea the clock is running.</p>`,
+  },
+  {
+    form: 'iris', cam: { p: [1.4, .2, 3.4], l: [0, 0, 0], fov: 44 }, lit: .5, hot: .05,
+    html: `<div class="eyebrow">Why it wins</div>
+      <h1 class="sm">Painless through every stage where treatment still works.</h1>
+      <div class="stage-strip">
+        <div class="sbox on"><div class="t">Mild</div><div class="d">treatable</div></div>
+        <div class="sbox on"><div class="t">Moderate</div><div class="d">treatable</div></div>
+        <div class="sbox on"><div class="t">Severe</div><div class="d">treatable</div></div>
+        <div class="sbox"><div class="t">Prolif.</div><div class="d">symptoms start</div></div>
+      </div>
+      <p class="lede">By the time a patient notices anything, the part you could have saved is already gone.</p>`,
+  },
+  {
+    form: 'crowd', cam: { p: [-4.6, 6.4, 7.4], l: [0, -.4, 0], fov: 40 }, lit: 1, hot: .3,
+    html: `<div class="eyebrow">The country</div>
+      <h1 class="sm">Pakistan has the highest diabetes rate <b>on earth</b>.</h1>
+      <div class="stats">
+        <div class="stat"><div class="f">34<small>m</small></div><div class="c">adults living with diabetes</div></div>
+        <div class="stat"><div class="f">7<small>/10</small></div><div class="c">never had their eyes checked</div></div>
+        <div class="stat"><div class="f">15<small>/m</small></div><div class="c">eye specialists per million</div></div>
+      </div>`,
+  },
+  {
+    form: 'corridor', cam: { p: [0, -.5, 7.0], l: [0, -.8, -16], fov: 56 }, lit: .035, hot: 0,
+    html: `<div class="eyebrow">The arithmetic</div>
+      <h1 class="sm">Screening that needs a clinic cannot reach 34 million people.</h1>
+      <p class="lede">One specialist for every 67,000 people with diabetes. No amount of goodwill fixes arithmetic — the <b>place</b> has to change.</p>`,
+  },
+  {
+    form: 'iris', cam: { p: [-1.8, .1, 4.4], l: [0, .1, 0], fov: 44 }, lit: .95, hot: .55,
+    html: `<div class="eyebrow">The part that is already done</div>
+      <h1 class="sm">We solved the model in <b>2016</b>.</h1>
+      <p class="lede"><b>90% sensitivity</b> for referable diabetic retinopathy, Gulshan et al., JAMA 2016. A decade on, almost nobody in Karachi gets screened.</p>
+      <p class="lede">The model was never the bottleneck.</p>`,
+  },
+  {
+    form: 'shell', cam: { p: [.6, -.3, 6.6], l: [0, -.6, 0], fov: 42 }, lit: .08, hot: 0,
+    html: `<div class="eyebrow">What a camp actually does</div>
+      <h1 class="sm">You get photographed. Handed a slip. Sent home.</h1>
+      <div class="rows">
+        <div class="row"><span class="k">Grade</span><span class="v">2 &middot; moderate</span></div>
+        <div class="row"><span class="k">What now</span><span class="v miss">&mdash;</span></div>
+        <div class="row"><span class="k">Who calls you</span><span class="v miss">&mdash;</span></div>
+      </div>
+      <p class="lede">Nobody in Pakistan has published how many of those people reach a doctor. The camps count photographs. Nobody counts arrivals.</p>`,
+  },
+  {
+    form: 'shell', cam: { p: [1.6, -.2, 5.8], l: [.2, -.5, 0], fov: 42 }, lit: .5, hot: .25,
+    mascot: true,
+    html: `<div class="eyebrow">So I built the rest</div>
+      <h1 class="sm">One photo at the pharmacy counter. Then the plan.</h1>
+      <div class="rows">
+        <div class="row"><span class="k">Clinic</span><span class="v">Civil Hospital <span class="n">4.1 km</span></span></div>
+        <div class="row"><span class="k">Cost</span><span class="v">Rs 0 <span class="n">free slot</span></span></div>
+        <div class="row"><span class="k">We call you</span><span class="v">Day 10 <span class="n">in Urdu</span></span></div>
+      </div>
+      <p class="lede"><b>No internet. 17 MB. Half a second.</b> The whole model lives on the phone, so it works in a shop with no signal.</p>`,
+  },
+  {
+    cta: true,
+    form: 'spiral', cam: { p: [0, .3, 10.4], l: [0, 0, 0], fov: 46 }, lit: .7, hot: .4,
+    html: `<div class="wordmark">NIGAHBAN</div>
+      <div class="ur" lang="ur">نگہبان</div>
+      <p class="lede" style="margin:10px auto 0">Offline diabetic retinopathy screening, built for the counter people already walk into.</p>
+      <div class="pill">Comment EYES</div>
+      <div class="cred">Built solo by <b>Dr Uzair Ahmad, R.Ph.</b><br>HealthaCon 2027 &middot; PharmEvo &times; Technology Park &amp; Incubation Center, ICCBS<br>uzair-portfolio-murex.vercel.app</div>`,
+  },
+];
+
+const board = document.getElementById('board');
+const world = makeWorld(document.getElementById('gl'), {
+  w: 1080, h: 1350,
+  retina: 'img/retina-disc.png',
+  cam: [{ t: 0, p: [0, 0, 5], l: [0, 0, 0], fov: 44 }],
+  forms: [{ t: 0, f: 'iris' }],
+  lit: () => 1, hot: () => 0, cubeScale: () => 1,
+});
+
+window.CARDS = BOARDS.length;
+window.renderCard = function (i) {
+  const b = BOARDS[i];
+  document.getElementById('body').innerHTML = b.html;
+  document.getElementById('pager').textContent =
+    `${String(i + 1).padStart(2, '0')} / ${String(BOARDS.length).padStart(2, '0')}`;
+  document.getElementById('swipe').style.display = i === BOARDS.length - 1 ? 'none' : 'flex';
+  board.className = (b.cta ? 'cta ' : '') + (b.mascot ? 'has-mascot' : '');
+
+  // drive the shared stage straight, with no timeline in the way
+  world.spec = null;
+  const S = world;
+  S.cam.position.set(...b.cam.p);
+  S.cam.lookAt(...b.cam.l);
+  S.cam.fov = b.cam.fov; S.cam.updateProjectionMatrix();
+  S.phone.visible = false; S.counter.visible = false;
+  S.card.visible = false; S.retina.visible = false; S.scanBar.visible = false;
+  S.warm.intensity = 0;
+  S.paint(b.form, b.lit, b.hot, i * 1.7);
+};
+
+window.__ready = true;
+window.renderCard(0);
+</script>
+</body></html>

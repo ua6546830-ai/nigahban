@@ -1,0 +1,697 @@
+{
+ "voice": "am_michael",
+ "sr": 24000,
+ "total": 39.1568,
+ "lines": [
+  {
+   "i": 0,
+   "text": "We solved diabetic blindness in 2016.",
+   "t0": 0.0,
+   "t1": 3.0368,
+   "words": [
+    {
+     "w": "We",
+     "t0": 0.0,
+     "t1": 0.1284,
+     "punch": false
+    },
+    {
+     "w": "solved",
+     "t0": 0.1284,
+     "t1": 0.5659,
+     "punch": false
+    },
+    {
+     "w": "diabetic",
+     "t0": 0.5659,
+     "t1": 1.2159,
+     "punch": false
+    },
+    {
+     "w": "blindness",
+     "t0": 1.2159,
+     "t1": 1.9159,
+     "punch": true
+    },
+    {
+     "w": "in",
+     "t0": 1.9159,
+     "t1": 2.0534,
+     "punch": false
+    },
+    {
+     "w": "2016",
+     "t0": 2.0534,
+     "t1": 3.0368,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "People here are still going blind.",
+   "t0": 3.5568,
+   "t1": 5.4311,
+   "words": [
+    {
+     "w": "People",
+     "t0": 3.5568,
+     "t1": 3.8473,
+     "punch": false
+    },
+    {
+     "w": "here",
+     "t0": 3.8473,
+     "t1": 4.0723,
+     "punch": false
+    },
+    {
+     "w": "are",
+     "t0": 4.0723,
+     "t1": 4.1723,
+     "punch": false
+    },
+    {
+     "w": "still",
+     "t0": 4.1723,
+     "t1": 4.4723,
+     "punch": false
+    },
+    {
+     "w": "going",
+     "t0": 4.4723,
+     "t1": 4.8223,
+     "punch": false
+    },
+    {
+     "w": "blind",
+     "t0": 4.8223,
+     "t1": 5.4311,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Google's model hit 90 percent sensitivity that year. In JAMA.",
+   "t0": 6.0111,
+   "t1": 10.6657,
+   "words": [
+    {
+     "w": "Google's",
+     "t0": 6.0152,
+     "t1": 6.4277,
+     "punch": false
+    },
+    {
+     "w": "model",
+     "t0": 6.4277,
+     "t1": 6.8152,
+     "punch": false
+    },
+    {
+     "w": "hit",
+     "t0": 6.8152,
+     "t1": 7.0527,
+     "punch": false
+    },
+    {
+     "w": "90",
+     "t0": 7.0527,
+     "t1": 7.4402,
+     "punch": false
+    },
+    {
+     "w": "percent",
+     "t0": 7.4402,
+     "t1": 7.7902,
+     "punch": false
+    },
+    {
+     "w": "sensitivity",
+     "t0": 7.7902,
+     "t1": 8.4152,
+     "punch": false
+    },
+    {
+     "w": "that",
+     "t0": 8.4152,
+     "t1": 8.6527,
+     "punch": false
+    },
+    {
+     "w": "year",
+     "t0": 8.6527,
+     "t1": 9.2402,
+     "punch": false
+    },
+    {
+     "w": "In",
+     "t0": 9.3652,
+     "t1": 9.5777,
+     "punch": false
+    },
+    {
+     "w": "JAMA",
+     "t0": 9.5777,
+     "t1": 10.6657,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "A decade on, nobody in Karachi gets screened.",
+   "t0": 10.9257,
+   "t1": 13.9486,
+   "words": [
+    {
+     "w": "A",
+     "t0": 10.9257,
+     "t1": 10.9925,
+     "punch": false
+    },
+    {
+     "w": "decade",
+     "t0": 10.9925,
+     "t1": 11.4425,
+     "punch": false
+    },
+    {
+     "w": "on",
+     "t0": 11.4425,
+     "t1": 11.8425,
+     "punch": false
+    },
+    {
+     "w": "nobody",
+     "t0": 11.955,
+     "t1": 12.43,
+     "punch": false
+    },
+    {
+     "w": "in",
+     "t0": 12.43,
+     "t1": 12.5675,
+     "punch": false
+    },
+    {
+     "w": "Karachi",
+     "t0": 12.5675,
+     "t1": 13.0675,
+     "punch": false
+    },
+    {
+     "w": "gets",
+     "t0": 13.0675,
+     "t1": 13.2925,
+     "punch": false
+    },
+    {
+     "w": "screened",
+     "t0": 13.2925,
+     "t1": 13.9486,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "The model was never the bottleneck.",
+   "t0": 14.2486,
+   "t1": 16.3736,
+   "words": [
+    {
+     "w": "The",
+     "t0": 14.2486,
+     "t1": 14.3212,
+     "punch": false
+    },
+    {
+     "w": "model",
+     "t0": 14.3212,
+     "t1": 14.7462,
+     "punch": false
+    },
+    {
+     "w": "was",
+     "t0": 14.7462,
+     "t1": 15.1087,
+     "punch": false
+    },
+    {
+     "w": "never",
+     "t0": 15.1087,
+     "t1": 15.4962,
+     "punch": true
+    },
+    {
+     "w": "the",
+     "t0": 15.4962,
+     "t1": 15.6337,
+     "punch": false
+    },
+    {
+     "w": "bottleneck",
+     "t0": 15.6337,
+     "t1": 16.3736,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Watch a screening camp.",
+   "t0": 16.9136,
+   "t1": 18.256,
+   "words": [
+    {
+     "w": "Watch",
+     "t0": 16.9328,
+     "t1": 17.1952,
+     "punch": false
+    },
+    {
+     "w": "a",
+     "t0": 17.1952,
+     "t1": 17.2577,
+     "punch": false
+    },
+    {
+     "w": "screening",
+     "t0": 17.2577,
+     "t1": 17.7202,
+     "punch": false
+    },
+    {
+     "w": "camp",
+     "t0": 17.7202,
+     "t1": 18.256,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "You get photographed. Handed a paper slip. Sent home.",
+   "t0": 18.596,
+   "t1": 21.7664,
+   "words": [
+    {
+     "w": "You",
+     "t0": 18.596,
+     "t1": 18.688,
+     "punch": false
+    },
+    {
+     "w": "get",
+     "t0": 18.688,
+     "t1": 18.888,
+     "punch": false
+    },
+    {
+     "w": "photographed",
+     "t0": 18.888,
+     "t1": 19.638,
+     "punch": false
+    },
+    {
+     "w": "Handed",
+     "t0": 19.713,
+     "t1": 20.0505,
+     "punch": false
+    },
+    {
+     "w": "a",
+     "t0": 20.0505,
+     "t1": 20.113,
+     "punch": false
+    },
+    {
+     "w": "paper",
+     "t0": 20.113,
+     "t1": 20.5255,
+     "punch": false
+    },
+    {
+     "w": "slip",
+     "t0": 20.5255,
+     "t1": 20.888,
+     "punch": false
+    },
+    {
+     "w": "Sent",
+     "t0": 20.9755,
+     "t1": 21.263,
+     "punch": false
+    },
+    {
+     "w": "home",
+     "t0": 21.263,
+     "t1": 21.7664,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "That is where it ends.",
+   "t0": 22.0064,
+   "t1": 23.2627,
+   "words": [
+    {
+     "w": "That",
+     "t0": 22.0116,
+     "t1": 22.1866,
+     "punch": false
+    },
+    {
+     "w": "is",
+     "t0": 22.1866,
+     "t1": 22.3366,
+     "punch": false
+    },
+    {
+     "w": "where",
+     "t0": 22.3366,
+     "t1": 22.5366,
+     "punch": false
+    },
+    {
+     "w": "it",
+     "t0": 22.5366,
+     "t1": 22.6741,
+     "punch": false
+    },
+    {
+     "w": "ends",
+     "t0": 22.6741,
+     "t1": 23.2627,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "Nobody in Pakistan has published how many of those people reach a doctor.",
+   "t0": 23.7227,
+   "t1": 28.1857,
+   "words": [
+    {
+     "w": "Nobody",
+     "t0": 23.7458,
+     "t1": 24.2958,
+     "punch": false
+    },
+    {
+     "w": "in",
+     "t0": 24.2958,
+     "t1": 24.4458,
+     "punch": false
+    },
+    {
+     "w": "Pakistan",
+     "t0": 24.4458,
+     "t1": 25.3458,
+     "punch": false
+    },
+    {
+     "w": "has",
+     "t0": 25.3458,
+     "t1": 25.5583,
+     "punch": false
+    },
+    {
+     "w": "published",
+     "t0": 25.5583,
+     "t1": 26.1333,
+     "punch": false
+    },
+    {
+     "w": "how",
+     "t0": 26.1333,
+     "t1": 26.3708,
+     "punch": false
+    },
+    {
+     "w": "many",
+     "t0": 26.3708,
+     "t1": 26.5833,
+     "punch": false
+    },
+    {
+     "w": "of",
+     "t0": 26.5833,
+     "t1": 26.6708,
+     "punch": false
+    },
+    {
+     "w": "those",
+     "t0": 26.6708,
+     "t1": 26.9208,
+     "punch": false
+    },
+    {
+     "w": "people",
+     "t0": 26.9208,
+     "t1": 27.2958,
+     "punch": false
+    },
+    {
+     "w": "reach",
+     "t0": 27.2958,
+     "t1": 27.5333,
+     "punch": false
+    },
+    {
+     "w": "a",
+     "t0": 27.5333,
+     "t1": 27.6208,
+     "punch": false
+    },
+    {
+     "w": "doctor",
+     "t0": 27.6208,
+     "t1": 28.1857,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "So I built the part after the number.",
+   "t0": 28.4857,
+   "t1": 30.4238,
+   "words": [
+    {
+     "w": "So",
+     "t0": 28.5186,
+     "t1": 28.6061,
+     "punch": false
+    },
+    {
+     "w": "I",
+     "t0": 28.6061,
+     "t1": 28.7561,
+     "punch": false
+    },
+    {
+     "w": "built",
+     "t0": 28.7561,
+     "t1": 29.0686,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 29.0686,
+     "t1": 29.1811,
+     "punch": false
+    },
+    {
+     "w": "part",
+     "t0": 29.1811,
+     "t1": 29.5561,
+     "punch": false
+    },
+    {
+     "w": "after",
+     "t0": 29.5561,
+     "t1": 29.8311,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 29.8311,
+     "t1": 29.9186,
+     "punch": false
+    },
+    {
+     "w": "number",
+     "t0": 29.9186,
+     "t1": 30.4238,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "It names the clinic, prices the visit, calls you on day 10.",
+   "t0": 30.7238,
+   "t1": 34.3612,
+   "words": [
+    {
+     "w": "It",
+     "t0": 30.7238,
+     "t1": 30.8132,
+     "punch": false
+    },
+    {
+     "w": "names",
+     "t0": 30.8132,
+     "t1": 31.1007,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 31.1007,
+     "t1": 31.2132,
+     "punch": false
+    },
+    {
+     "w": "clinic",
+     "t0": 31.2132,
+     "t1": 31.6132,
+     "punch": false
+    },
+    {
+     "w": "prices",
+     "t0": 31.6882,
+     "t1": 32.1382,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 32.1382,
+     "t1": 32.2382,
+     "punch": false
+    },
+    {
+     "w": "visit",
+     "t0": 32.2382,
+     "t1": 32.7382,
+     "punch": false
+    },
+    {
+     "w": "calls",
+     "t0": 32.8507,
+     "t1": 33.2382,
+     "punch": false
+    },
+    {
+     "w": "you",
+     "t0": 33.2382,
+     "t1": 33.3882,
+     "punch": false
+    },
+    {
+     "w": "on",
+     "t0": 33.3882,
+     "t1": 33.6007,
+     "punch": false
+    },
+    {
+     "w": "day",
+     "t0": 33.6007,
+     "t1": 33.9007,
+     "punch": false
+    },
+    {
+     "w": "10",
+     "t0": 33.9007,
+     "t1": 34.3612,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "We did not solve blindness in 2016. We stopped at the number.",
+   "t0": 34.8812,
+   "t1": 39.1568,
+   "words": [
+    {
+     "w": "We",
+     "t0": 34.8812,
+     "t1": 34.9393,
+     "punch": false
+    },
+    {
+     "w": "did",
+     "t0": 34.9393,
+     "t1": 35.0768,
+     "punch": false
+    },
+    {
+     "w": "not",
+     "t0": 35.0768,
+     "t1": 35.3518,
+     "punch": false
+    },
+    {
+     "w": "solve",
+     "t0": 35.3518,
+     "t1": 35.7643,
+     "punch": false
+    },
+    {
+     "w": "blindness",
+     "t0": 35.7643,
+     "t1": 36.4268,
+     "punch": true
+    },
+    {
+     "w": "in",
+     "t0": 36.4268,
+     "t1": 36.5518,
+     "punch": false
+    },
+    {
+     "w": "2016",
+     "t0": 36.5518,
+     "t1": 37.8268,
+     "punch": true
+    },
+    {
+     "w": "We",
+     "t0": 37.9518,
+     "t1": 38.1143,
+     "punch": false
+    },
+    {
+     "w": "stopped",
+     "t0": 38.1143,
+     "t1": 38.4893,
+     "punch": false
+    },
+    {
+     "w": "at",
+     "t0": 38.4893,
+     "t1": 38.5768,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 38.5768,
+     "t1": 38.6768,
+     "punch": false
+    },
+    {
+     "w": "number",
+     "t0": 38.6768,
+     "t1": 39.1568,
+     "punch": true
+    }
+   ]
+  }
+ ]
+}

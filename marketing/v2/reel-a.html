@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Nigahban — reel A — Your eyes will not warn you</title>
+<link rel="stylesheet" href="type.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="veil"></div>
+
+  <div id="ticks"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+  <div id="chip"><span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M1.6 12C4.2 7.2 7.9 4.8 12 4.8s7.8 2.4 10.4 7.2c-2.6 4.8-6.3 7.2-10.4 7.2S4.2 16.8 1.6 12Z" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="#fff"/></svg></span>NIGAHBAN</div>
+  <div id="hud">OFFLINE</div>
+
+  <div id="cap"></div>
+
+  <div id="foot"><span><b>NIGAHBAN</b> &middot; offline retina screening</span><span>Karachi</span></div>
+
+  <div id="mascot"><img src="mascot/point-right.webp" alt=""></div>
+
+  <div id="end">
+    <div class="mark">NIGAHBAN</div>
+    <div class="ur" lang="ur">نگہبان</div>
+    <div class="sub">one photo. no internet. a plan.</div>
+    <div class="cta">Comment <span style="margin-left:.1em">EYES</span></div>
+    <div class="cred">Built solo by <b>Dr Uzair Ahmad, R.Ph.</b><br>HealthaCon 2027 &middot; PharmEvo &times; ICCBS</div>
+  </div>
+
+  <div id="flash"></div>
+</div>
+
+<img id="retina-src" src="img/retina.webp" hidden alt="">
+
+<script type="module">
+import { boot } from './reel.js';
+import { drawScreen } from './ui.js';
+
+const retinaImg = document.getElementById('retina-src');
+
+/* =====================================================================
+   REEL A — "Your eyes will not warn you."
+   The argument: the disease is silent, the country is the worst place on
+   earth to have it, nobody is being looked at, so the screening has to
+   leave the clinic. Thirteen lines.
+
+   The vector ledger, in one place:
+     L0-L4   Z FORWARD   push into the iris, and keep pushing when it goes dark
+     L5      SCALE BURST the eye blows apart into a population   (spent once)
+     L5-L8   THE CURRENT camera tracks so the world streams LEFT
+     L8-L11  STAGED      counter, phone, scan, plan: reveals on the words
+     L12     Z BACKWARD  inverse zoom = arrival                   (spent once)
+   Three transition vectors in the whole film, which is the budget.
+   ===================================================================== */
+boot({
+  vo: 'vo/reel-a.vo.json',
+
+  build({ T, TE, TW, vo, E }) {
+    const end  = TE(12) + 0.55;          // the end card lands on the last word's tail
+    const dark = TW(4, 3);               // "Permanently."
+    const burst = T(5);                  // the eye becomes a country
+    const corr = T(7);                   // 15 specialists: scarcity as distance
+    const bench = T(8);                  // we arrive at the counter
+    const shot = TW(9, 4);               // "photo" — the shutter
+    const close = T(12);
+
+    /* a piecewise value, read as a pure function of t */
+    const ramp = pts => t => {
+      if (t <= pts[0][0]) return pts[0][1];
+      for (let i = 1; i < pts.length; i++) {
+        if (t <= pts[i][0]) {
+          const [ta, va] = pts[i - 1], [tb, vb] = pts[i];
+          return va + (vb - va) * E.eIO(E.clamp01((t - ta) / (tb - ta)));
+        }
+      }
+      return pts[pts.length - 1][1];
+    };
+
+    return {
+      total: end + 2.6,
+      endAt: end,
+      footFade: [T(8) - 0.5, T(8) + 0.1],
+      mascotAt: T(8) + 0.15,
+      mascotOut: T(9) - 0.15,
+
+      beats: [[0, dark + 1.0], [burst, corr + 1.6], [bench, TE(11)], [close, end]],
+
+      lines: [
+        { at: 'mid', center: true, style: 'mega', lead: 0.52, over: { not: 'em' } },
+        { at: 'low', over: { million: 'num' } },
+        { at: 'mid', center: true, style: 'mega' },
+        { at: 'low', over: { painless: '', wins: 'em' } },
+        { at: 'mid', center: true, style: 'mega', over: { permanently: 'hit', goes: 'em' } },
+        { at: 'low', over: { highest: 'em' } },
+        { at: 'low', over: { never: '', once: 'hit' } },
+        { at: 'low', over: { million: 'num', never: '', maths: '' } },
+        { at: 'mid', center: true, over: { stopped: 'em' } },
+        { at: 'hi', style: 'tight', over: { nigahban: 'hit' } },
+        { at: 'hi', center: true, over: { megabytes: '', internet: '', half: 'num' } },
+        { at: 'hi', style: 'tight', over: { names: 'em', prices: 'em', calls: 'em' } },
+        { at: 'mid', center: true, style: 'mega', over: { not: 'em', does: 'hit' } },
+      ],
+
+      /* the white frame is spent exactly once, on the shutter, because a
+         photograph is a cause the audience already understands */
+      flash: (t, E) => 0.92 * (1 - E.seg(t, shot, shot + 0.20, E.eOut)) * E.seg(t, shot - 0.04, shot),
+
+      end(t, el, E) {
+        const u = E.seg(t, end, end + 0.7, E.eOut);
+        el.style.transform = `translateY(${(1 - u) * 34}px)`;
+      },
+
+      world: {
+        retina: 'img/retina.webp',
+
+        cam: [
+          { t: 0,            p: [0, -.06, 6.3],  l: [0, .22, 0],    fov: 42 },
+          { t: T(2),         p: [0, -.02, 4.2],  l: [0, .14, 0],    fov: 42 },
+          { t: dark,         p: [0, .04, 1.95],  l: [0, .05, 0],    fov: 46 },
+          { t: dark + 1.25,  p: [0, .04, .72],   l: [0, 0, 0],      fov: 52 },
+          // cut: 40 ms, so it reads as a cut and not a ramp
+          { t: burst - .04,  p: [0, .02, .60],   l: [0, 0, 0],      fov: 52 },
+          { t: burst,        p: [-6.4, 7.2, 8.6], l: [0, -.3, 0],   fov: 38 },
+          { t: T(6),         p: [-1.0, 6.3, 7.8], l: [0, -.3, 0],   fov: 38 },
+          { t: corr - .04,   p: [4.9, 5.1, 7.1],  l: [0, -.3, 0],   fov: 38 },
+          { t: corr,         p: [0, -.45, 7.6],  l: [0, -.75, -16], fov: 56 },
+          { t: bench - .04,  p: [0, -.55, 1.5],  l: [0, -.75, -16], fov: 56 },
+          { t: bench,        p: [-1.1, -.30, 9.3], l: [0, -1.05, 0], fov: 36 },
+          { t: TE(11),       p: [1.5, -.20, 8.5],  l: [.1, -1.0, 0], fov: 36 },
+          { t: close,        p: [1.4, -.10, 7.6],  l: [0, -.2, 0],   fov: 44 },
+          { t: end + 1.1,    p: [0, .18, 12.6],  l: [0, 0, 0],      fov: 46 },
+        ],
+
+        forms: [
+          { t: 0,            f: 'iris' },
+          { t: burst - .04,  f: 'iris' },
+          { t: burst + 1.15, f: 'crowd' },
+          { t: corr - .05,   f: 'crowd' },
+          { t: corr + 1.0,   f: 'corridor' },
+          { t: bench - .05,  f: 'corridor' },
+          { t: bench + 1.3,  f: 'shell' },
+          { t: close - .1,   f: 'shell' },
+          { t: close + 1.5,  f: 'spiral' },
+        ],
+
+        // the one data channel in the film: how much of the field is alive
+        lit: ramp([
+          [0, .50], [T(1), .50], [T(1) + .7, 1],
+          [dark, 1], [dark + .85, .035],
+          [burst - .04, .035], [burst + 1.0, 1],
+          [TW(6, 4), 1], [TW(6, 4) + .75, .30],
+          [corr, .30], [corr + .9, .030],
+          [bench, .030], [bench + 1.2, .42],
+          [close, .42], [close + 1.4, .72],
+        ]),
+        hot: ramp([
+          [0, 0], [T(1), 0], [T(1) + .45, .34], [T(1) + 1.5, 0],
+          [shot - .1, 0], [shot + .1, .55], [shot + 1.1, .08],
+          [close, .08], [close + 1.2, .4],
+        ]),
+        cubeScale: ramp([
+          [0, 1], [dark, 1], [dark + .85, .55],
+          [burst, .8], [burst + 1.0, 1],
+          [close, 1], [close + 1.5, 1.18],
+        ]),
+
+        onFrame(ctx, t, E) {
+          const { phone, counter, retina, scanBar, warm, screenCv, screenTex } = ctx;
+          retina.visible = false; scanBar.visible = false;
+
+          /* the counter arrives with the cut to the pharmacy */
+          counter.visible = t > bench - .1;
+          counter.position.y = -1.9 + (1 - E.seg(t, bench, bench + .6, E.eOut)) * -.5;
+          warm.intensity = E.seg(t, bench, bench + .8) * 16 *
+                           (1 - E.seg(t, close, close + .8));
+
+          /* the phone enters from the right and keeps travelling left —
+             the same current the type rides, so the cut has a carrier */
+          const pIn = E.seg(t, T(9) - .55, T(9) + .35, E.eOut);
+          phone.visible = pIn > 0 && t < close + .9;
+          if (phone.visible) {
+            phone.position.set(
+              E.lerp(5.2, -.02, pIn) - E.seg(t, T(11), close) * .7,
+              E.lerp(-1.6, -.92, pIn),
+              E.lerp(-1.4, .55, pIn));
+            phone.rotation.set(
+              E.lerp(-.22, -.045, pIn),
+              E.lerp(.52, .085, pIn),
+              E.lerp(.14, -.015, pIn));
+            phone.scale.setScalar(E.lerp(1, .88, E.seg(t, close + .2, close + .9)));
+          }
+
+
+          drawScreen(screenCv, t, {
+            retina: retinaImg,
+            capture: T(9) + .1,
+            grade: shot + .05,
+            result: TE(9) + .25,
+            foot: TW(10, 0),
+            rows: [
+              { at: TW(11, 1), g: '1', k: 'Nearest clinic', v: 'Civil Hospital · 4.1 km' },
+              { at: TW(11, 4), g: '2', k: 'What it costs', v: 'Rs 0 — free screening slot' },
+              { at: TW(11, 7), g: '3', k: 'Follow-up call', v: 'day 10, in Urdu' },
+            ],
+          });
+          screenTex.needsUpdate = true;
+
+        },
+      },
+    };
+  },
+});
+</script>
+</body></html>

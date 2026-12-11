@@ -1,5 +1,11 @@
 # Nigahban — social design system and distribution pack
 
+> **v2 supersedes everything below.** The films, the carousel and the copy
+> were rebuilt in `marketing/v2/` with a real voiceover cut to word-level
+> timestamps, a synthesised score and sound design, and a 3D stage shared
+> across every asset. Read `marketing/v2/README.md` first; the assets in this
+> folder are the earlier pass and are kept only for reference.
+
 Everything in this folder renders from source. No frame, board or soundtrack
 here was drawn by hand, which means a wrong number is a one-line fix and a
 re-run, not a redesign.

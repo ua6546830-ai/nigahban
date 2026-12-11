@@ -1,0 +1,141 @@
+/* =====================================================================
+   The type layer — kinetic captions over the 3D stage.
+
+   The rule the first version got wrong: a caption is not a subtitle. Each
+   word is its own element and lands on the frame its syllable is spoken,
+   taken from the voiceover's real word timestamps. Weight, size and colour
+   carry meaning — numbers and the one word the sentence turns on are set
+   differently from the connective tissue around them.
+   ===================================================================== */
+@font-face{font-family:'Poppins';font-weight:600;font-display:block;src:url('fonts/poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:block;src:url('fonts/poppins-700.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;font-display:block;src:url('fonts/poppins-800.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:block;src:url('fonts/inter-400.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:block;src:url('fonts/inter-500.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:block;src:url('fonts/inter-600.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:block;src:url('fonts/playfair-700i.woff2') format('woff2')}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:400;font-display:block;src:url('fonts/noto-nastaliq-urdu-400.woff2') format('woff2')}
+
+:root{
+  --blue:#3F6DFF; --blue-light:#7EA2FF; --blue-deep:#2346C9;
+  --bone:#F1F1EF; --soft:#9AA6C4; --red:#E0413B; --green:#6FE09A; --warm:#E89B3C;
+  /* Reels: the interface covers the top 230px and the bottom 480px. Nothing
+     that has to be read goes outside this box. */
+  --safe-top:260px; --safe-bottom:470px; --gutter:92px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ background:#070910; overflow:hidden; }
+
+#stage{ position:relative; width:1080px; height:1920px; overflow:hidden;
+        -webkit-font-smoothing:antialiased; }
+#gl{ position:absolute; inset:0; width:1080px; height:1920px; }
+
+/* a graded veil so type always has something to sit on */
+#veil{ position:absolute; inset:0; pointer-events:none;
+       background:
+         radial-gradient(130% 80% at 50% 38%, transparent 40%, rgba(7,9,16,.55) 100%),
+         linear-gradient(180deg, rgba(7,9,16,.62) 0%, rgba(7,9,16,0) 26%,
+                         rgba(7,9,16,0) 58%, rgba(7,9,16,.82) 100%); }
+#grain{ position:absolute; inset:0; pointer-events:none; opacity:.05; mix-blend-mode:overlay; }
+
+/* ---- the caption block ------------------------------------------- */
+#cap{ position:absolute; left:var(--gutter); right:var(--gutter);
+      top:var(--safe-top); bottom:var(--safe-bottom); }
+
+/* vertical placement is a class, never a transform — the transform channel
+   belongs to the motion, and nothing else is allowed to write to it */
+.line{ position:absolute; left:0; right:0; display:none;
+       flex-wrap:wrap; align-items:baseline; gap:0 18px; }
+.line.on{ display:flex; }
+.line.low{ bottom:0; }
+.line.mid{ bottom:34%; }
+.line.hi { top:0; }
+
+/* the two lines that share a frame with the product are set smaller, so the
+   type never lands on the phone's own chrome */
+.line.tight .w     { font-size:46px; letter-spacing:-1px; }
+.line.tight .w.sm  { font-size:40px; }
+.line.tight .w.hit { font-size:64px; letter-spacing:-2.2px; }
+.line.tight .w.num { font-size:66px; letter-spacing:-2.6px; }
+.line.tight .w.em  { font-size:46px; }
+.line.center{ justify-content:center; text-align:center; }
+
+.w{ display:inline-block; will-change:transform,opacity; transform-origin:50% 90%;
+    font-family:'Inter',sans-serif; font-weight:500; font-size:56px; line-height:1.18;
+    color:var(--bone); letter-spacing:-1.2px;
+    /* a scrim that belongs to the glyph rather than a box behind it, so type
+       stays legible over a field of 2,600 lit cubes */
+    text-shadow:0 2px 20px rgba(7,9,16,.9), 0 0 54px rgba(7,9,16,.72); }
+.w.sm  { font-size:46px; font-weight:400; color:var(--soft); }
+.w.num { font-family:'Poppins',sans-serif; font-weight:800; font-size:86px;
+         letter-spacing:-3.4px; color:var(--blue-light); }
+.w.hit { font-family:'Poppins',sans-serif; font-weight:800; font-size:82px;
+         letter-spacing:-3px; color:#fff; }
+.w.em  { font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:700;
+         color:var(--blue-light); letter-spacing:-1px; }
+.w.red { color:#FF8A84; }
+.w.strike{ position:relative; }
+.w.strike::after{ content:''; position:absolute; left:-4px; right:-4px; top:54%;
+                  height:7px; background:var(--red); border-radius:4px;
+                  transform:scaleX(var(--sx,0)); transform-origin:left; }
+
+/* the hook is set larger and sits higher, because it is read before it is heard */
+.line.mega .w     { font-size:84px; font-weight:600; letter-spacing:-2.6px; }
+.line.mega .w.hit { font-size:116px; letter-spacing:-5px; }
+.line.mega .w.num { font-size:116px; letter-spacing:-5px; }
+
+/* ---- furniture ---------------------------------------------------- */
+#ticks{ position:absolute; top:62px; left:var(--gutter); right:var(--gutter); height:5px; display:flex; gap:6px; }
+#ticks i{ flex:1; background:rgba(232,236,246,.13); border-radius:4px; overflow:hidden; }
+#ticks i b{ display:block; height:5px; width:0; background:var(--blue-light); opacity:.75; border-radius:4px; }
+
+#chip{ position:absolute; top:112px; left:var(--gutter); display:flex; align-items:center; gap:16px;
+       font-family:'Inter',sans-serif; font-weight:600; font-size:26px; letter-spacing:2.6px;
+       color:var(--bone); }
+#chip .mark{ width:52px; height:52px; border-radius:15px; background:var(--blue);
+             display:flex; align-items:center; justify-content:center; }
+
+#hud{ position:absolute; top:112px; right:var(--gutter); display:flex; align-items:center; gap:18px;
+      font-family:'Inter',sans-serif; font-weight:600; font-size:25px; letter-spacing:2.2px;
+      color:var(--soft); }
+
+#foot{ position:absolute; left:var(--gutter); right:var(--gutter); bottom:300px;
+       display:flex; align-items:baseline; justify-content:space-between;
+       font-family:'Inter',sans-serif; font-size:25px; color:var(--soft); }
+#foot b{ color:var(--bone); font-weight:600; }
+
+/* ---- the badge strip: facts that must stay on screen past their word ---- */
+#badges{ position:absolute; left:var(--gutter); right:var(--gutter); bottom:500px;
+         display:flex; gap:18px; }
+.badge{ flex:1; border:1px solid rgba(126,162,255,.26); border-radius:20px;
+        background:rgba(12,18,34,.72); padding:22px 24px; opacity:0; }
+.badge .f{ font-family:'Poppins',sans-serif; font-weight:800; font-size:48px;
+           letter-spacing:-2px; color:var(--blue-light); line-height:1; }
+.badge .c{ font-family:'Inter',sans-serif; font-size:24px; line-height:1.28;
+           color:var(--soft); margin-top:8px; }
+
+/* ---- the end card -------------------------------------------------- */
+#end{ position:absolute; inset:0; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; opacity:0; padding-bottom:200px;
+      /* the spiral is still turning behind this; the wordmark gets its own air */
+      background:radial-gradient(58% 30% at 50% 41%, rgba(7,9,16,.92) 0%,
+                 rgba(7,9,16,.74) 52%, rgba(7,9,16,0) 100%); }
+#end .mark{ font-family:'Poppins',sans-serif; font-weight:800; font-size:122px;
+            letter-spacing:-5px; color:var(--blue-light); }
+#end .ur{ font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:76px;
+          color:var(--bone); line-height:2; margin-top:2px; }
+#end .sub{ font-family:'Inter',sans-serif; font-size:40px; color:var(--soft); margin-top:12px; }
+#end .cta{ margin-top:56px; display:flex; align-items:center; gap:18px;
+           font-family:'Poppins',sans-serif; font-weight:700; font-size:40px;
+           color:#fff; background:var(--blue); border-radius:22px; padding:22px 40px;
+           letter-spacing:-.6px; }
+#end .cred{ margin-top:40px; font-family:'Inter',sans-serif; font-size:29px;
+            color:var(--soft); text-align:center; line-height:1.45; }
+#end .cred b{ color:var(--bone); font-weight:600; }
+
+#mascot{ position:absolute; bottom:286px; right:16px; height:470px; opacity:0; }
+#mascot img{ height:100%; width:auto; display:block; }
+
+/* a full-frame flash, spent once, on the hardest cut in the film */
+#flash{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }

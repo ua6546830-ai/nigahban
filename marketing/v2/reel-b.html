@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Nigahban — reel B — We stopped at the number</title>
+<link rel="stylesheet" href="type.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="veil"></div>
+
+  <div id="ticks"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+  <div id="chip"><span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M1.6 12C4.2 7.2 7.9 4.8 12 4.8s7.8 2.4 10.4 7.2c-2.6 4.8-6.3 7.2-10.4 7.2S4.2 16.8 1.6 12Z" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="#fff"/></svg></span>NIGAHBAN</div>
+  <div id="hud">THE GAP</div>
+
+  <div id="cap"></div>
+
+  <div id="badges">
+    <div class="badge"><div class="f">90%</div><div class="c">sensitivity, referable DR</div></div>
+    <div class="badge"><div class="f">JAMA</div><div class="c">Gulshan et al., 2016</div></div>
+    <div class="badge"><div class="f">10 yr</div><div class="c">since the problem was solved</div></div>
+  </div>
+
+  <div id="foot"><span><b>NIGAHBAN</b> &middot; the part after the number</span><span>Karachi</span></div>
+
+  <div id="mascot"><img src="mascot/idea.webp" alt=""></div>
+
+  <div id="end">
+    <div class="mark">NIGAHBAN</div>
+    <div class="ur" lang="ur">نگہبان</div>
+    <div class="sub">the part after the number</div>
+    <div class="cta">Comment <span style="margin-left:.1em">GAP</span></div>
+    <div class="cred">Built solo by <b>Dr Uzair Ahmad, R.Ph.</b><br>HealthaCon 2027 &middot; PharmEvo &times; ICCBS</div>
+  </div>
+
+  <div id="flash"></div>
+</div>
+
+<img id="retina-src" src="img/retina.webp" hidden alt="">
+
+<script type="module">
+import { boot } from './reel.js';
+import { drawCard } from './ui.js';
+
+const retinaImg = document.getElementById('retina-src');
+
+/* =====================================================================
+   REEL B — "We stopped at the number."
+   The argument: the model was solved in 2016 and published in JAMA, and
+   none of that reaches a patient in Karachi, because every screening
+   programme ends at the grade. Twelve lines.
+
+   The vector ledger:
+     L0-L2   THE CURRENT  slow left track across the iris, bright, hot
+     L3      Z BACKWARD   cut out to a dark country           (arrival)
+     L3-L4   THE CURRENT
+     L4      Z FORWARD    push into the corridor               (deeper)
+     L5-L10  THE CURRENT  the counter, staged on the words
+     L11     UPWARD       the conclusion rises                 (elevation)
+   The paper slip is the carrier for the whole second half: it enters as
+   a dead end with two em-dashes on it, and the same slab fills in.
+   ===================================================================== */
+boot({
+  vo: 'vo/reel-b.vo.json',
+
+  build({ T, TE, TW, E }) {
+    const end   = TE(11) + 0.5;
+    const out   = T(3);          // the decade lands
+    const neck  = T(4);          // the bottleneck, made literal
+    const camp  = T(5);          // the screening camp
+    const shot  = TW(6, 2);      // "photographed" — the shutter
+    const hole  = TW(8, 4);      // "published" — the evidence that is not there
+    const build = T(9);
+    const lift  = T(11);
+
+    const ramp = pts => t => {
+      if (t <= pts[0][0]) return pts[0][1];
+      for (let i = 1; i < pts.length; i++) {
+        if (t <= pts[i][0]) {
+          const [ta, va] = pts[i - 1], [tb, vb] = pts[i];
+          return va + (vb - va) * E.eIO(E.clamp01((t - ta) / (tb - ta)));
+        }
+      }
+      return pts[pts.length - 1][1];
+    };
+
+    return {
+      total: end + 2.6,
+      endAt: end,
+      footFade: [camp - 0.4, camp + 0.2],
+      mascotAt: T(5) + 0.1,
+      mascotOut: TW(6, 0) - 0.1,
+
+      beats: [[0, out], [out, neck + 1.4], [camp, TE(8)], [build, end]],
+
+      badges: [
+        { in: TW(2, 3) - 0.1, out: out - 0.55 },
+        { in: TW(2, 8) - 0.1, out: out - 0.55 },
+        { in: T(3) - 0.9,     out: out - 0.55 },
+      ],
+
+      lines: [
+        { at: 'mid', center: true, style: 'mega', lead: 0.50, over: { solved: 'em' } },
+        { at: 'mid', center: true, style: 'mega' },
+        { at: 'hi', over: { percent: 'num', jama: 'em' } },
+        { at: 'low', over: { nobody: 'hit' } },
+        { at: 'mid', center: true, style: 'mega', over: { never: 'em' } },
+        { at: 'hi',  center: true, style: 'mega', over: { watch: 'em' } },
+        { at: 'hi', style: 'tight', over: { photographed: 'em', slip: '' } },
+        { at: 'hi', center: true, style: 'mega' },
+        { at: 'hi', style: 'tight', over: { nobody: '', published: 'em', doctor: '' } },
+        { at: 'hi', center: true, over: { built: 'em' } },
+        { at: 'hi', style: 'tight', over: { names: 'em', prices: 'em', calls: 'em' } },
+        { at: 'mid', center: true, over: { solve: 'strike', blindness: '', 2016: '', stopped: 'hit', number: 'em' } },
+      ],
+
+      flash: (t, E) => 0.92 * (1 - E.seg(t, shot, shot + 0.20, E.eOut)) * E.seg(t, shot - 0.04, shot),
+
+      end(t, el, E) {
+        const u = E.seg(t, end, end + 0.7, E.eOut);
+        el.style.transform = `translateY(${(1 - u) * 34}px)`;
+      },
+
+      world: {
+        retina: 'img/retina-disc.png',
+
+        cam: [
+          { t: 0,           p: [-2.4, .32, 4.1],  l: [0, 0, 0],       fov: 40 },
+          { t: T(2),        p: [.6, .22, 3.3],    l: [0, 0, 0],       fov: 40 },
+          { t: out - .04,   p: [1.5, .18, 3.1],   l: [0, 0, 0],       fov: 40 },
+          { t: out,         p: [-5.9, 8.5, 9.6],  l: [0, -.4, 0],     fov: 38 },
+          { t: neck - .04,  p: [1.4, 7.4, 8.6],   l: [0, -.4, 0],     fov: 38 },
+          { t: neck,        p: [0, -.42, 8.6],    l: [0, -.72, -16],  fov: 56 },
+          { t: camp - .04,  p: [0, -.52, 2.1],    l: [0, -.72, -16],  fov: 56 },
+          { t: camp,        p: [-1.3, -.5, 6.9],  l: [.3, -.95, 0],   fov: 38 },
+          { t: T(7),        p: [.2, -.44, 6.5],   l: [.3, -.92, 0],   fov: 38 },
+          { t: hole,        p: [1.0, -.38, 7.8],  l: [.3, -.88, 0],   fov: 40 },
+          { t: build,       p: [1.5, -.44, 6.6],  l: [.3, -.92, 0],   fov: 38 },
+          { t: TE(10),      p: [2.8, -.3, 6.2],   l: [.4, -.86, 0],   fov: 38 },
+          { t: lift,        p: [2.2, .4, 7.0],    l: [0, .1, 0],      fov: 44 },
+          { t: end + 1.2,   p: [0, 6.2, 11.4],    l: [0, 1.4, 0],     fov: 46 },
+        ],
+
+        forms: [
+          { t: 0,           f: 'iris' },
+          { t: out - .04,   f: 'iris' },
+          { t: out + 1.1,   f: 'crowd' },
+          { t: neck - .05,  f: 'crowd' },
+          { t: neck + 1.0,  f: 'corridor' },
+          { t: camp - .05,  f: 'corridor' },
+          { t: camp + 1.3,  f: 'shell' },
+          { t: lift - .1,   f: 'shell' },
+          { t: lift + 1.5,  f: 'spiral' },
+        ],
+
+        lit: ramp([
+          [0, .22], [T(0) + .55, .95],
+          [TW(2, 3), .95], [TW(2, 3) + .5, 1],
+          [out + .1, 1], [out + 1.15, .095],
+          [neck, .095], [neck + .9, .032],
+          [camp, .032], [camp + 1.3, .34],
+          [hole - .1, .34], [hole + .9, .018],
+          [build, .018], [build + .9, .44],
+          [lift, .44], [lift + 1.4, .72],
+        ]),
+        hot: ramp([
+          [0, 0], [T(0) + .45, .5], [T(1), .07],
+          [TW(2, 3), .07], [TW(2, 3) + .45, .62], [out - .1, .62], [out + .9, 0],
+          [shot - .08, 0], [shot + .1, .5], [shot + 1.0, .04],
+          [lift, .04], [lift + 1.3, .45],
+        ]),
+        cubeScale: ramp([
+          [0, 1], [out, 1], [out + 1.1, 1],
+          [hole, 1], [hole + .9, .72],
+          [build, .72], [build + .9, 1],
+          [lift, 1], [lift + 1.5, 1.16],
+        ]),
+
+        onFrame(ctx, t, E) {
+          const { phone, counter, card, retina, scanBar, warm, cardCv, cardTex } = ctx;
+          phone.visible = false;
+
+          counter.visible = t > camp - .1;
+          counter.position.y = -1.9 + (1 - E.seg(t, camp, camp + .6, E.eOut)) * -.5;
+          warm.intensity = E.seg(t, camp, camp + .8) * 15 *
+                           (1 - E.seg(t, lift, lift + .8));
+
+          /* the retina plate: photographed at the camp, then dropped */
+          const rU = E.seg(t, camp + .5, camp + 1.2, E.eOut) *
+                     (1 - E.seg(t, TW(6, 3), TW(6, 3) + .6, E.eIn));
+          retina.visible = rU > .01;
+          if (retina.visible) {
+            retina.position.set(-.22, -.74 + (1 - rU) * -.7, 1.3);
+            retina.scale.setScalar(E.lerp(.3, .46, rU));
+            retina.material.opacity = rU;
+            retina.rotation.y = -.1; retina.rotation.z = .045;
+          }
+          const sU = E.seg(t, shot + .06, shot + .72);
+          scanBar.visible = retina.visible && sU > 0 && sU < 1;
+          if (scanBar.visible) {
+            scanBar.position.set(-.22, -.74 + (.5 - sU) * 1.18, 1.37);
+            scanBar.scale.set(.45, .6, 1);
+            scanBar.material.opacity = .95 * Math.sin(sU * Math.PI);
+          }
+
+          /* THE CARRIER: one slab. It arrives as the paper slip with two
+             em-dashes on it, survives the evidence beat, and is the same
+             object that fills in once the product exists. */
+          const slip = t < build - .1;
+          const cU = E.seg(t, TW(6, 4), TW(6, 4) + .55, E.eOut) *
+                     (1 - E.seg(t, lift - .15, lift + .45, E.eIn));
+          card.visible = cU > .01;
+          if (card.visible) {
+            const swap = E.seg(t, build - .5, build + .35, E.eIO);
+            card.position.set(E.lerp(4.1, .34, cU) + swap * .22,
+                              -.87 + swap * .06,
+                              .2 + swap * .25);
+            card.rotation.y = E.lerp(-.46, -.13, cU) + swap * .03;
+            card.rotation.z = (1 - swap) * .035;
+            card.scale.setScalar(.8);
+            card.material.opacity = cU;
+          }
+
+
+
+          drawCard(cardCv, t, slip ? {
+            paper: true,
+            eyebrow: 'S C R E E N I N G   C A M P',
+            title: 'Patient slip',
+            rows: [
+              { at: TW(6, 5), k: 'GRADE', v: '2', n: 'moderate' },
+              { at: TW(6, 7), k: 'WHAT NOW', v: '—' },
+              { at: T(7),     k: 'WHO CALLS YOU', v: '—' },
+            ],
+          } : {
+            eyebrow: 'Y O U R   N E X T   S T E P',
+            title: 'Referral plan',
+            rows: [
+              { at: TW(10, 1), k: 'CLINIC', v: 'Civil Hospital', n: '4.1 km · open today' },
+              { at: TW(10, 4), k: 'COST', v: 'Rs 0', n: 'free screening slot' },
+              { at: TW(10, 7), k: 'WE CALL YOU', v: 'Day 10', n: 'in Urdu, no internet needed' },
+            ],
+          });
+          cardTex.needsUpdate = true;
+        },
+      },
+    };
+  },
+});
+</script>
+</body></html>

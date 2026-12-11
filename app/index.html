@@ -2,12 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F1E8">
 <title>Nigahban — Retinal Screening &amp; Referral Agent</title>
-<meta name="claude:search" content="Nigahban is a working prototype of a pharmacy-counter eye screening system for Pakistan. It grades a retina photograph for diabetic retinopathy and seven other eye diseases with two neural networks running offline in the browser, shows a calibrated uncertainty set, then an AI case manager plans the referral: it picks a clinic, writes the patient script and the referral letter, schedules follow-ups and re-plans when a patient does not attend. Dark clinical interface with three tabs: Screen, Case and Registry.">
+<meta name="claude:search" content="Nigahban is a working prototype of a pharmacy-counter eye screening system for Pakistan. It grades a retina photograph for diabetic retinopathy and seven other eye diseases with two neural networks running offline in the browser, shows a calibrated uncertainty set, then an AI case manager plans the referral: it picks a clinic, writes the patient script and the referral letter, schedules follow-ups and re-plans when a patient does not attend. Three tabs: screen the eye, plan the referral, follow it up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the screening tool</a>
 <div class="shell">
   <header>
     <div class="brand">
@@ -15,129 +22,147 @@
       <p>Retinal screening and referral agent · pharmacy counter · Pakistan</p>
     </div>
     <div class="statuses">
-      <div id="mstatus" class="chip">Loading models…</div>
-      <div id="astatus" class="chip">Agent: checking…</div>
+      <div id="mstatus" class="chip" role="status" aria-live="polite">Loading models…</div>
+      <div id="astatus" class="chip" role="status" aria-live="polite">Agent: checking…</div>
     </div>
   </header>
 
   <div class="howto" id="howto">
-    <button class="close" id="hideHowto" type="button">Hide</button>
+    <button class="close" id="hideHowto" type="button" aria-label="Hide these four orientation steps">Hide</button>
     <div class="s"><b>Step one &middot; Screen</b><p>Photograph the retina through a condensing lens, or drop a fundus image in. It is graded <em>on this device</em>, offline, in under a second. A photograph that is too dark or too blurred is refused rather than guessed at.</p></div>
     <div class="s"><b>Step two &middot; Read the set</b><p>Act on the <em>confidence set</em>, not the single grade. One grade means the model is sure. Three means it has formally declined, and the patient needs a human.</p></div>
     <div class="s"><b>Step three &middot; Plan</b><p>Ask the patient what would stop them going. The agent writes the plan around <em>that</em> &mdash; a real clinic, its true cost, a script in their language, a letter.</p></div>
     <div class="s"><b>Step four &middot; Follow up</b><p>The registry reports one number: <em>referral completion rate</em>. Open it at the start of each shift and call whoever is overdue.</p></div>
   </div>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="screen" role="tab">Screen the eye</button>
-    <button class="tab" data-tab="case" role="tab">Plan the referral</button>
-    <button class="tab" data-tab="registry" role="tab">Follow it up</button>
+  <nav class="tabs" aria-label="Stages of a screening">
+    <div role="tablist" aria-label="Stages of a screening">
+      <button class="tab active" id="tab-screen" data-tab="screen" type="button"
+              role="tab" aria-selected="true" aria-controls="screen" tabindex="0">Screen the eye</button>
+      <button class="tab" id="tab-case" data-tab="case" type="button"
+              role="tab" aria-selected="false" aria-controls="case" tabindex="-1">Plan the referral</button>
+      <button class="tab" id="tab-registry" data-tab="registry" type="button"
+              role="tab" aria-selected="false" aria-controls="registry" tabindex="-1">Follow it up</button>
+    </div>
   </nav>
 
+  <main id="main">
   <!-- ───────────────────────── SCREEN ───────────────────────── -->
-  <section id="screen" class="view active">
+  <section id="screen" class="view active" role="tabpanel" aria-labelledby="tab-screen" tabindex="0">
     <div class="grid">
       <div class="panel">
-        <h2>Retina image</h2>
-        <div id="drop" tabindex="0" role="button" aria-label="Choose or drop a retina photograph">
-          <div id="dropHint"><b>Drop a retina photograph here</b>, or click to choose one from the device.<br><br>Nothing to hand? Load one of the sample eyes below and watch it work.</div>
-        </div>
-        <input id="file" type="file" accept="image/*" hidden>
-        <div class="samples" id="samples"></div>
+        <h2 id="h-image">Retina image</h2>
+        <button type="button" id="drop" aria-describedby="dropHint">
+          <span id="dropHint"><b>Drop a retina photograph here</b>, or tap to take one or choose one from the device.<br><br>Nothing to hand? Load one of the sample eyes below and watch it work.</span>
+        </button>
+        <input id="file" type="file" accept="image/*" capture="environment"
+               aria-label="Retina photograph to screen" hidden>
+        <div class="samples" id="samples" role="group" aria-label="Sample eyes from the held-out test set"></div>
         <div class="row">
-          <button class="btn" id="run" disabled>Screen this eye</button>
-          <button class="btn ghost" id="heat" disabled>Heat map: off</button>
+          <button class="btn" id="run" type="button" disabled>Screen this eye</button>
+          <button class="btn ghost" id="heat" type="button" aria-pressed="false" disabled>Heat map: off</button>
         </div>
-        <div class="legend"><span>Model attention</span><span class="swatch"></span><span>low → high</span></div>
-        <p class="truth" id="truth"></p>
+        <p class="legend"><span>Model attention</span><span class="swatch" aria-hidden="true"></span><span>low to high</span></p>
+        <p class="truth" id="truth" role="status" aria-live="polite"></p>
       </div>
 
       <div class="panel">
         <h2>Result</h2>
-        <div id="verdict" class="verdict">
+        <div id="verdict" class="verdict" role="status" aria-live="polite">
           <div class="tri" style="color:var(--n)">Nothing screened yet</div>
           <div class="headline">Waiting for an eye</div>
-          <div class="act">Load a photograph on the left, then press “Screen this eye”. Everything happens on this device.</div>
+          <div class="act">Load a photograph on the left, then press &ldquo;Screen this eye&rdquo;. Everything happens on this device.</div>
         </div>
 
         <h2>Diabetic retinopathy severity</h2>
         <div id="drbars" class="bars"></div>
         <div id="confset" class="confbox" hidden>
-          <div class="conflabel">Calibrated prediction set</div>
+          <h3 class="conflabel">Calibrated prediction set</h3>
           <div id="confvals" class="confvals"></div>
           <p class="conftext" id="conftext"></p>
         </div>
 
-        <h2 style="margin-top:22px">Other eye disease, same photograph</h2>
+        <h2 class="spaced">Other eye disease, same photograph</h2>
         <div id="ocbars" class="bars"><p class="muted small">A second model checks for cataract, glaucoma, AMD and hypertensive changes in the same photograph. It runs with the severity grade.</p></div>
 
-        <h2 style="margin-top:22px">Capture quality &amp; timing</h2>
-        <table id="meta"><tr><td>Brightness, sharpness and retinal coverage appear here</td><td>—</td></tr></table>
-        <div class="row" style="margin-top:18px">
-          <button class="btn" id="toCase" disabled>Open a case →</button>
+        <h2 class="spaced">Capture quality &amp; timing</h2>
+        <table id="meta">
+          <caption class="sr-only">Capture quality and inference timing for the screened photograph</caption>
+          <tbody><tr><td>Brightness, sharpness and retinal coverage appear here</td><td>&mdash;</td></tr></tbody>
+        </table>
+        <div class="row spaced">
+          <button class="btn" id="toCase" type="button" disabled>Open a case</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ───────────────────────── CASE ───────────────────────── -->
-  <section id="case" class="view">
+  <section id="case" class="view" role="tabpanel" aria-labelledby="tab-case" tabindex="0">
     <div class="grid">
       <div class="panel">
         <h2>Patient context</h2>
-        <p class="muted small" style="margin-top:-6px">Only what a pharmacist can ask across a counter in two minutes. Nothing is uploaded; the screening photograph never leaves this device.</p>
+        <p class="muted small lede">Only what a pharmacist can ask across a counter in two minutes. Nothing is uploaded; the screening photograph never leaves this device.</p>
         <div class="form">
-          <label>Initials or case reference<input id="p_ref" type="text" placeholder="e.g. A.K. — 0412"></label>
+          <label for="p_ref">Initials or case reference</label>
+          <input id="p_ref" name="case_ref" type="text" autocomplete="off" placeholder="e.g. A.K. — 0412">
           <div class="pair">
-            <label>Age<input id="p_age" type="number" min="1" max="110" value="54"></label>
-            <label>Sex
-              <select id="p_sex"><option>female</option><option>male</option></select>
-            </label>
+            <div class="fld">
+              <label for="p_age">Age</label>
+              <input id="p_age" name="age" type="number" inputmode="numeric" min="1" max="110" step="1" autocomplete="off" value="54">
+            </div>
+            <div class="fld">
+              <label for="p_sex">Sex</label>
+              <select id="p_sex" name="sex"><option>female</option><option>male</option></select>
+            </div>
           </div>
           <div class="pair">
-            <label>City / district<input id="p_city" type="text" value="Karachi"></label>
-            <label>Years with diabetes<input id="p_dur" type="number" min="0" max="60" value="11"></label>
+            <div class="fld">
+              <label for="p_city">City / district</label>
+              <input id="p_city" name="city" type="text" autocomplete="address-level2" value="Karachi">
+            </div>
+            <div class="fld">
+              <label for="p_dur">Years with diabetes</label>
+              <input id="p_dur" name="years_with_diabetes" type="number" inputmode="numeric" min="0" max="60" step="1" autocomplete="off" value="11">
+            </div>
           </div>
-          <label>Language spoken
-            <select id="p_lang"><option>Urdu</option><option>Sindhi</option><option>Punjabi</option><option>Pashto</option><option>English</option></select>
-          </label>
-          <label>Can they read a printed slip?
-            <select id="p_lit"><option>no</option><option>yes</option></select>
-          </label>
-          <label>What could stop them going? <span class="muted small">(the pharmacist’s own words)</span>
-            <textarea id="p_barrier" rows="3" placeholder="e.g. says her eyes are fine, cannot travel alone, husband works all week, cannot afford a private clinic"></textarea>
-          </label>
+          <label for="p_lang">Language spoken</label>
+          <select id="p_lang" name="language"><option>Urdu</option><option>Sindhi</option><option>Punjabi</option><option>Pashto</option><option>English</option></select>
+          <label for="p_lit">Can they read a printed slip?</label>
+          <select id="p_lit" name="can_read"><option>no</option><option>yes</option></select>
+          <label for="p_barrier">What could stop them going? <span class="muted small">(the pharmacist&rsquo;s own words)</span></label>
+          <textarea id="p_barrier" name="barriers" rows="3" placeholder="e.g. says her eyes are fine, cannot travel alone, husband works all week, cannot afford a private clinic…"></textarea>
           <div class="row">
-            <button class="btn" id="plan" disabled>Build the care plan</button>
-            <button class="btn ghost" id="dictate" hidden>🎙 Dictate barriers</button>
+            <button class="btn" id="plan" type="button" disabled>Build the care plan</button>
+            <button class="btn ghost" id="dictate" type="button" hidden><span aria-hidden="true">🎙</span> Dictate barriers</button>
           </div>
-          <p class="muted small" id="planhint">A screening result is needed first.</p>
+          <p class="muted small" id="planhint" role="status" aria-live="polite">A screening result is needed first.</p>
         </div>
       </div>
 
       <div class="panel">
         <h2>Case manager</h2>
-        <div id="agentlog" class="agentlog"><p class="muted small">Nothing to plan yet. Once a screen is saved and you have filled in the patient context, the agent works here in the open: you will see it read the result, search the clinic directory, weigh the urgency against the confidence set, and write the plan. Every tool call it makes is printed, so you can check its reasoning rather than trust it.</p></div>
+        <div id="agentlog" class="agentlog" role="log" aria-live="polite" aria-label="What the case manager is doing"><p class="muted small">Nothing to plan yet. Once a screen is saved and you have filled in the patient context, the agent works here in the open: you will see it read the result, search the clinic directory, weigh the urgency against the confidence set, and write the plan. Every tool call it makes is printed, so you can check its reasoning rather than trust it.</p></div>
         <div id="planout" hidden>
           <div class="planhead">
             <span id="plan_urgency" class="pill"></span>
             <span id="plan_clinic" class="muted small"></span>
           </div>
-          <div class="tabsmini">
-            <button class="mini active" data-pane="pl_script">Patient script</button>
-            <button class="mini" data-pane="pl_letter">Referral letter</button>
-            <button class="mini" data-pane="pl_steps">Follow-up</button>
+          <div class="tabsmini" role="tablist" aria-label="Parts of the care plan">
+            <button class="mini active" id="mt-script" type="button" role="tab" aria-selected="true" aria-controls="pl_script" tabindex="0" data-pane="pl_script">Patient script</button>
+            <button class="mini" id="mt-letter" type="button" role="tab" aria-selected="false" aria-controls="pl_letter" tabindex="-1" data-pane="pl_letter">Referral letter</button>
+            <button class="mini" id="mt-steps" type="button" role="tab" aria-selected="false" aria-controls="pl_steps" tabindex="-1" data-pane="pl_steps">Follow-up</button>
           </div>
-          <div id="pl_script" class="pane active"><pre id="scriptbox"></pre>
-            <div class="row"><button class="btn ghost" id="speak" hidden>▶ Read it aloud</button>
-            <button class="btn ghost" id="copyscript">Copy</button></div>
+          <div id="pl_script" class="pane active" role="tabpanel" aria-labelledby="mt-script" tabindex="0"><pre id="scriptbox"></pre>
+            <div class="row"><button class="btn ghost" id="speak" type="button" hidden><span aria-hidden="true">▶</span> Read it aloud</button>
+            <button class="btn ghost" id="copyscript" type="button">Copy the script</button></div>
           </div>
-          <div id="pl_letter" class="pane"><pre id="letterbox"></pre>
-            <div class="row"><button class="btn ghost" id="copyletter">Copy</button></div>
+          <div id="pl_letter" class="pane" role="tabpanel" aria-labelledby="mt-letter" tabindex="0"><pre id="letterbox"></pre>
+            <div class="row"><button class="btn ghost" id="copyletter" type="button">Copy the letter</button></div>
           </div>
-          <div id="pl_steps" class="pane"><div id="stepsbox"></div></div>
-          <div class="row" style="margin-top:18px">
-            <button class="btn" id="savecase">Save to registry</button>
+          <div id="pl_steps" class="pane" role="tabpanel" aria-labelledby="mt-steps" tabindex="0"><div id="stepsbox"></div></div>
+          <div class="row spaced">
+            <button class="btn" id="savecase" type="button">Save to registry</button>
           </div>
         </div>
       </div>
@@ -145,30 +170,31 @@
   </section>
 
   <!-- ───────────────────────── REGISTRY ───────────────────────── -->
-  <section id="registry" class="view">
+  <section id="registry" class="view" role="tabpanel" aria-labelledby="tab-registry" tabindex="0">
     <div class="panel">
       <h2>Screening registry</h2>
-      <p class="muted small" style="margin-top:-6px">The number this project is judged on is not model accuracy. It is how many flagged patients were actually treated.</p>
+      <p class="muted small lede">The number this project is judged on is not model accuracy. It is how many flagged patients were actually treated.</p>
       <div class="kpis" id="regkpis"></div>
-      <div id="reglist" class="reglist"><p class="muted small">No cases yet. Screen an eye, build a plan, and save it &mdash; then this list becomes your call sheet, sorted by who is most overdue.</p></div>
+      <div id="reglist" class="reglist" aria-live="polite" aria-busy="false"><p class="muted small">No cases yet. Screen an eye, build a plan, and save it &mdash; then this list becomes your call sheet, sorted by who is most overdue.</p></div>
     </div>
   </section>
+  </main>
 
   <div class="disclaimer">
     <b>Research prototype, not a medical device.</b> The severity model is trained on EyePACS and the disease model on ODIR-5K — United States and Chinese screening populations. Neither has been validated on Pakistani eyes or registered with DRAP. The system triages toward a human ophthalmologist; it does not diagnose. The clinic directory lists real Pakistani institutions but its contact details are unverified seed data and must be replaced before any pilot.
   </div>
 
-  <div class="colophon">
+  <footer class="colophon">
     <p class="who">Built by <b>Dr Uzair Ahmad, R.Ph.</b> &mdash; pharmacist and independent builder &mdash; for HealthaCon 2027, PharmEvo &times; Technology Park &amp; Incubation Center, ICCBS, University of Karachi.<br><a href="https://uzair-portfolio-murex.vercel.app/" target="_blank" rel="noopener">uzair-portfolio-murex.vercel.app</a></p>
-    <p class="mark">Nigahban &mdash; &#1606;&#1711;&#1729;&#1576;&#1575;&#1606; &mdash; guardian.</p>
-  </div>
+    <p class="mark">Nigahban &mdash; <span lang="ur">&#1606;&#1711;&#1729;&#1576;&#1575;&#1606;</span> &mdash; guardian.</p>
+  </footer>
 </div>
 <script>
 (function(){
   var k='nigahban.howto.hidden', box=document.getElementById('howto'), btn=document.getElementById('hideHowto');
-  try{ if(localStorage.getItem(k)==='1') box.style.display='none'; }catch(e){}
+  try{ if(localStorage.getItem(k)==='1') box.hidden=true; }catch(e){}
   btn.addEventListener('click', function(){
-    box.style.display='none';
+    box.hidden=true;
     try{ localStorage.setItem(k,'1'); }catch(e){}
   });
 })();

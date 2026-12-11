@@ -10,7 +10,13 @@
 }
 
 *{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+:root{ color-scheme:light; }
+h1,h2,h3,h4{ text-wrap:balance; }
+p,li{ text-wrap:pretty; }
+:where(a,button,[tabindex]):focus-visible{
+  outline:2px solid var(--amber-ink); outline-offset:2px;
+}
 body{
   margin:0; background:var(--paper); color:var(--ink);
   font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
@@ -79,7 +85,7 @@ a:hover{ border-bottom-color:var(--amber-ink); }
 .toc li a:hover{ border-bottom-color:var(--line); }
 
 /* ---- sections ---- */
-main{ padding:0 7vw; }
+main{ padding:0 max(7vw, env(safe-area-inset-left)) 0 max(7vw, env(safe-area-inset-right)); }
 section{
   padding:68px 0 62px; border-bottom:1px solid var(--line);
   max-width:72rem;
@@ -214,4 +220,14 @@ footer a{ color:var(--amber); border-bottom-color:rgba(224,149,58,.35); }
   footer{ background:#fff; color:#444; padding:18pt 0 0; border-top:1pt solid #000; }
   footer .byline, .credit b{ color:#000; }
   footer a{ color:#000; }
+}
+
+/* Printed at the counter as often as it is read on a phone, and read on a
+   phone with a notch as often as on a desk. */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *, *::before, *::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important;
+  }
 }

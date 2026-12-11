@@ -25,8 +25,18 @@ RED, GREEN     = "#E0413B", "#16A34A"
 DARK_BG = ("radial-gradient(1100px 820px at 88% -8%, #1C2C5A 0%, "
            "#121B32 38%, #0A0D15 72%)")
 NAME, HANDLE = "Uzair Ahmad &middot; Pharm.D", "@dr.uzair.m.ahmad"
-MASCOT = "/_blob/cf2b7e33f5285ae5e3f31a54dfa8be2d"   # arms-crossed, lab coat
-WAVE   = "/_blob/a7d4162dc9541caca0c2f7784caed106"   # waving
+# Uzair's own character art, from his video-studio library: background-removed
+# cut-outs, 520px tall, one pose per beat. Four of the eight slides carry him --
+# the cover, the close, and the two layers he is explaining -- because a mascot
+# on every slide stops being a presence and becomes wallpaper.
+POSE = {
+    "present":     "/_blob/feca71f7bcb85368bf6c50ff985f1eb5",  # arms open, lab coat
+    "tablet":      "/_blob/6bd0ab7a4d1919404698fdea4a780d43",  # reading a tablet
+    "ai":          "/_blob/7e3e40993acc0fb27be4aa25ae434c61",  # holding an AI hologram
+    "wave":        "/_blob/91ab10fd8906294f772d120d8e3d0c09",  # waving goodbye
+    "point-right": "/_blob/a32d4b735bfa18d29ea5ed2546316baf",  # pointing
+    "idea":        "/_blob/37fd1077cb29f41152eee2a0dea5ba1f",  # finger up
+}
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800"
          "&family=Inter:wght@400;500;600"
@@ -182,7 +192,7 @@ S.append(slide("Main.dc.html", 1, "I trained an AI to catch diabetic blindness",
 {sub("Then I built the part everyone skips: getting the patient actually treated.", False, 42, 36, 1.34, INK)}
 </div>''',
   "Swipe &rarr;",
-  mascot(MASCOT, 352, 40, 112)))
+  mascot(POSE["present"], 364, 28, 136)))
 
 # 2 — the problem ---------------------------------------------------------
 S.append(slide("S2.dc.html", 2, "Pakistan is first in the world for diabetes", "The problem", False,
@@ -264,7 +274,7 @@ S.append(slide("S8.dc.html", 8, "We do not count scans. We count the patients wh
 </div>
 </div>''',
   HANDLE,
-  mascot(MASCOT, 296, 44, 118)))
+  mascot(POSE["wave"], 250, 54, 152)))
 
 # -------------------------------------------------------------------------
 titles = ["1 — Cover", "2 — The problem", "3 — The gap", "4 — The sensor",

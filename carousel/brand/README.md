@@ -24,11 +24,29 @@ the series name, top left. `n/8` top right. `Uzair Ahmad · Pharm.D` bottom left
 `@dr.uzair.m.ahmad` bottom right (`Swipe →` on the cover). Frame 1080 × 1350,
 padding 78 / 88 / 76.
 
-**Mascot.** `mascot-master.webp` (365 × 900, transparent) is the arms-crossed
-lab-coat pose and the only one at usable resolution; `buddy-wave.webp`
-(150 × 320) is too small to place above about 150 px. Both are from
-uzair-portfolio-murex.vercel.app. The mascot appears on the cover and the close,
-not on every slide, and never covers a word.
+**Mascot.** The real library, not the two files scraped off the portfolio
+site. These come from Uzair's "Uzair video studio" artifact, where they were
+cut out properly: upscaled 4× with Real-ESRGAN, background removed with
+rembg's `birefnet-general`. All six are 520 px tall, RGBA, in `mascot/`:
 
-Both files are uploaded to the carousel artifact as assets and referenced by
-their `/_blob/` urls in `gen.py`.
+| pose | size | reads as |
+|---|---|---|
+| `present.webp` | 344 × 520 | arms open, lab coat — the cover |
+| `wave.webp` | 244 × 520 | waving — the sign-off |
+| `tablet.webp` | 233 × 520 | reading a device |
+| `ai.webp` | 288 × 520 | holding an AI hologram, black hoodie — for dark boards |
+| `point-right.webp` | 304 × 520 | pointing at the next thing |
+| `idea.webp` | 237 × 520 | finger up, mid-sentence |
+
+The character is identity-locked and is used exactly as drawn — never
+recoloured, never ghosted back, never procedurally rebuilt. Chibi 3D
+collectible style: curly dark hair, thin moustache and goatee, white lab coat
+with a blue cross badge, navy polo, navy cargo trousers, white-and-blue
+sneakers, black smartwatch.
+
+He appears on the cover and the close only. Slides 2–7 carry the argument and
+measure full to the pixel; a figure on any of them would cost a point of it.
+He never covers a word.
+
+All six are uploaded to the carousel artifact as assets and referenced by their
+`/_blob/` urls through the `POSE` dict in `gen.py`.

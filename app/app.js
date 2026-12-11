@@ -194,10 +194,13 @@ function showScreening(r) {
     : `Ground truth for this sample, from the held-out test set: <b>grade ${truthGrade} — ${esc(DR_GRADES[truthGrade].n)}</b>.`;
   $("#heat").disabled = false;
   $("#toCase").disabled = false;
-  $("#plan").disabled = !sample;
+  const canPlan = !!(sample || window.NigahbanOffline);
+  $("#plan").disabled = !canPlan;
   $("#planhint").textContent = sample
-    ? "The agent will read this screening result directly."
-    : "The agent needs Claude, which this view cannot reach.";
+    ? "The case manager will read this screening result directly."
+    : canPlan
+      ? "No model here, so the plan is built from the written protocol, on this device. Every step it takes is printed beside it."
+      : "Planning is unavailable: offline.js did not load.";
 }
 
 /* ------------------------------------------------- the patient's own words
@@ -425,7 +428,7 @@ function agentTools() {
 }
 
 async function runAgent(extra) {
-  if (!sample) return;
+  if (!sample) return runProtocol(extra);
   $("#plan").disabled = true;
   $("#plan").textContent = "Thinking…";
   $("#plan").setAttribute("aria-busy", "true");
@@ -455,12 +458,39 @@ Work through it now. Call get_screening_result, then search_clinics, then save_c
   $("#plan").textContent = currentPlan ? "Re-run the plan" : "Build the care plan";
 }
 
+/* The same plan, derived rather than generated. It runs in a few
+   milliseconds, needs no network, and every branch it takes is printed in
+   the log beside it. */
+async function runProtocol(extra) {
+  const OFF = window.NigahbanOffline;
+  if (!OFF || !screening) return;
+  const btn = $("#plan");
+  btn.disabled = true; btn.setAttribute("aria-busy", "true");
+  $("#agentlog").innerHTML = "";
+  logStep("•", "<b>on-device protocol</b> — no model, no network");
+  try {
+    currentPlan = OFF.plan({
+      screening, ctx: patientContext(), clinics: CLINICS,
+      gradeNames: DR_GRADES.map(g => g.n),
+      coverage: META.coverage_target || 0.9,
+      onStep: logStep,
+    });
+    renderPlan(currentPlan);
+    if (extra) logStep("•", esc(extra));
+  } catch (e) {
+    logStep("!", `the protocol could not finish: ${esc(e && e.message ? e.message : e)}`);
+  }
+  btn.disabled = false; btn.removeAttribute("aria-busy");
+  btn.textContent = currentPlan ? "Re-run the plan" : "Build the care plan";
+}
+
 function renderPlan(p) {
   $("#planout").hidden = false;
   const cls = p.urgency === "urgent" ? "r" : p.urgency === "referable" ? "a" : "g";
   const pill = $("#plan_urgency"); pill.className = `pill ${cls}`; pill.textContent = p.urgency;
   const clinic = CLINICS.find(c => c.id === p.clinic_id);
-  $("#plan_clinic").textContent = clinic ? `${clinic.name} — ${clinic.city} (${clinic.cost})` : p.clinic_id;
+  $("#plan_clinic").textContent = (clinic ? `${clinic.name} — ${clinic.city} (${clinic.cost})` : p.clinic_id) +
+    (p.source === "protocol" ? " · written on this device from the protocol" : "");
   const sb = $("#scriptbox");
   sb.textContent = p.patient_script_native + "\n\n— — —\n\n" + p.patient_script_english;
   sb.className = /[؀-ۿ]/.test(p.patient_script_native) ? "urdu" : "";
@@ -478,7 +508,7 @@ function renderPlan(p) {
 async function loadRegistry() {
   const list = $("#reglist"), kp = $("#regkpis");
   list.setAttribute("aria-busy", "true");
-  if (!db) { list.innerHTML = '<p class="muted small">The registry needs sign-in, which this view cannot reach.</p>'; list.setAttribute("aria-busy", "false"); return; }
+  if (!db) { list.innerHTML = '<p class="muted small">The registry could not start: offline.js did not load and there is no hosted store.</p>'; list.setAttribute("aria-busy", "false"); return; }
   let snap;
   try { snap = await db.collection("cases").orderBy("created", "desc").limit(100).get(); }
   catch (e) { list.innerHTML = '<p class="muted small">Could not read the registry. Check the connection and open this tab again.</p>'; list.setAttribute("aria-busy", "false"); return; }
@@ -506,6 +536,42 @@ async function loadRegistry() {
       </div></div>`;
   }).join("");
   list.setAttribute("aria-busy", "false");
+}
+
+/* A registry that lives in one browser is only trustworthy if the person
+   can see it, take it away and wipe it. Three buttons, no settings screen. */
+function showLocalRegistryTools() {
+  if (document.getElementById("regtools")) return;
+  const host = document.getElementById("registry").querySelector(".panel");
+  const d = document.createElement("div");
+  d.id = "regtools";
+  d.innerHTML =
+    `<p class="muted small" style="margin-top:18px">These cases are stored in <b>this browser on this device</b> and have
+     never been sent anywhere. Clearing the browser's site data deletes them, so export before you do.</p>
+     <div class="row"><button class="btn ghost" id="regexport" type="button">Export as JSON</button>
+     <button class="btn ghost" id="regcsv" type="button">Export as CSV</button>
+     <button class="btn ghost" id="regclear" type="button">Erase the registry</button></div>`;
+  host.appendChild(d);
+  const dl = (name, text, type) => {
+    const u = URL.createObjectURL(new Blob([text], { type }));
+    const a = document.createElement("a");
+    a.href = u; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
+  };
+  const stamp = () => new Date().toISOString().slice(0, 10);
+  document.getElementById("regexport").addEventListener("click", () =>
+    dl(`nigahban-registry-${stamp()}.json`, db.exportJson(), "application/json"));
+  document.getElementById("regcsv").addEventListener("click", async () => {
+    const snap = await db.collection("cases").orderBy("created", "desc").limit(5000).get();
+    const cols = ["ref", "age", "sex", "city", "grade", "urgency", "clinic", "outcome", "outcome_reason", "created"];
+    const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const body = snap.docs.map(d2 => cols.map(c => q(d2.data()[c])).join(",")).join("\n");
+    dl(`nigahban-registry-${stamp()}.csv`, cols.join(",") + "\n" + body, "text/csv");
+  });
+  document.getElementById("regclear").addEventListener("click", () => {
+    if (!confirm("Erase every case stored in this browser? This cannot be undone. Export first if you need them.")) return;
+    db.clear(); loadRegistry();
+  });
 }
 
 /* The pharmacist's own locale formats the date, not ours. */
@@ -679,6 +745,13 @@ $("#reglist").addEventListener("click", async e => {
   }
   if (act === "replan") {
     document.querySelector('.tab[data-tab="case"]').click();
+    if (!sample) {
+      // the protocol's second pass: say plainly that the first lever failed
+      // and that the pharmacist must change the input, because a rule set
+      // re-run on the same facts returns the same plan
+      runProtocol("this patient did not attend — change what you recorded as the barrier, or pick a different clinic, then run it again. A protocol given the same facts returns the same plan.");
+      return;
+    }
     runAgent(`IMPORTANT — THIS IS A RE-PLAN. The patient did NOT attend after the previous plan. The previous plan sent them to "${currentPlan ? currentPlan.clinic_id : "a clinic"}" with this strategy: "${currentPlan ? currentPlan.barrier_strategy : "unknown"}". It failed. Do not repeat it. Work out what else could be blocking them, choose a different lever — a different hospital, a different day, involving a family member, a shorter first visit — and write a genuinely different plan.`);
   }
 });
@@ -750,10 +823,23 @@ $("#run").addEventListener("click", async () => {
   const use = (n) => (window.claude && window.claude.use)
     ? Promise.resolve(window.claude.use(n)).catch(() => null) : Promise.resolve(null);
   [sample, db, tts] = await Promise.all([use("sample"), use("db"), use("tts")]);
+
+  /* Outside Claude there is no language model and no hosted registry. The
+     product does not lose three features over that: the plan comes from the
+     protocol in offline.js, the registry lives in this browser, and the
+     voice is the browser's own. Which one is running is stated, not hidden. */
+  const OFF = window.NigahbanOffline;
+  if (!db && OFF) db = OFF.db;
+  if (!tts && OFF && OFF.tts.has("en")) tts = OFF.tts;
+
   $("#astatus").innerHTML = sample
-    ? `<b>● Case manager ready</b>${db ? " · registry on" : ""}`
-    : "Agent unavailable in this view";
-  if (!sample) $("#astatus").classList.add("warn");
-  if (screening) { $("#plan").disabled = !sample; }
+    ? `<b>● Case manager: AI</b>${db ? (db.local ? " · registry on this device" : " · registry on") : ""}`
+    : `<b>● Case manager: on-device protocol</b>${db && db.local ? " · registry on this device" : ""}`;
+  $("#astatus").classList.toggle("warn", !sample && !OFF);
+  $("#astatus").title = sample
+    ? "A language model plans the referral, with the clinic directory as a tool."
+    : "No model here, so the plan is built from the written protocol in the browser. Same plan object, fully auditable.";
+  if (screening) $("#plan").disabled = !(sample || OFF);
   if (db) loadRegistry();
+  if (db && db.local) showLocalRegistryTools();
 })();

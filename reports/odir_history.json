@@ -4,76 +4,111 @@
     "loss": 2.585606094970498,
     "val_macro_auc": 0.6330785780068693,
     "val_macro_f1": 0.20279198060042322,
-    "minutes": 2.5
+    "minutes": 3.1
   },
   {
     "epoch": 1,
     "loss": 1.8394757172753733,
     "val_macro_auc": 0.7908569121391715,
     "val_macro_f1": 0.3830943770682198,
-    "minutes": 2.3
+    "minutes": 2.8
   },
   {
     "epoch": 2,
     "loss": 1.70342807744139,
     "val_macro_auc": 0.8310763133532066,
     "val_macro_f1": 0.48989424669864207,
-    "minutes": 2.4
+    "minutes": 2.7
   },
   {
     "epoch": 3,
     "loss": 1.5379361225071775,
     "val_macro_auc": 0.8516884228598887,
     "val_macro_f1": 0.49558648742139194,
-    "minutes": 2.4
+    "minutes": 2.7
   },
   {
     "epoch": 4,
     "loss": 1.2852075087126864,
     "val_macro_auc": 0.8609590574883518,
     "val_macro_f1": 0.5099950604271495,
-    "minutes": 2.4
+    "minutes": 9.8
   },
   {
     "epoch": 5,
     "loss": 1.1728952982092415,
     "val_macro_auc": 0.8643508036729449,
     "val_macro_f1": 0.541286425561032,
-    "minutes": 2.5
+    "minutes": 2.6
   },
   {
     "epoch": 6,
     "loss": 1.0682955634209417,
     "val_macro_auc": 0.8688793604855432,
     "val_macro_f1": 0.5441308175821571,
-    "minutes": 2.5
+    "minutes": 2.7
   },
   {
     "epoch": 7,
     "loss": 1.0081736628086335,
     "val_macro_auc": 0.8727611993138638,
     "val_macro_f1": 0.5432298527235198,
-    "minutes": 2.4
+    "minutes": 3.0
   },
   {
     "epoch": 8,
     "loss": 0.9164376079395253,
     "val_macro_auc": 0.8706211863621085,
     "val_macro_f1": 0.5492523087466163,
-    "minutes": 12.1
+    "minutes": 2.9
   },
   {
     "epoch": 9,
     "loss": 0.862879159950441,
     "val_macro_auc": 0.8708211098632159,
     "val_macro_f1": 0.5950616239610076,
-    "minutes": 36.6
+    "minutes": 3.0
   },
   {
     "epoch": 10,
     "loss": 0.7947264789573608,
     "val_macro_auc": 0.871048895168612,
     "val_macro_f1": 0.6007177267291796,
-    "minutes": 43.4
+    "minutes": 9.1
+  },
+  {
+    "epoch": 11,
+    "loss": 0.7247279682146606,
+    "val_macro_auc": 0.8709114809627336,
+    "val_macro_f1": 0.6165309225428861,
+    "minutes": 2.4
+  },
+  {
+    "epoch": 12,
+    "loss": 0.677666962146759,
+    "val_macro_auc": 0.8694301769770343,
+    "val_macro_f1": 0.6086499703805885,
+    "minutes": 3.8
+  },
+  {
+    "epoch": 13,
+    "loss": 0.6498819786694742,
+    "val_macro_auc": 0.8677631445595781,
+    "val_macro_f1": 0.6076773799726074,
+    "minutes": 7.3
+  },
+  {
+    "epoch": 14,
+    "loss": 0.6367807040611903,
+    "val_macro_auc": 0.8661407249770525,
+    "val_macro_f1": 0.608815670473452,
+    "minutes": 2.3
+  },
+  {
+    "epoch": 15,
+    "loss": 0.6328057728467449,
+    "val_macro_auc": 0.8661264060642715,
+    "val_macro_f1": 0.6067629234849697,
+    "minutes": 2.7
   }
 ]

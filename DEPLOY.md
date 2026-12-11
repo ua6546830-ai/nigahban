@@ -1,0 +1,81 @@
+# Deploying Nigahban
+
+The repository is the source of truth. Once Vercel is connected to it, every
+`git push` to `main` redeploys automatically — that is the "change it here and
+it changes there" part, and it needs setting up exactly once.
+
+**Repository:** https://github.com/ua6546830-ai/nigahban
+
+## One-time setup (about two minutes, and only you can do it)
+
+1. Go to https://vercel.com/new
+2. **Import Git Repository** → pick `ua6546830-ai/nigahban`.
+   If the repo is not listed, click *Adjust GitHub App Permissions* and grant
+   Vercel access to it.
+3. Leave every build setting alone. `vercel.json` in the repo root already
+   says what to do:
+   - Framework Preset: **Other** (`"framework": null`)
+   - Build Command: **empty** — nothing is compiled
+   - Output Directory: **`app`**
+   - Install Command: **empty**
+4. Click **Deploy**.
+
+That's it. There are no environment variables and no secrets; the app is
+static and the model runs in the browser.
+
+## What you get
+
+- A production URL on every push to `main`.
+- A preview URL on every pull request and every other branch.
+- Rollback to any previous deployment from the Vercel dashboard.
+
+## Why the headers in `vercel.json` matter
+
+The grader runs ONNX Runtime Web with threaded WASM. That needs
+`SharedArrayBuffer`, and browsers only hand that out on a cross-origin
+isolated page, which is what these two headers do:
+
+```
+Cross-Origin-Opener-Policy:   same-origin
+Cross-Origin-Embedder-Policy: require-corp
+```
+
+If you ever move the app to another host, carry those two headers with it or
+inference silently falls back to single-threaded and gets several times
+slower. `.wasm` must also be served as `application/wasm`, which the third
+header block handles.
+
+## What is deployed, and what is not
+
+`outputDirectory` is `app`, so only `app/` is published: the screening page,
+the ONNX runtime, the model and the sample fundus images. The deck, poster,
+carousel, manual, marketing films and training code all live in the repo and
+are **not** on the public URL. That is deliberate — the deck and the films are
+yours to hand out, not to leave sitting on a guessable path.
+
+To publish one of them later, add it to `app/` or give it its own Vercel
+project with a different `outputDirectory`.
+
+## Changing something after it is live
+
+```bash
+git add -A
+git commit -m "what changed"
+git push
+```
+
+Vercel picks it up within a few seconds. Nothing else to run.
+
+## Rebuilding the assets that are committed as files
+
+The films, boards and deck are rendered, not hand-drawn, so a wrong number is
+a one-line edit plus a re-run:
+
+```bash
+cd marketing/v2
+python3 vo.py reel-a && python3 sfx.py reel-a   # if the script changed
+node shoot3.js reel-a && ./encode.sh reel-a      # the film
+node shootcards.js                               # the carousel boards
+```
+
+— Dr Uzair Ahmad, R.Ph.

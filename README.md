@@ -6,6 +6,10 @@ Built for **HealthaCon 2027** (PharmEvo × Technology Park & Incubation Center, 
 by **Dr Uzair Ahmad, R.Ph.** — pharmacist and independent builder.
 [uzair-portfolio-murex.vercel.app](https://uzair-portfolio-murex.vercel.app/)
 
+Source: [github.com/ua6546830-ai/nigahban](https://github.com/ua6546830-ai/nigahban) ·
+Deploying it: [DEPLOY.md](DEPLOY.md) ·
+The films and the feed copy: [marketing/v2](marketing/v2/README.md)
+
 > **Not a medical device.** A research prototype trained on United States (EyePACS) and
 > Chinese (ODIR-5K) screening populations. It has not been validated on Pakistani eyes
 > and is not registered with DRAP. It triages toward a human ophthalmologist; it does

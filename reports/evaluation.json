@@ -1,0 +1,156 @@
+{
+  "alpha": 0.1,
+  "coverage_target": 0.9,
+  "diabetic_retinopathy": {
+    "qwk": 0.7326895381454026,
+    "accuracy": 0.7331340734415029,
+    "thresholds": [
+      0.9072,
+      1.6836,
+      2.2112,
+      2.9226
+    ],
+    "confusion": [
+      [
+        4633,
+        451,
+        54,
+        20,
+        4
+      ],
+      [
+        368,
+        98,
+        22,
+        1,
+        0
+      ],
+      [
+        309,
+        254,
+        230,
+        232,
+        33
+      ],
+      [
+        11,
+        12,
+        18,
+        94,
+        40
+      ],
+      [
+        5,
+        8,
+        8,
+        25,
+        96
+      ]
+    ],
+    "referable": {
+      "auc": 0.9030251122086195,
+      "sensitivity_at_90spec": 0.744,
+      "specificity_at_90spec": 0.9000176959830118,
+      "operating_point": 0.324226438999176,
+      "prevalence": 0.19570167947623116
+    },
+    "sight_threatening": {
+      "auc": 0.9594743724353509,
+      "prevalence": 0.04511813265015656
+    },
+    "n": 7026,
+    "conformal": {
+      "qhat": 0.7725615501403809,
+      "empirical_coverage": 0.894534585824082,
+      "mean_set_size": 1.5587816680899516,
+      "set_size_histogram": [
+        0,
+        3467,
+        3192,
+        367,
+        0,
+        0
+      ],
+      "auto_cleared_fraction": 0.49345288926843156,
+      "accuracy_on_auto_cleared": 0.8728006922411307,
+      "accuracy_if_no_deferral": 0.7944776544264162,
+      "deferred_fraction": 0.5065471107315684,
+      "n": 7026
+    },
+    "workload_per_1000": {
+      "screens": 1000,
+      "sent_to_ophthalmologist": 507,
+      "resolved_without_a_specialist": 493,
+      "specialist_load_reduction_pct": 49.3
+    },
+    "backbone": "mobilenetv3_large_100"
+  },
+  "ocular_disease": {
+    "classes": [
+      "Normal",
+      "Diabetic retinopathy",
+      "Glaucoma",
+      "Cataract",
+      "AMD",
+      "Hypertensive retinopathy",
+      "Pathological myopia",
+      "Other abnormality"
+    ],
+    "macro_auc": 0.8713087263357389,
+    "per_class_auc": {
+      "Normal": 0.7932836650728345,
+      "Diabetic retinopathy": 0.7664746106890773,
+      "Glaucoma": 0.9346845770192966,
+      "Cataract": 0.9785195936139331,
+      "AMD": 0.9439376876876877,
+      "Hypertensive retinopathy": 0.769887706855792,
+      "Pathological myopia": 0.9982062780269059,
+      "Other abnormality": 0.7854756917203841
+    },
+    "macro_f1": 0.5301798563083583,
+    "accuracy": 0.5207253886010362,
+    "test_distribution": [
+      529,
+      279,
+      57,
+      53,
+      48,
+      30,
+      43,
+      119
+    ],
+    "n": 1158,
+    "split": "patient-level (no eye of a patient spans splits)",
+    "conformal": {
+      "qhat": 0.9279762506484985,
+      "empirical_coverage": 0.8946459412780656,
+      "mean_set_size": 2.841105354058722,
+      "set_size_histogram": [
+        0,
+        244,
+        210,
+        306,
+        296,
+        88,
+        14,
+        0,
+        0
+      ],
+      "auto_cleared_fraction": 0.21070811744386875,
+      "accuracy_on_auto_cleared": 0.7950819672131147,
+      "accuracy_if_no_deferral": 0.5207253886010362,
+      "deferred_fraction": 0.7892918825561313,
+      "n": 1158
+    },
+    "workload_per_1000": {
+      "screens": 1000,
+      "sent_to_ophthalmologist": 789,
+      "resolved_without_a_specialist": 211,
+      "specialist_load_reduction_pct": 21.1
+    }
+  },
+  "artifacts": {
+    "nigahban.onnx": 17.1,
+    "nigahban-ocular.onnx": 17.11
+  }
+}

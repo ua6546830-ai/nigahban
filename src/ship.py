@@ -130,6 +130,7 @@ def main():
                 "n_test": (dr.get("conformal") or {}).get("n"),
                 "qwk": dr.get("qwk"),
                 "referable_auc": (dr.get("referable") or {}).get("auc"),
+                "sight_threatening_auc": (dr.get("sight_threatening") or {}).get("auc"),
                 "referable_sensitivity": (dr.get("referable") or {}).get("sensitivity"),
                 "referable_specificity": (dr.get("referable") or {}).get("specificity"),
                 "empirical_coverage": conf.get("empirical_coverage"),

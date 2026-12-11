@@ -8,7 +8,7 @@ Go and watch a screening camp. You get photographed, handed a paper slip, sent h
 
 So I built the part after the number. Nigahban is offline AI for diabetic retinopathy screening: it grades a retina photo on a pharmacist's phone, in the pharmacy, with the phone in airplane mode. Then it names the nearest charitable eye unit, quotes the cost before anyone travels, reads it out in Urdu, and calls on day 10.
 
-Honest about the model: 0.745 QWK on held-out data, 90% coverage prediction sets, not validated in a clinic, not a medical device. The screen says so every time.
+Honest about the model: 0.903 AUC for referable retinopathy on 7,026 held-out eyes, 0.959 for sight-threatening disease, prediction sets covering 89.5% against a 90% target. Not validated in a clinic. Not a medical device. The screen says so every time.
 
 We didn't solve blindness in 2016. We stopped at the number.
 

@@ -86,5 +86,7 @@ screenshot, not the drawing.
 - **Every number on screen is sourced.** 90.3% sensitivity, 98.1%
   specificity and 128,175 images are Gulshan et al., JAMA, December 2016.
   30.8% adult prevalence and 33 million adults are the IDF Diabetes Atlas.
-  0.745 QWK and 90% coverage are this repo's own held-out numbers. Rs 0 is
+  0.903 referable AUC, 0.959 sight-threatening AUC and 89.5% conformal
+  coverage are this repo's own numbers on 7,026 held-out eyes, written by
+  `src/finalize.py` into `reports/evaluation.json`. Rs 0 is
   what a charitable eye unit charges. Nothing is invented.

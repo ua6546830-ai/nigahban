@@ -10,7 +10,7 @@ Nigahban grades a retina photo in the browser on a pharmacist's phone. 17 MB. No
 
 Then it does the part nobody builds. It names the nearest charitable eye unit. It quotes the cost before anyone travels. It reads the plan out in Urdu. On day 10 it calls, whether or not they went.
 
-I'd rather be honest about it. Held-out agreement with ophthalmologist grading is 0.745 QWK, with 90% coverage prediction sets. No clinical validation. Not a medical device. The screen says so every time, because in a district with no ophthalmologist, a tool that hides its own limits is worse than no tool.
+I'd rather be honest about it. On 7,026 held-out eyes it gets 0.903 AUC for referable retinopathy and 0.959 for sight-threatening disease, and its prediction sets cover the truth 89.5% of the time against a 90% target. No clinical validation. Not a medical device. The screen says so every time, because in a district with no ophthalmologist, a tool that hides its own limits is worse than no tool.
 
 Built solo for HealthaCon 2027 at ICCBS. I'm looking for co-founders, specifically people who've worked a counter, or run a screening camp and watched where the trail goes cold.
 

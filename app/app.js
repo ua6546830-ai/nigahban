@@ -33,6 +33,7 @@ const CLINICS = [
 let drSession = null, ocSession = null, META = {}, OCMETA = {};
 let sample = null, db = null, tts = null, dictation = null;
 let lastCanvas = null, lastCam = null, heatOn = false, truthGrade = null;
+let SAMPLES = null, SAMPLE = null;   // the demo eyes and which one is loaded
 let screening = null, currentPlan = null;
 
 const $ = s => document.querySelector(s);
@@ -191,7 +192,8 @@ function showScreening(r) {
     <tr><td>Mean brightness</td><td>${r.quality.brightness.toFixed(0)}</td></tr>
     <tr><td>Both models, this device</td><td>${r.ms} ms</td></tr>`;
   $("#truth").innerHTML = truthGrade === null ? ""
-    : `Ground truth for this sample, from the held-out test set: <b>grade ${truthGrade} — ${esc(DR_GRADES[truthGrade].n)}</b>.`;
+    : `Ground truth for this sample, from the held-out test set: <b>grade ${truthGrade} — ${esc(DR_GRADES[truthGrade].n)}</b>.`
+      + (SAMPLE && SAMPLE.note ? `<br><span class="muted small">Why this eye is here: ${esc(SAMPLE.note)}</span>` : "");
   $("#heat").disabled = false;
   $("#toCase").disabled = false;
   const canPlan = !!(sample || window.NigahbanOffline);
@@ -601,8 +603,9 @@ async function saveCase() {
 }
 
 /* ------------------------------------------------------------------ wire */
-function handleImage(img, truth) {
+function handleImage(img, truth, rec) {
   truthGrade = truth === undefined ? null : truth;
+  SAMPLE = rec || null;
   lastCanvas = cropRetina(img); lastCam = null; heatOn = false;
   $("#heat").textContent = "Heat map: off";
   renderHeat();
@@ -793,14 +796,53 @@ $("#run").addEventListener("click", async () => {
 
 /* ---------------------------------------------------------------- boot */
 (async () => {
+  // The demo eyes are chosen by src/pick_samples.py against a written rule:
+  // the median correct eye per grade, one deliberate miss, one the capture
+  // gate refuses. Picking the five the model happens to nail is a bad way to
+  // demo a model and a worse way to trust one.
   const sm = $("#samples");
-  sm.innerHTML = [0, 1, 2, 3, 4].map(i =>
-    `<button type="button" data-s="${i}" aria-label="Load sample eye ${i + 1}, a known grade ${i} retina">Sample ${i + 1}</button>`).join("");
+  try { SAMPLES = await (await fetch("samples.json")).json(); } catch (e) { SAMPLES = null; }
+  const list = (SAMPLES && SAMPLES.samples) ||
+    [0, 1, 2, 3, 4].map(i => ({ file: `sample${i}.jpg`, truth: i, role: "typical" }));
+  const LABEL = { miss: "A miss", ungradable: "Ungradable" };
+  sm.innerHTML = list.map((x, i) => {
+    const lab = LABEL[x.role] || `Grade ${x.truth}`;
+    const aria = x.role === "miss" ? "Load the sample eye this model gets wrong"
+      : x.role === "ungradable" ? "Load the sample photograph the capture check refuses"
+      : `Load a held-out eye with ground-truth grade ${x.truth}`;
+    return `<button type="button" data-i="${i}" aria-label="${aria}"${x.role !== "typical" ? ' class="alt"' : ""}>${lab}</button>`;
+  }).join("");
   sm.addEventListener("click", e => {
-    const b = e.target.closest("button[data-s]"); if (!b) return;
-    const g = +b.dataset.s, im = new Image();
-    im.onload = () => handleImage(im, g); im.src = `sample${g}.jpg`;
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    const x = list[+b.dataset.i], im = new Image();
+    im.onload = () => handleImage(im, x.truth, x); im.src = x.file;
   });
+
+  // How good is it, in the page, not in a README.
+  try {
+    const ev = await (await fetch("evaluation.json")).json();
+    const d = ev.dr, o = ev.ocular;
+    const pc = v => (v * 100).toFixed(1) + "%";
+    const f3 = v => (v == null ? "&mdash;" : v.toFixed(3));
+    const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+    $("#howgood tbody").innerHTML = [
+      row("Referable retinopathy (grade &ge; 2), AUC", f3(d.referable_auc)),
+      d.sight_threatening_auc != null ? row("Sight-threatening disease, AUC", f3(d.sight_threatening_auc)) : "",
+      row("Agreement with the grader (quadratic kappa)", f3(d.qwk)),
+      row(`Prediction sets: coverage against a ${pc(ev.coverage_target)} target`, pc(d.empirical_coverage)),
+      row("Screens resolved without a specialist", pc(d.auto_cleared_fraction)),
+      row("Of those, graded correctly", pc(d.accuracy_on_auto_cleared)),
+      row("Eight ocular findings, macro AUC", f3(o.macro_auc)),
+    ].join("");
+    $("#howgoodnote").textContent =
+      `Measured on ${d.n_test.toLocaleString()} held-out retinas and ${o.n_test.toLocaleString()} held-out ocular `
+      + `studies, neither seen in training or calibration. Per 1,000 screens it sends `
+      + `${d.workload.sent_to_ophthalmologist} to an ophthalmologist and settles the rest here. `
+      + `This is a triage aid, not a diagnosis: it has never been validated in a clinic and it is not an `
+      + `approved medical device.`;
+  } catch (e) {
+    $("#howgood tbody").innerHTML = '<tr><td>No evaluation report shipped with this build</td><td>&mdash;</td></tr>';
+  }
 
   try {
     ort.env.wasm.wasmPaths = "./"; ort.env.wasm.numThreads = 1; ort.env.logLevel = "error";

@@ -1,0 +1,102 @@
+{
+  "source": "EyePACS held-out test split, never seen in training or calibration",
+  "scan_size": 3000,
+  "samples": [
+    {
+      "file": "sample0.jpg",
+      "test_index": 4938,
+      "truth": 0,
+      "role": "typical",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 2059 grade-0 eyes it gets right in this scan (rank 1030/2059 by confidence, so neither its best nor its worst)",
+      "probs": [
+        0.674,
+        0.2717,
+        0.0508,
+        0.0034,
+        0.0002
+      ]
+    },
+    {
+      "file": "sample1.jpg",
+      "test_index": 5541,
+      "truth": 1,
+      "role": "typical",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 12 grade-1 eyes it gets right in this scan (rank 7/12 by confidence, so neither its best nor its worst)",
+      "probs": [
+        0.3235,
+        0.459,
+        0.2015,
+        0.0149,
+        0.001
+      ]
+    },
+    {
+      "file": "sample2.jpg",
+      "test_index": 5916,
+      "truth": 2,
+      "role": "typical",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 242 grade-2 eyes it gets right in this scan (rank 122/242 by confidence, so neither its best nor its worst)",
+      "probs": [
+        0.0108,
+        0.0526,
+        0.54,
+        0.301,
+        0.0956
+      ]
+    },
+    {
+      "file": "sample3.jpg",
+      "test_index": 6796,
+      "truth": 3,
+      "role": "typical",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 41 grade-3 eyes it gets right in this scan (rank 21/41 by confidence, so neither its best nor its worst)",
+      "probs": [
+        0.0122,
+        0.0237,
+        0.3709,
+        0.5337,
+        0.0595
+      ]
+    },
+    {
+      "file": "sample4.jpg",
+      "test_index": 6986,
+      "truth": 4,
+      "role": "typical",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 39 grade-4 eyes it gets right in this scan (rank 20/39 by confidence, so neither its best nor its worst)",
+      "probs": [
+        0.0036,
+        0.0038,
+        0.0436,
+        0.1206,
+        0.8284
+      ]
+    },
+    {
+      "file": "sample-miss.jpg",
+      "test_index": 6176,
+      "truth": 2,
+      "role": "miss",
+      "note": "the model gets this one WRONG: a held-out grade-2 eye it calls grade 0. Shipped on purpose. Watch what the confidence set does, and read the disclaimer again.",
+      "probs": [
+        0.3415,
+        0.2512,
+        0.3393,
+        0.0597,
+        0.0083
+      ]
+    },
+    {
+      "file": "sample-ungradable.jpg",
+      "test_index": 5776,
+      "truth": 2,
+      "role": "ungradable",
+      "note": "the capture-quality gate refuses this photograph rather than guessing at it: the retina fills too little of the frame; the image is out of focus; the image is too dark",
+      "quality": {
+        "coverage": 0.147,
+        "brightness": 16.4,
+        "focus": 2.5
+      }
+    }
+  ]
+}

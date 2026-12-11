@@ -29,7 +29,7 @@ phrases that matter — *diabetic retinopathy screening*, *offline AI*,
 | 06 | The turn | So I stopped designing for the clinic · mascot `idea` |
 | 07 | The product | The phone, grading offline |
 | 08 | The part after | Clinic named, cost quoted, read in Urdu, call on day 10 |
-| 09 | Honest about it | 0.745 QWK, 90% coverage, no clinical validation, not a device |
+| 09 | Honest about it | 0.903 referable AUC, 0.959 sight-threatening, 49% resolved without a specialist, no clinical validation |
 | 10 | Nigahban | The sign-off · mascot `present` |
 
 Alt text for the set, if you are pasting it in: *Ten dark-blue slides about
@@ -46,6 +46,7 @@ the app, and an illustrated pharmacist character.*
 | ~15 ophthalmologists per million | Pakistan ophthalmic workforce estimates |
 | 1 per 66,000 people | Arithmetic on the line above |
 | 90.3% sensitivity, 98.1% specificity, 128,175 images, 54 graders | Gulshan et al., *JAMA* 318(22), December 2016 |
-| 0.745 QWK, 90% coverage prediction sets | This repo, held-out EyePACS split, `reports/` |
+| 0.903 referable AUC, 0.959 sight-threatening AUC, 0.733 QWK, 89.5% conformal coverage, 49.3% resolved without a specialist | This repo, 7,026 held-out EyePACS eyes, `reports/evaluation.json` |
+| 0.871 macro AUC across eight ocular findings | This repo, 1,158 held-out ODIR-5K eyes, patient-level split |
 | 17 MB, half a second, no internet | The shipped ONNX graph and its browser runtime |
 | Rs 0 | What a charitable eye unit (e.g. LRBT) charges |

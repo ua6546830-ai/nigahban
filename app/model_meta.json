@@ -19,5 +19,12 @@
   "size_mb": 17.1,
   "sha256_12": "fc292d86ed0e",
   "val_qwk": 0.745379338065548,
-  "epoch": 7
+  "epoch": 7,
+  "qhat": 0.7725615501403809,
+  "coverage_target": 0.9,
+  "empirical_coverage": 0.894534585824082,
+  "mean_set_size": 1.5587816680899516,
+  "auto_cleared_fraction": 0.49345288926843156,
+  "test_qwk": 0.7326895381454026,
+  "referable_auc": 0.9030251122086195
 }

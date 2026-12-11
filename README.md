@@ -8,7 +8,7 @@ by **Dr Uzair Ahmad, R.Ph.** — pharmacist and independent builder.
 
 Source: [github.com/ua6546830-ai/nigahban](https://github.com/ua6546830-ai/nigahban) ·
 Deploying it: [DEPLOY.md](DEPLOY.md) ·
-The films and the feed copy: [marketing/v2](marketing/v2/README.md)
+The films and the feed copy: [marketing/v3](marketing/v3/README.md)
 
 > **Not a medical device.** A research prototype trained on United States (EyePACS) and
 > Chinese (ODIR-5K) screening populations. It has not been validated on Pakistani eyes

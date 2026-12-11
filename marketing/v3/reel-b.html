@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Nigahban — we stopped at the number</title>
+<link rel="stylesheet" href="film.css">
+<!-- =====================================================================
+     REEL B — "We stopped at the number"
+
+     23 shots in 34.3 seconds. 1.49 s a cut.
+
+     THE CURRENT is LEFT, as in reel A, so the two films read as one hand.
+     Spent vectors:
+       up  on the three conclusions — SOLVED, NOT THE MODEL, THE NUMBER
+       z   the arrival of the paper, the arrival of the dead end, and 2016
+           coming back at the close
+
+     POLARITY. Off-white is the published literature and the build — the
+     places where the thing is supposedly solved. Ink is Karachi. One blue
+     shot: IT ENDS HERE, the only moment the film raises its voice.
+
+     EVERY NUMBER ON SCREEN IS SOURCED. 90.3% sensitivity, 98.1%
+     specificity and 128,175 training images are Gulshan et al., JAMA,
+     December 2016. 30.8% adult prevalence and 33 million adults are the
+     IDF Diabetes Atlas. Nothing here is invented, including the Rs 0 —
+     that is what a charitable eye unit charges.
+     ===================================================================== -->
+</head><body><div id="stage">
+  <div id="rail"></div>
+  <div id="vig"></div>
+  <div id="flash"></div>
+  <div id="end"><div class="wrap">
+    <div class="cross cr"></div>
+    <h1>NIGAH<span>BAN</span></h1>
+    <div class="ur">نگہبان</div>
+    <div class="tag">The part after the number.<br>Offline grading, a named clinic, a call on day 10.</div>
+  </div>
+  <div class="by">Dr Uzair Ahmad, <b>R.Ph.</b><br>@dr.uzair.m.ahmad<br>HealthaCon 2027</div></div>
+</div>
+<script src="ui.js"></script><script src="film.js"></script>
+<script>
+FILM.boot({
+  name: 'reel-b',
+  endAt: H => 34.30,
+  endHold: 2.9,
+  flash: [[1.92, .3], [18.45, .62], [22.19, .5], [30.40, .3]],
+  shots: H => [
+    // ---- 01  the year it was solved
+    { t: 0.00, kind: 'count', label: '01 | THE YEAR', to: 2016, plain: true, run: .8,
+      kick: '<b>90.3%</b> · JAMA 2016 · nothing changed',
+      sub: 'the year a model learned to see this' },
+    { t: 1.50, kind: 'big', paper: true, v: 'up', label: '01 | ON PAPER', lines: ['IT WAS', '<b>SOLVED.</b>'] },
+
+    // ---- 02  and yet
+    { t: 3.46, kind: 'draw', v: 'z', label: '02 | AND YET', fn: 'retina',
+      w: 860, h: 860, cw: 790, ch: 790, capture: 0, grade: .35, marks_at: .75,
+      marks: [[-.3, -.22, .11, '#E8A13C', 'haemorrhage'], [.26, .18, .09, '#E8A13C', 'hard exudate'],
+              [-.1, .34, .1, '#FF5A4D', 'neovascularisation']] },
+
+    // ---- 03  the evidence, three ways
+    { t: 5.79, kind: 'count', label: '03 | SENSITIVITY', to: 90.3, dec: 1, unit: '%',
+      sub: 'for referable diabetic retinopathy' },
+    { t: 7.30, kind: 'count', label: '03 | THE TRAINING SET', to: 128175, unit: 'images', fs: 168,
+      sub: 'graded by 54 ophthalmologists' },
+    { t: 9.00, kind: 'card', paper: true, v: 'z', label: '03 | PEER REVIEWED',
+      eyebrow: 'JAMA · December 2016', title: 'Gulshan et al.', rows: [
+        { k: 'Sensitivity', v: '90.3%', c: 'b' }, { k: 'Specificity', v: '98.1%', c: 'b' },
+        { k: 'Replicated since', v: 'many times' }] },
+
+    // ---- 04  a decade on
+    { t: 10.67, kind: 'count', label: '04 | A DECADE ON', to: 10, unit: 'years later',
+      sub: 'Karachi, 2026' },
+    { t: 12.10, kind: 'grid', label: '04 | NOBODY', n: 10, hit: 0,
+      sub: 'routine screening programmes a diabetic can walk into' },
+
+    // ---- 05  the bottleneck was never the model
+    { t: 13.95, kind: 'bars', label: '05 | THE BOTTLENECK', rows: [
+        { k: 'THE MODEL', w: 430, v: 'solved' },
+        { k: 'EVERYTHING AFTER', w: 34, v: '—', dim: true }] },
+    { t: 15.30, kind: 'big', paper: true, v: 'up', label: '05 | NOT THE MODEL',
+      lines: ['NOT THE', '<b>MODEL.</b>'] },
+
+    // ---- 06  so watch a camp
+    { t: 16.51, kind: 'mascot', paper: true, label: '06 | A SCREENING CAMP', pose: 'point-right',
+      h: 880, left: true, top: 560, bottom: 840, fs: 94, lines: ['WATCH', 'A CAMP'] },
+
+    // ---- 07  photographed, slipped, sent home
+    { t: 18.16, kind: 'draw', label: '07 | THE PAPER TRAIL', fn: 'slip', vec: 'z',
+      w: 1000, h: 640, cw: 912, ch: 584 },
+    { t: 19.65, kind: 'card', label: '07 | WHAT THEY LEAVE WITH',
+      eyebrow: 'After the camp', title: 'One paper slip', rows: [
+        { k: 'Follow-up booked', v: '—', c: 'r' }, { k: 'Clinic named', v: '—', c: 'r' },
+        { k: 'Anyone checking they went', v: '—', c: 'r' }] },
+
+    // ---- 08  it ends here
+    { t: 21.53, kind: 'big', blue: true, glow: false, v: 'z', label: '08 | IT ENDS HERE', lines: ['IT ENDS', 'HERE.'] },
+
+    // ---- 09  the part after
+    { t: 23.18, kind: 'mascot', paper: true, label: '09 | THE PART AFTER', pose: 'tablet',
+      h: 900, left: true, top: 560, bottom: 840, fs: 92, lines: ['I BUILT', 'THE REST'] },
+    { t: 24.50, kind: 'big', paper: true, label: '09 | AFTER THE NUMBER',
+      lines: ['AFTER THE', '<b>NUMBER</b>'] },
+
+    // ---- 10  three things the number never did
+    { t: 25.38, kind: 'card', label: '10 | THE CLINIC', eyebrow: 'Step one',
+      title: 'The clinic', rows: [
+        { k: 'Nearest charitable eye unit', v: 'named', c: 'b' },
+        { k: 'Chosen on the device, offline', v: 'always' }] },
+    { t: 26.65, kind: 'card', label: '10 | THE PRICE', eyebrow: 'Step two',
+      title: 'The price', rows: [
+        { k: 'Quoted before they travel', v: 'Rs 0', c: 'b' },
+        { k: 'Read out in Urdu', v: 'yes' }] },
+    { t: 27.70, kind: 'count', v: 'up', label: '10 | DAY 10', to: 10, unit: 'days',
+      sub: 'then the phone rings, in their own language' },
+
+    // ---- 11  the product, and the year we stopped at
+    { t: 28.83, kind: 'draw', label: '11 | NIGAHBAN', fn: 'phone', top: 420, bottom: 420,
+      w: 540, h: 1080, cw: 540, ch: 1080, capture: 0, grade: -1, result: .1, marks_at: -1, marks: [],
+      rows: [{ k: 'Clinic named', v: 'free eye unit, nearest first', at: .5 },
+             { k: 'Visit priced', v: 'quoted before they travel', at: .78 }] },
+    { t: 30.30, kind: 'count', v: 'z', label: '11 | 2016', to: 2016, plain: true, run: .5,
+      sub: 'we did not solve it here. We stopped here.' },
+
+    // ---- 12  out
+    { t: 31.78, kind: 'big', paper: true, v: 'up', label: '12 | THE NUMBER',
+      fs: 108, lines: ['WE STOPPED AT', '<b>THE NUMBER</b>'] },
+    { t: 33.15, kind: 'mascot', paper: true, label: '12 | NIGAHBAN', pose: 'present', h: 920,
+      left: true, top: 560, bottom: 840, fs: 92, lines: ['NIGAHBAN'] },
+  ],
+});
+</script></body></html>

@@ -1,0 +1,667 @@
+{
+ "voice": "am_michael",
+ "sr": 24000,
+ "total": 36.85,
+ "lines": [
+  {
+   "i": 0,
+   "text": "You will not feel your eyes going blind.",
+   "t0": 0.0,
+   "t1": 2.186,
+   "words": [
+    {
+     "w": "You",
+     "t0": 0.0,
+     "t1": 0.0648,
+     "punch": false
+    },
+    {
+     "w": "will",
+     "t0": 0.0648,
+     "t1": 0.1648,
+     "punch": false
+    },
+    {
+     "w": "not",
+     "t0": 0.1648,
+     "t1": 0.4148,
+     "punch": false
+    },
+    {
+     "w": "feel",
+     "t0": 0.4148,
+     "t1": 0.7023,
+     "punch": false
+    },
+    {
+     "w": "your",
+     "t0": 0.7023,
+     "t1": 0.8898,
+     "punch": false
+    },
+    {
+     "w": "eyes",
+     "t0": 0.8898,
+     "t1": 1.2523,
+     "punch": false
+    },
+    {
+     "w": "going",
+     "t0": 1.2523,
+     "t1": 1.5773,
+     "punch": false
+    },
+    {
+     "w": "blind",
+     "t0": 1.5773,
+     "t1": 2.186,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Diabetic retinopathy is painless.",
+   "t0": 2.646,
+   "t1": 4.9117,
+   "words": [
+    {
+     "w": "Diabetic",
+     "t0": 2.6656,
+     "t1": 3.2406,
+     "punch": false
+    },
+    {
+     "w": "retinopathy",
+     "t0": 3.2406,
+     "t1": 4.0031,
+     "punch": false
+    },
+    {
+     "w": "is",
+     "t0": 4.0031,
+     "t1": 4.1781,
+     "punch": false
+    },
+    {
+     "w": "painless",
+     "t0": 4.1781,
+     "t1": 4.9117,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Painless through every stage where treatment still works.",
+   "t0": 5.1718,
+   "t1": 8.1265,
+   "words": [
+    {
+     "w": "Painless",
+     "t0": 5.1718,
+     "t1": 5.5672,
+     "punch": true
+    },
+    {
+     "w": "through",
+     "t0": 5.5672,
+     "t1": 5.8422,
+     "punch": false
+    },
+    {
+     "w": "every",
+     "t0": 5.8422,
+     "t1": 6.2047,
+     "punch": false
+    },
+    {
+     "w": "stage",
+     "t0": 6.2047,
+     "t1": 6.7047,
+     "punch": false
+    },
+    {
+     "w": "where",
+     "t0": 6.7047,
+     "t1": 6.8797,
+     "punch": false
+    },
+    {
+     "w": "treatment",
+     "t0": 6.8797,
+     "t1": 7.3172,
+     "punch": false
+    },
+    {
+     "w": "still",
+     "t0": 7.3172,
+     "t1": 7.6047,
+     "punch": false
+    },
+    {
+     "w": "works",
+     "t0": 7.6047,
+     "t1": 8.1265,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Then the vision goes. Permanently.",
+   "t0": 8.3465,
+   "t1": 10.329,
+   "words": [
+    {
+     "w": "Then",
+     "t0": 8.3465,
+     "t1": 8.453,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 8.453,
+     "t1": 8.5405,
+     "punch": false
+    },
+    {
+     "w": "vision",
+     "t0": 8.5405,
+     "t1": 8.8905,
+     "punch": false
+    },
+    {
+     "w": "goes",
+     "t0": 8.8905,
+     "t1": 9.4155,
+     "punch": false
+    },
+    {
+     "w": "Permanently",
+     "t0": 9.528,
+     "t1": 10.329,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Pakistan has the highest diabetes rate on earth.",
+   "t0": 10.849,
+   "t1": 13.865,
+   "words": [
+    {
+     "w": "Pakistan",
+     "t0": 10.849,
+     "t1": 11.4428,
+     "punch": false
+    },
+    {
+     "w": "has",
+     "t0": 11.4428,
+     "t1": 11.6302,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 11.6302,
+     "t1": 11.7302,
+     "punch": false
+    },
+    {
+     "w": "highest",
+     "t0": 11.7302,
+     "t1": 12.1428,
+     "punch": false
+    },
+    {
+     "w": "diabetes",
+     "t0": 12.1428,
+     "t1": 12.9428,
+     "punch": false
+    },
+    {
+     "w": "rate",
+     "t0": 12.9428,
+     "t1": 13.2052,
+     "punch": false
+    },
+    {
+     "w": "on",
+     "t0": 13.2052,
+     "t1": 13.4052,
+     "punch": false
+    },
+    {
+     "w": "earth",
+     "t0": 13.4052,
+     "t1": 13.865,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "7 in 10 have never had their eyes checked. Not once.",
+   "t0": 14.105,
+   "t1": 17.816,
+   "words": [
+    {
+     "w": "7",
+     "t0": 14.1568,
+     "t1": 14.4818,
+     "punch": true
+    },
+    {
+     "w": "in",
+     "t0": 14.4818,
+     "t1": 14.6442,
+     "punch": false
+    },
+    {
+     "w": "10",
+     "t0": 14.6442,
+     "t1": 15.0068,
+     "punch": true
+    },
+    {
+     "w": "have",
+     "t0": 15.0068,
+     "t1": 15.2068,
+     "punch": false
+    },
+    {
+     "w": "never",
+     "t0": 15.2068,
+     "t1": 15.5068,
+     "punch": true
+    },
+    {
+     "w": "had",
+     "t0": 15.5068,
+     "t1": 15.6942,
+     "punch": false
+    },
+    {
+     "w": "their",
+     "t0": 15.6942,
+     "t1": 15.8692,
+     "punch": false
+    },
+    {
+     "w": "eyes",
+     "t0": 15.8692,
+     "t1": 16.2192,
+     "punch": false
+    },
+    {
+     "w": "checked",
+     "t0": 16.2192,
+     "t1": 16.8568,
+     "punch": false
+    },
+    {
+     "w": "Not",
+     "t0": 16.9942,
+     "t1": 17.2818,
+     "punch": false
+    },
+    {
+     "w": "once",
+     "t0": 17.2818,
+     "t1": 17.816,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "15 eye specialists per million people.",
+   "t0": 18.036,
+   "t1": 20.5552,
+   "words": [
+    {
+     "w": "15",
+     "t0": 18.036,
+     "t1": 18.5365,
+     "punch": true
+    },
+    {
+     "w": "eye",
+     "t0": 18.5365,
+     "t1": 18.7865,
+     "punch": false
+    },
+    {
+     "w": "specialists",
+     "t0": 18.7865,
+     "t1": 19.449,
+     "punch": false
+    },
+    {
+     "w": "per",
+     "t0": 19.449,
+     "t1": 19.6615,
+     "punch": false
+    },
+    {
+     "w": "million",
+     "t0": 19.6615,
+     "t1": 20.074,
+     "punch": true
+    },
+    {
+     "w": "people",
+     "t0": 20.074,
+     "t1": 20.5552,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "So I stopped designing for the clinic.",
+   "t0": 20.9752,
+   "t1": 22.9082,
+   "words": [
+    {
+     "w": "So",
+     "t0": 20.9938,
+     "t1": 21.0812,
+     "punch": false
+    },
+    {
+     "w": "I",
+     "t0": 21.0812,
+     "t1": 21.2188,
+     "punch": false
+    },
+    {
+     "w": "stopped",
+     "t0": 21.2188,
+     "t1": 21.5938,
+     "punch": false
+    },
+    {
+     "w": "designing",
+     "t0": 21.5938,
+     "t1": 22.1688,
+     "punch": false
+    },
+    {
+     "w": "for",
+     "t0": 22.1688,
+     "t1": 22.2812,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 22.2812,
+     "t1": 22.3688,
+     "punch": false
+    },
+    {
+     "w": "clinic",
+     "t0": 22.3688,
+     "t1": 22.9082,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "Nigahban grades a retina photo on a pharmacist's phone.",
+   "t0": 23.1883,
+   "t1": 26.7005,
+   "words": [
+    {
+     "w": "Nigahban",
+     "t0": 23.1883,
+     "t1": 23.9365,
+     "punch": false
+    },
+    {
+     "w": "grades",
+     "t0": 23.9365,
+     "t1": 24.349,
+     "punch": false
+    },
+    {
+     "w": "a",
+     "t0": 24.349,
+     "t1": 24.4615,
+     "punch": false
+    },
+    {
+     "w": "retina",
+     "t0": 24.4615,
+     "t1": 24.8865,
+     "punch": false
+    },
+    {
+     "w": "photo",
+     "t0": 24.8865,
+     "t1": 25.3615,
+     "punch": false
+    },
+    {
+     "w": "on",
+     "t0": 25.3615,
+     "t1": 25.4615,
+     "punch": false
+    },
+    {
+     "w": "a",
+     "t0": 25.4615,
+     "t1": 25.5365,
+     "punch": false
+    },
+    {
+     "w": "pharmacist's",
+     "t0": 25.5365,
+     "t1": 26.2365,
+     "punch": false
+    },
+    {
+     "w": "phone",
+     "t0": 26.2365,
+     "t1": 26.7005,
+     "punch": false
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "No internet. 17 megabytes. Half a second.",
+   "t0": 26.9005,
+   "t1": 30.0213,
+   "words": [
+    {
+     "w": "No",
+     "t0": 26.9203,
+     "t1": 27.1703,
+     "punch": false
+    },
+    {
+     "w": "internet",
+     "t0": 27.1703,
+     "t1": 27.8203,
+     "punch": true
+    },
+    {
+     "w": "17",
+     "t0": 27.9453,
+     "t1": 28.5953,
+     "punch": true
+    },
+    {
+     "w": "megabytes",
+     "t0": 28.5953,
+     "t1": 29.1703,
+     "punch": true
+    },
+    {
+     "w": "Half",
+     "t0": 29.2203,
+     "t1": 29.4828,
+     "punch": false
+    },
+    {
+     "w": "a",
+     "t0": 29.4828,
+     "t1": 29.5828,
+     "punch": false
+    },
+    {
+     "w": "second",
+     "t0": 29.5828,
+     "t1": 30.0213,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "It names the clinic, prices the visit, and calls you on day 10.",
+   "t0": 30.2413,
+   "t1": 34.0806,
+   "words": [
+    {
+     "w": "It",
+     "t0": 30.2413,
+     "t1": 30.3318,
+     "punch": false
+    },
+    {
+     "w": "names",
+     "t0": 30.3318,
+     "t1": 30.6318,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 30.6318,
+     "t1": 30.7693,
+     "punch": false
+    },
+    {
+     "w": "clinic",
+     "t0": 30.7693,
+     "t1": 31.3568,
+     "punch": true
+    },
+    {
+     "w": "prices",
+     "t0": 31.4943,
+     "t1": 31.9818,
+     "punch": false
+    },
+    {
+     "w": "the",
+     "t0": 31.9818,
+     "t1": 32.0818,
+     "punch": false
+    },
+    {
+     "w": "visit",
+     "t0": 32.0818,
+     "t1": 32.4318,
+     "punch": false
+    },
+    {
+     "w": "and",
+     "t0": 32.4693,
+     "t1": 32.5943,
+     "punch": false
+    },
+    {
+     "w": "calls",
+     "t0": 32.5943,
+     "t1": 32.9818,
+     "punch": false
+    },
+    {
+     "w": "you",
+     "t0": 32.9818,
+     "t1": 33.1318,
+     "punch": false
+    },
+    {
+     "w": "on",
+     "t0": 33.1318,
+     "t1": 33.3318,
+     "punch": false
+    },
+    {
+     "w": "day",
+     "t0": 33.3318,
+     "t1": 33.6193,
+     "punch": false
+    },
+    {
+     "w": "10",
+     "t0": 33.6193,
+     "t1": 34.0806,
+     "punch": true
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "Your eyes will not warn you. This does.",
+   "t0": 34.4806,
+   "t1": 36.85,
+   "words": [
+    {
+     "w": "Your",
+     "t0": 34.4806,
+     "t1": 34.6535,
+     "punch": false
+    },
+    {
+     "w": "eyes",
+     "t0": 34.6535,
+     "t1": 34.9785,
+     "punch": false
+    },
+    {
+     "w": "will",
+     "t0": 34.9785,
+     "t1": 35.091,
+     "punch": false
+    },
+    {
+     "w": "not",
+     "t0": 35.091,
+     "t1": 35.341,
+     "punch": false
+    },
+    {
+     "w": "warn",
+     "t0": 35.341,
+     "t1": 35.666,
+     "punch": true
+    },
+    {
+     "w": "you",
+     "t0": 35.666,
+     "t1": 35.941,
+     "punch": false
+    },
+    {
+     "w": "This",
+     "t0": 36.0785,
+     "t1": 36.341,
+     "punch": false
+    },
+    {
+     "w": "does",
+     "t0": 36.341,
+     "t1": 36.85,
+     "punch": true
+    }
+   ]
+  }
+ ]
+}

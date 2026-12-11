@@ -19,3 +19,16 @@ marketing/v2/out/*.audio.wav
 marketing/v2/out/probe-*/
 marketing/v2/vo/reel-*/
 marketing/v2/vo/*.wav
+
+# marketing/v3: intermediates. The finished films, boards and copy are
+# committed; the silent picture, the raw mix and the per-line voiceover are
+# rebuilt by `node shoot.js` / `python3 mix.py` / `python3 vo.py` in about
+# ten minutes.
+marketing/v3/out/*.mute.mp4
+marketing/v3/out/*.audio.wav
+marketing/v3/out/probe-*/
+marketing/v3/out/render-*.log
+marketing/v3/vo/reel-*/
+marketing/v3/vo/*.wav
+marketing/v3/out/sheet-*.png
+marketing/v3/out/qa/

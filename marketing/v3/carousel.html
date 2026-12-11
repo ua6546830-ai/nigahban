@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Nigahban — carousel</title>
+<link rel="stylesheet" href="film.css"><link rel="stylesheet" href="cards.css">
+</head><body><div id="stage"><div id="vig"></div></div>
+<script src="ui.js"></script>
+<script>
+/* Nine boards, 1080x1350, built out of the same parts as the films so the
+   feed and the reels read as one piece of work. Polarity alternates on a
+   rhythm: ink for the problem, paper for the turn and the proof. */
+const BOARDS = [
+  { n: '01', ch: 'The gap', paper: false, mascot: 'point-right',
+    big: '7 in <b>10</b><br>have never<br>had their<br>eyes checked.',
+    sub: 'Pakistan has the highest rate of diabetes on earth. Almost nobody is screened for the thing that takes their sight.',
+    narrow: true },
+  { n: '02', ch: 'Why it wins', paper: true,
+    card: { eyebrow: 'Self-check \u00b7 diabetic retinopathy', title: 'What you would feel',
+      rows: [['Pain', '\u2014', 'r'], ['Blurred vision, early on', '\u2014', 'r'], ['Redness', '\u2014', 'r'],
+             ['Any warning at all', '\u2014', 'r']] },
+    sub: 'It is painless through every stage where treatment still works. Then the sight goes, and it does not come back.' },
+  { n: '03', ch: 'The scale', paper: false,
+    big: 'The highest<br>diabetes rate<br>on <b>earth</b>.',
+    num: ['30.8', '%'],
+    sub: 'of Pakistani adults live with diabetes \u2014 the highest adult prevalence in the world. That is 33 million people inside the window right now.' },
+  { n: '04', ch: 'Never screened', paper: false,
+    grid: { n: 10, hit: 7 },
+    big: '<b>7 in 10</b> have never been checked.',
+    sub: 'Not once. Retinopathy is found by looking, and nobody is looking.' },
+  { n: '05', ch: 'The supply', paper: false,
+    big: 'One specialist.<br><b>66,000 people.</b>',
+    num: ['15', '/ million'],
+    sub: 'eye specialists in Pakistan. One of them for every 66,000 people. You do not close a gap this size by building another clinic queue.' },
+  { n: '06', ch: 'The turn', paper: true, mascot: 'idea',
+    big: 'So I stopped<br>designing for<br>the <b>clinic</b>.',
+    sub: 'Nearly every diabetic in Pakistan walks into a pharmacy. Almost none walk into an eye clinic. Put the screening where the people already are.',
+    narrow: true },
+  { n: '07', ch: 'The product', paper: false, phone: true,
+    big: 'A retina photo.<br>Half a second.<br><b>No internet.</b>',
+    sub: '17 MB of model, running in the browser on a pharmacist\u2019s phone.' },
+  { n: '08', ch: 'The part after', paper: true,
+    card: { eyebrow: 'What happens after the grade', title: 'The part nobody builds',
+      rows: [['Names the nearest charitable eye unit', 'offline', 'b'],
+             ['Quotes the cost before they travel', 'Rs 0', 'b'],
+             ['Reads the plan out in Urdu', 'on device', 'b'],
+             ['Calls them on day 10', 'always', 'b']] },
+    sub: 'A number on a screen is not a screening programme. The follow-up is the product.' },
+  { n: '09', ch: 'Honest about it', paper: false,
+    card: { eyebrow: 'Held-out performance \u00b7 not a clinical claim', title: 'What it actually scores',
+      rows: [['Agreement with ophthalmologist grading (QWK)', '0.745', 'b'],
+             ['Prediction sets, split-conformal', '90% coverage', 'b'],
+             ['Validated in a clinic', 'no', 'r'],
+             ['Approved as a medical device', 'no', 'r']] },
+    sub: 'A triage aid built by one pharmacist on public data. It says exactly that on the screen, every time.' },
+  { n: '10', ch: 'Nigahban', paper: true, mascot: 'present', end: true,
+    big: '<b>Nigahban</b><br>\u0646\u06af\u06c1\u0628\u0627\u0646',
+    sub: 'Guardian. Offline diabetic-retinopathy screening at the pharmacy counter.',
+    narrow: true },
+];
+
+
+const st = document.getElementById('stage');
+const E = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+
+BOARDS.forEach((b, i) => {
+  const r = E('div', 'board' + (b.paper ? ' paper' : ''));
+  r.appendChild(E('div', 'bg' + (b.paper ? ' paper' : '')));
+  if (!b.paper) r.appendChild(E('div', 'glow'));
+  r.appendChild(E('div', 'hd', `<b><i></i>${b.n} <s style="text-decoration:none;opacity:.5">/</s> ${b.ch}</b><span>NIGAHBAN</span>`));
+  const body = E('div', 'body' + (b.end ? ' mid' : ''));
+  if (b.narrow) body.style.right = '470px';
+  if (b.phone) body.style.right = '560px';
+  if (b.big) body.appendChild(E('div', 'big', b.big));
+  if (b.num) body.appendChild(E('div', 'num', `<span>${b.num[0]}</span><u>${b.num[1]}</u>`));
+  if (b.bars) {
+    const w = E('div', 'bars');
+    b.bars.forEach(([k, px, v]) => w.appendChild(E('div', 'bar', `<span>${k}</span><div style="width:${px}px"></div><u>${v}</u>`)));
+    body.appendChild(w);
+  }
+  if (b.grid) {
+    const g = E('div', 'grid');
+    for (let k = 0; k < b.grid.n; k++) g.appendChild(E('i', k < b.grid.hit ? 'hit' : ''));
+    body.appendChild(g);
+  }
+  if (b.card) {
+    const c = E('div', 'card');
+    c.appendChild(E('div', 'eb', b.card.eyebrow));
+    c.appendChild(E('h3', null, b.card.title));
+    b.card.rows.forEach(([k, v, cl]) => c.appendChild(E('dl', 'row', `<dt>${k}</dt><dd class="${cl || ''}">${v}</dd>`)));
+    body.appendChild(c);
+  }
+  if (b.sub) body.appendChild(E('div', 'sub', b.sub));
+  r.appendChild(body);
+  if (b.mascot) { const m = E('img', 'mas'); m.src = `mascot/${b.mascot}.webp`; r.appendChild(m);
+    r.appendChild(E('div', 'scrim')); }
+  if (b.phone) {
+    const cv = E('canvas', 'screen'); cv.width = 540; cv.height = 1080;
+    cv.style.position = 'absolute'; cv.style.right = '46px'; cv.style.top = '236px';
+    r.appendChild(cv); b._cv = cv;
+  }
+  r.appendChild(E('div', 'ft' + (b.end ? ' stack' : ''), b.end
+    ? '<div>Dr Uzair Ahmad, <b>R.Ph.</b><br>@dr.uzair.m.ahmad · HealthaCon 2027<br>Solo now, seeking co-founders</div><div class="swipe">uzair-portfolio-murex.vercel.app</div>'
+    : `<div>Dr Uzair Ahmad, <b>R.Ph.</b><br>@dr.uzair.m.ahmad</div><div class="swipe">${b.n} / 10 &nbsp;\u2192</div>`));
+  st.appendChild(r);
+  b._el = r;
+});
+
+window.BOARDS = BOARDS.length;
+window.showBoard = i => {
+  BOARDS.forEach((b, k) => b._el.classList.toggle('live', k === i));
+  const b = BOARDS[i];
+  document.getElementById('vig').classList.toggle('paper', !!b.paper);
+  if (b._cv) UI.phone(b._cv, 3.0, { capture: 0, grade: -1, result: 0, marks_at: -1, marks: [],
+    rows: [{ k: 'Clinic named', v: 'free eye unit, nearest first', at: 0 },
+           { k: 'Visit priced', v: 'quoted before they travel', at: 0 },
+           { k: 'Call on day 10', v: 'in Urdu, out loud', at: 0 }] });
+};
+(async () => {
+  await document.fonts.ready;
+  if (window.UI && UI.preload) await UI.preload();
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  window.showBoard(0);
+  window.__ready = true;
+})();
+</script></body></html>

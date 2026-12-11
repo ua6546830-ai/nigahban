@@ -1,0 +1,47 @@
+/* The carousel. Same system as the films, re-set for 1080x1350:
+   the rail is gone, the type comes down a step, and every board carries
+   its number and its chapter in the mono label so the set reads as a set. */
+#stage{width:1080px;height:1350px}
+.board{position:absolute;inset:0;display:none}
+.board.live{display:block}
+.board .body{position:absolute;left:84px;right:84px;top:300px;bottom:200px;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:34px;text-align:left}
+.board .body.mid{align-items:center;text-align:center}
+.board .big{font:800 104px/1.02 P,sans-serif;letter-spacing:-.035em;color:#fff;text-align:left}
+.board.paper .big,.board.paper .sub,.board.paper .num{color:#12151f}
+.board .sub{font:400 38px/1.42 I,sans-serif;color:#aab3c9;max-width:880px;text-align:left}
+.board.paper .sub{color:#4b5265}
+.board .num{font:700 196px/1 var(--M);letter-spacing:-.05em;color:#fff;display:flex;align-items:baseline}
+.board .num u{text-decoration:none;font-size:74px;color:var(--lite);margin-left:12px;font-weight:500}
+.board.paper .num u{color:var(--deep)}
+.board .card{width:100%}
+.board .grid{width:100%;gap:28px}
+.board .bars{width:100%}
+.board .chips{max-width:100%;justify-content:flex-start}
+
+/* the running head and the page number: the set's spine */
+.hd{position:absolute;left:84px;right:84px;top:92px;z-index:6;display:flex;justify-content:space-between;
+  align-items:center;font:500 26px/1 var(--M);letter-spacing:.2em;text-transform:uppercase;color:var(--lite)}
+.board.paper .hd{color:var(--deep)}
+.hd b{font-weight:500;display:flex;gap:16px;align-items:center}
+.hd b i{width:11px;height:11px;border-radius:50%;background:var(--blue);display:block}
+.ft{position:absolute;left:84px;right:84px;bottom:76px;z-index:6;display:flex;justify-content:space-between;
+  align-items:flex-end;font:500 25px/1.5 var(--M);letter-spacing:.08em;color:#7a8299}
+.ft{color:#7a8299}
+.board.paper .ft{color:#6a7186}
+.ft b{color:#fff;font-weight:700}
+.board.paper .ft b{color:#12151f}
+.swipe{display:flex;align-items:center;gap:12px;color:var(--lite)}
+.board.paper .swipe{color:var(--deep)}
+.board .mas{height:720px;bottom:0;right:-16px;z-index:2}
+.board .body{z-index:4}
+.board .screen{width:470px;height:940px}
+.board .cross{width:92px;height:92px}
+
+/* Where he stands in the frame, the foot of the board gets a scrim so the
+   credit line is read against the board and not against his shoe. */
+.scrim{position:absolute;left:0;right:0;bottom:0;height:330px;z-index:3;pointer-events:none;
+  background:linear-gradient(transparent,rgba(9,11,18,.72) 62%,rgba(9,11,18,.9))}
+.board.paper .scrim{background:linear-gradient(transparent,rgba(241,241,239,.82) 62%,rgba(241,241,239,.96))}
+.ft.stack{display:block}
+.ft.stack .swipe{margin-top:10px}

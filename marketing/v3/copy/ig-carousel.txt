@@ -1,0 +1,15 @@
+7 in 10 Pakistanis with diabetes have never had their eyes checked. Not once. Here is what I built.
+
+30.8% of Pakistani adults live with diabetes. That's the highest adult prevalence on earth, about 33 million people. Diabetic retinopathy is the thing that takes their sight, and it's painless right through every stage where treatment still works.
+
+Seven in ten have never had a retinal screening. Not once. There are roughly 15 eye specialists per million people, one for every 66,000. You don't close a gap that size by building another clinic queue.
+
+So I built the screening into the place they already go. Nigahban is offline AI for diabetic retinopathy screening: a retina photo graded in a browser on a pharmacist's phone, in the pharmacy, in about half a second on 17 MB of model.
+
+Then the part nobody builds: it names the nearest charitable eye unit, quotes the cost before anyone travels, reads the plan out in Urdu, and calls on day 10.
+
+Slide 9 is the honest one. 0.745 QWK agreement with ophthalmologist grading on held-out data, 90% coverage prediction sets, no clinical validation, not a medical device.
+
+Built solo for HealthaCon 2027. Tell me in the comments what you'd test first.
+
+#diabeticretinopathy #healthtech #pakistan #pharmacy #offlineai

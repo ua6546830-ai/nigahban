@@ -1,0 +1,193 @@
+/* =====================================================================
+   Nigahban film system  —  built to the brand kit, not to a mood.
+
+   Colour     blue #3f6dff, deep #2346c9, light #7ea2ff, on ink #0b0d14
+              or off-white #f1f1ef. Polarity flips are a cut, never a fade.
+   Type       Poppins 600/700/800 display, Inter 400/500/600 body,
+              Playfair Display 700 italic for one serif accent per film,
+              JetBrains Mono for every label, counter and code line.
+   Motif      the rounded medical cross and the capsule.
+   Safe zone  nothing that must be read above y=250 or below y=1420, and
+              the right 140px stays clear of the interface rail.
+   ===================================================================== */
+@font-face{font-family:P;src:url(fonts/poppins-600.woff2)format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:P;src:url(fonts/poppins-700.woff2)format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:P;src:url(fonts/poppins-800.woff2)format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-400.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-500.woff2)format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-600.woff2)format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:PF;src:url(fonts/playfair-700i.woff2)format('woff2');font-weight:700;font-style:italic;font-display:block}
+
+:root{
+  --ink:#0b0d14; --ink2:#141827; --blue:#3f6dff; --deep:#2346c9; --lite:#7ea2ff;
+  --paper:#f1f1ef; --red:#ff5a4d;
+  --M:"JetBrains Mono","DejaVu Sans Mono",monospace;
+  --gut:84px; --top:250px; --bot:1420px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:var(--ink);font-family:I,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---- the backdrop. One per shot, so a polarity flip lands on the cut. */
+.bg{position:absolute;inset:0;background:var(--ink)}
+.bg::after{content:"";position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(126,162,255,.055) 0 1px,transparent 1px 72px),
+    repeating-linear-gradient(90deg,rgba(126,162,255,.055) 0 1px,transparent 1px 72px);
+  mask-image:radial-gradient(120% 78% at 50% 44%,#000 20%,transparent 86%)}
+.bg.paper{background:var(--paper)}
+.bg.paper::after{background:
+    repeating-linear-gradient(0deg,rgba(35,70,201,.09) 0 1px,transparent 1px 72px),
+    repeating-linear-gradient(90deg,rgba(35,70,201,.09) 0 1px,transparent 1px 72px)}
+.bg.blue{background:linear-gradient(170deg,#2a51d6,#1b3697 72%)}
+.bg.blue::after{background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 1px,transparent 1px 72px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 72px)}
+.glow{position:absolute;left:50%;top:46%;width:1180px;height:1180px;translate:-50% -50%;
+  background:radial-gradient(circle,rgba(63,109,255,.26),transparent 62%);pointer-events:none}
+
+/* ---- the caption rail. The one element that survives every cut. */
+#rail{position:absolute;left:var(--gut);right:var(--gut);top:var(--top);
+  display:flex;flex-wrap:wrap;gap:0 16px;justify-content:center;align-content:flex-start;
+  min-height:206px;z-index:40}
+#rail .cw{font:700 54px/1.18 P,sans-serif;letter-spacing:-.015em;color:#fff;
+  opacity:.2;white-space:nowrap;text-shadow:0 2px 16px rgba(5,7,14,.8)}
+#rail.on-paper .cw{color:#14182a;text-shadow:0 1px 10px rgba(241,241,239,.9)}
+#rail .cw.said{opacity:1}
+#rail .cw.key{background:var(--blue);color:#fff;border-radius:12px;padding:0 15px;
+  text-shadow:none;box-shadow:0 10px 26px rgba(63,109,255,.42)}
+#rail.on-paper .cw.key{color:#fff}
+
+/* ---- shots */
+.shot{position:absolute;inset:0;display:none;will-change:transform,filter}
+.shot.live{display:block}
+.body{position:absolute;left:var(--gut);right:var(--gut);top:516px;bottom:396px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.body.left{align-items:flex-start;text-align:left}
+.body.left .big,.body.left .sub{text-align:left}
+.body.left .sub{max-width:580px}
+
+/* ---- display type */
+.big{font:800 128px/.96 P,sans-serif;letter-spacing:-.035em;color:#fff;text-align:center}
+.paper .big,.paper .k,.paper .sub{color:#12151f}
+.big .ln{display:block;will-change:transform,filter,opacity}
+.big em{font-family:PF,serif;font-weight:700;font-style:italic;letter-spacing:-.01em;color:var(--lite)}
+.paper .big em{color:var(--deep)}
+.big b{font-weight:800;background:var(--blue);color:#fff;border-radius:16px;
+  padding:0 20px;display:inline-block;box-shadow:0 14px 40px rgba(63,109,255,.4)}
+.sub{font:500 40px/1.35 I,sans-serif;color:#aab3c9;text-align:center;max-width:860px}
+.paper .sub{color:#4d5467}
+
+/* ---- the mono label strip: every shot is tagged like a timeline clip */
+.k{position:absolute;left:var(--gut);top:1366px;font:500 27px/1 var(--M);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--lite);display:flex;gap:18px;align-items:center}
+.paper .k{color:var(--deep)}
+.k i{width:11px;height:11px;border-radius:50%;background:var(--blue);display:block;font-style:normal}
+.k s{text-decoration:none;opacity:.5}
+
+/* ---- counters */
+.num{font:700 240px/1 var(--M);letter-spacing:-.05em;color:#fff;display:flex;align-items:baseline}
+.paper .num{color:#12151f}
+.num u{text-decoration:none;font-size:96px;color:var(--lite);margin-left:12px;font-weight:500}
+.paper .num u{color:var(--deep)}
+
+/* ---- dot grid: the ratio you can count */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:34px;width:760px}
+.grid i{aspect-ratio:1;border-radius:50%;background:rgba(170,179,201,.2);
+  border:3px solid rgba(170,179,201,.3);display:block}
+.grid i.hit{background:var(--blue);border-color:var(--lite);
+  box-shadow:0 0 0 10px rgba(63,109,255,.15),0 16px 34px rgba(63,109,255,.3)}
+.paper .grid i{background:rgba(20,24,42,.1);border-color:rgba(20,24,42,.18)}
+
+/* ---- bars */
+.bars{width:912px;display:flex;flex-direction:column;gap:38px}
+.bar{display:flex;align-items:center;gap:22px;font:500 27px/1 var(--M);color:#aab3c9;white-space:nowrap}
+.paper .bar{color:#4d5467}
+.bar span{width:272px;text-align:right;letter-spacing:.04em;flex:none}
+.bar div{height:64px;background:var(--blue);border-radius:9px;min-width:8px;flex:none;
+  box-shadow:0 14px 32px rgba(63,109,255,.3)}
+.bar div.dim{background:rgba(170,179,201,.26)}
+.bar u{text-decoration:none;color:#fff;font-weight:700;font-size:34px}
+.paper .bar u{color:#12151f}
+
+/* ---- UI card */
+.card{width:900px;background:#141827;border:2px solid rgba(126,162,255,.2);border-radius:30px;
+  padding:42px 46px 38px;box-shadow:0 48px 110px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.paper .card{background:#fff;border-color:rgba(35,70,201,.16);box-shadow:0 36px 84px rgba(24,32,60,.18)}
+.card .eb{font:500 25px/1 var(--M);letter-spacing:.22em;text-transform:uppercase;color:var(--lite);margin-bottom:20px}
+.paper .card .eb{color:var(--deep)}
+.card h3{font:700 60px/1.1 P,sans-serif;letter-spacing:-.02em;color:#fff;margin-bottom:30px}
+.paper .card h3{color:#12151f}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:22px 0;border-top:1px solid rgba(126,162,255,.14)}
+.paper .row{border-color:rgba(35,70,201,.12)}
+.row dt{font:500 32px/1.2 I,sans-serif;color:#8d96ac}
+.paper .row dt{color:#5a6176}
+.row dd{font:700 36px/1.2 var(--M);color:#fff;text-align:right}
+.paper .row dd{color:#12151f}
+.row dd.b{color:var(--lite)}.paper .row dd.b{color:var(--deep)}
+.row dd.r{color:var(--red)}
+
+/* ---- typed bar + oversized cursor */
+.tbar{width:912px;background:#141827;border:2px solid rgba(126,162,255,.26);border-radius:22px;
+  padding:30px 34px;display:flex;align-items:center;gap:20px;
+  font:500 38px/1.2 var(--M);color:#fff;box-shadow:0 34px 80px rgba(0,0,0,.55)}
+.paper .tbar{background:#fff;border-color:rgba(35,70,201,.2);color:#12151f;box-shadow:0 26px 60px rgba(24,32,60,.16)}
+.tbar em{font-style:normal;color:var(--lite);font-size:30px;letter-spacing:.14em}
+.cur{display:inline-block;width:20px;height:44px;background:var(--blue);vertical-align:-7px;margin-left:4px}
+.btn{margin-top:44px;background:var(--blue);color:#fff;border-radius:20px;padding:30px 56px;
+  font:700 44px/1 P,sans-serif;box-shadow:0 20px 50px rgba(63,109,255,.42);position:relative}
+.ptr{position:absolute;width:74px;height:74px;pointer-events:none;z-index:60;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.ring{position:absolute;width:40px;height:40px;border:5px solid var(--lite);border-radius:50%;
+  translate:-50% -50%;pointer-events:none;z-index:59}
+
+/* ---- chips */
+.chips{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:900px}
+.chip{font:600 42px/1 I,sans-serif;color:#fff;background:rgba(63,109,255,.16);
+  border:2px solid rgba(126,162,255,.34);border-radius:999px;padding:24px 36px}
+.chip.hot{background:var(--blue);border-color:var(--blue);box-shadow:0 14px 34px rgba(63,109,255,.4)}
+.paper .chip{color:#12151f;background:rgba(63,109,255,.1);border-color:rgba(35,70,201,.26)}
+.paper .chip.hot{color:#fff}
+
+/* ---- the mascot. His art, as drawn. Never redrawn, never rebuilt. */
+.mas{position:absolute;bottom:0;height:980px;object-fit:contain;object-position:50% 100%;
+  filter:drop-shadow(0 26px 46px rgba(6,10,26,.6))}
+.paper .mas{filter:drop-shadow(0 26px 40px rgba(24,40,120,.26))}
+
+/* ---- phone + canvases */
+.screen{width:540px;height:1080px;border-radius:46px;border:3px solid rgba(126,162,255,.3);
+  background:#090c14;box-shadow:0 60px 130px rgba(0,0,0,.66)}
+.slab{border-radius:26px;display:block}
+
+/* ---- the cross motif */
+.cross{width:120px;height:120px;position:relative;flex:none}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--blue);border-radius:11px}
+.cross::before{left:41%;right:41%;top:6%;bottom:6%}
+.cross::after{top:41%;bottom:41%;left:6%;right:6%}
+
+/* ---- flash + vignette */
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:70;pointer-events:none}
+#vig{position:absolute;inset:0;z-index:35;pointer-events:none;
+  background:radial-gradient(118% 76% at 50% 44%,transparent 54%,rgba(3,5,11,.52) 100%)}
+#vig.paper{background:radial-gradient(118% 76% at 50% 44%,transparent 58%,rgba(24,32,60,.14) 100%)}
+
+/* ---- end card */
+#end{position:absolute;inset:0;display:none;z-index:50;background:var(--ink)}
+#end.live{display:block}
+#end .wrap{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center}
+#end h1{font:800 150px/.92 P,sans-serif;letter-spacing:-.045em;color:#fff}
+#end h1 span{color:var(--lite)}
+#end .ur{font:600 62px/1.5 "Noto Nastaliq Urdu",serif;color:var(--lite);margin-top:14px}
+#end .tag{font:500 38px/1.5 I,sans-serif;color:#9aa3ba;margin-top:26px}
+#end .by{position:absolute;left:0;right:0;bottom:280px;text-align:center;
+  font:500 31px/1.7 var(--M);letter-spacing:.1em;color:#7c86a0;text-transform:uppercase}
+#end .by b{color:#fff;font-weight:700}
+#end .cr{margin:0 auto 54px}
+
+/* The hook card: the one line a muted viewer reads before they decide. */
+.kick{position:absolute;left:var(--gut);right:var(--gut);top:462px;text-align:center;
+  font:500 25px/1.5 var(--M);letter-spacing:.13em;text-transform:uppercase;color:var(--lite);white-space:nowrap}
+.paper .kick{color:var(--deep)}
+.kick b{background:var(--blue);color:#fff;font-weight:500;border-radius:9px;padding:4px 13px}

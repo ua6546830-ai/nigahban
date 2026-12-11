@@ -1,0 +1,19 @@
+We solved diabetic blindness in 2016. People here are still going blind.
+
+Gulshan and colleagues published in JAMA that December: 90.3% sensitivity, 98.1% specificity, trained on 128,175 images graded by 54 ophthalmologists. It has been replicated many times since. The model works.
+
+A decade on, almost nobody in Karachi gets screened.
+
+The model was never the bottleneck.
+
+Go and watch a screening camp. You get photographed. You are handed a paper slip. You are sent home. That is where it ends. Nobody books the follow-up, nobody names a clinic you can actually afford, nobody rings to ask whether you went. I have not found a single Pakistani paper reporting how many of those people reach an ophthalmologist, which tells you something on its own.
+
+So I built the part after the number.
+
+Nigahban grades a retina photo offline on a pharmacist's phone, then names the nearest charitable eye unit, quotes the cost before the patient travels, reads the plan out in Urdu, and calls on day 10.
+
+Honest numbers: 0.745 QWK on held-out data, 90% coverage prediction sets, no clinical validation, not a medical device. It says so on screen, every time.
+
+We did not solve blindness in 2016. We stopped at the number.
+
+Built solo for HealthaCon 2027. I would like co-founders.

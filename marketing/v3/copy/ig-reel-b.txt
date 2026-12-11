@@ -1,0 +1,17 @@
+Save this if you build health tools and keep shipping models nobody uses.
+
+We solved diabetic blindness in 2016. Gulshan et al., JAMA: 90.3% sensitivity, 98.1% specificity, 128,175 images. It's been replicated plenty since.
+
+A decade on, almost nobody in Karachi gets screened. The model was never the bottleneck.
+
+Go and watch a screening camp. You get photographed, handed a paper slip, sent home. That's where the trail stops. Nobody books the follow-up, nobody names a clinic you can afford, nobody rings to ask if you went.
+
+So I built the part after the number. Nigahban is offline AI for diabetic retinopathy screening: it grades a retina photo on a pharmacist's phone, in the pharmacy, with the phone in airplane mode. Then it names the nearest charitable eye unit, quotes the cost before anyone travels, reads it out in Urdu, and calls on day 10.
+
+Honest about the model: 0.745 QWK on held-out data, 90% coverage prediction sets, not validated in a clinic, not a medical device. The screen says so every time.
+
+We didn't solve blindness in 2016. We stopped at the number.
+
+Built solo for HealthaCon 2027, and I'd like co-founders.
+
+#healthtech #diabeticretinopathy #globalhealth #pakistan #machinelearning

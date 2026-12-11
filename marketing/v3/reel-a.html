@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Nigahban — your eyes will not warn you</title>
+<link rel="stylesheet" href="film.css">
+<!-- =====================================================================
+     REEL A — "Your eyes will not warn you"
+
+     25 shots in 36.9 seconds. 1.48 s a cut.
+
+     THE CURRENT is LEFT. Every ordinary cut exits left and arrives from the
+     right already moving left. Two other vectors are spent on purpose:
+       up  on the three conclusions — PERMANENT, NOT ONCE, DAY 10
+       z   on the two arrivals — the eye at the top, the grade at the end
+
+     POLARITY. Off-white shots are the turns: the symptom card, NOT ONCE,
+     the pivot to the counter, the sign-off. Ink is the disease, blue is
+     the verdict. A flip always lands on a cut, never on a fade.
+
+     VECTOR LEDGER — shot : exit -> entry
+       01 z-  -> 02 x-     the eye settles back, the type arrives left
+       02 x-  -> 03 x-     current
+       03 x-  -> 04 x-     current
+       04 x-  -> 05 x-     current
+       05 x-  -> 06 z-     stage ladder leaves left, the verdict lands
+       06 z-  -> 07 up     the loss rises out of frame: PERMANENT
+       07 up  -> 08 x-     chapter boundary, back on the current
+       08..13 x-           the numbers run on the current
+       13 x-  -> 14 up     the maths concludes
+       14 up  -> 15 x-     chapter boundary into the build
+       15..20 x-           the product runs on the current
+       20 z-  -> 21 x-     the grade lands, the plan arrives
+       21..22 x-
+       22 x-  -> 23 up     day 10 concludes
+       23 up  -> 24 z-     the eye returns: arrival, closing the loop
+       24 z-  -> 25 x-
+     ===================================================================== -->
+</head><body><div id="stage">
+  <div id="rail"></div>
+  <div id="vig"></div>
+  <div id="flash"></div>
+  <div id="end"><div class="wrap">
+    <div class="cross cr"></div>
+    <h1>NIGAH<span>BAN</span></h1>
+    <div class="ur">نگہبان</div>
+    <div class="tag">Diabetic retinopathy, graded at the pharmacy counter.<br>Offline. 17 MB. Half a second.</div>
+  </div>
+  <div class="by">Dr Uzair Ahmad, <b>R.Ph.</b><br>@dr.uzair.m.ahmad<br>HealthaCon 2027</div></div>
+</div>
+<script src="ui.js"></script><script src="film.js"></script>
+<script>
+FILM.boot({
+  name: 'reel-a',
+  endAt: H => 36.95,
+  endHold: 2.9,
+  flash: [[9.53, .5], [14.16, .28], [28.55, .4], [34.48, .26]],
+  shots: H => [
+    // ---- 01  the window you cannot feel
+    { t: 0.00, kind: 'draw', v: 'z', label: '01 | THE WINDOW', fn: 'retina',
+      kick: '<b>33 million</b> Pakistanis · no warning',
+      w: 860, h: 860, cw: 790, ch: 790, vec: 'z', capture: 0, grade: 9, marks: [] },
+    { t: 1.30, kind: 'big', paper: true, label: '01 | NO SYMPTOM',
+      lines: ['NOTHING', 'HURTS.'] },
+
+    // ---- 02  painless, and that is the mechanism
+    { t: 2.65, kind: 'card', label: '02 | WHAT YOU WOULD FEEL', eyebrow: 'Self-check · diabetic retinopathy',
+      title: 'What you would feel', rows: [
+        { k: 'Pain', v: '—', c: 'r' }, { k: 'Blurred vision, early on', v: '—', c: 'r' },
+        { k: 'Redness', v: '—', c: 'r' }, { k: 'Any warning at all', v: '—', c: 'r' }] },
+
+    // ---- 03  five stages, four of them treatable
+    { t: 5.17, kind: 'chips', label: '03 | FIVE STAGES',
+      items: ['No DR', 'Mild', 'Moderate', 'Severe', 'Proliferative'] },
+    { t: 6.60, kind: 'big', paper: true, label: '03 | STILL TREATABLE',
+      lines: ['TREATABLE', 'IN <b>4 OF 5</b>'] },
+
+    // ---- 04  then it goes
+    { t: 8.35, kind: 'big', blue: true, glow: false, v: 'z', label: '04 | THEN IT GOES', lines: ['THEN', 'IT GOES'] },
+    { t: 9.45, kind: 'big', v: 'up', label: '04 | NO WAY BACK', lines: ['<b>PERMANENT</b>'] },
+
+    // ---- 05  the country
+    { t: 10.85, kind: 'count', label: '05 | HIGHEST ON EARTH', to: 30.8, dec: 1, unit: '%',
+      sub: 'of Pakistani adults live with diabetes — the highest rate in the world' },
+    { t: 12.35, kind: 'count', v: 'z', label: '05 | ONE COUNTRY', to: 33, unit: 'million',
+      sub: 'people, inside the window, right now' },
+
+    // ---- 06  never screened
+    { t: 14.11, kind: 'grid', label: '06 | NEVER SCREENED', n: 10, hit: 7,
+      sub: 'have never had their eyes checked' },
+    { t: 15.72, kind: 'bars', label: '06 | THE SPLIT', rows: [
+        { k: 'EVER SCREENED', w: 174, v: '3 in 10' },
+        { k: 'NEVER', w: 406, v: '7 in 10' }] },
+    { t: 16.95, kind: 'big', paper: true, v: 'up', label: '06 | NOT ONCE', lines: ['<b>NOT ONCE.</b>'] },
+
+    // ---- 07  and nobody to send them to
+    { t: 18.04, kind: 'count', label: '07 | THE SUPPLY', to: 15, unit: '/ million',
+      sub: 'eye specialists in Pakistan' },
+    { t: 19.50, kind: 'big', v: 'up', label: '07 | THE MATHS', fs: 112,
+      lines: ['1 SPECIALIST', '<b>66,000 PEOPLE</b>'] },
+
+    // ---- 08  the turn: his own art, on the flip to paper
+    { t: 20.98, kind: 'mascot', paper: true, label: '08 | THE TURN', pose: 'idea', h: 900,
+      left: true, top: 540, bottom: 820, fs: 92, lines: ['SO I LEFT', 'THE CLINIC'] },
+    { t: 22.10, kind: 'big', paper: true, label: '08 | THE COUNTER', lines: ['THE', 'COUNTER.'] },
+
+    // ---- 09  the product, performing
+    { t: 23.19, kind: 'type', label: '09 | ON THE COUNTER', eyebrow: 'NIGAHBAN',
+      text: 'capture right eye', btn: 'GRADE', cps: 26, click: 1.18 },
+    { t: 24.90, kind: 'draw', label: '09 | ONE PHOTOGRAPH', fn: 'phone', top: 420, bottom: 420,
+      w: 540, h: 1080, cw: 540, ch: 1080, capture: .08, grade: 9, result: 9, marks: [] },
+
+    // ---- 10  no internet, 17 MB, half a second
+    { t: 26.90, kind: 'draw', label: '10 | NO INTERNET', fn: 'phone', top: 420, bottom: 420,
+      w: 540, h: 1080, cw: 540, ch: 1080, capture: 0, grade: .18, result: 9, marks_at: .55,
+      marks: [[-.3, -.22, .11, '#E8A13C', 'haemorrhage'], [.26, .18, .09, '#E8A13C', 'exudate'],
+              [-.1, .34, .1, '#FF5A4D', 'neovascular']] },
+    { t: 28.40, kind: 'draw', v: 'z', label: '10 | HALF A SECOND', fn: 'phone', top: 420, bottom: 420,
+      w: 540, h: 1080, cw: 540, ch: 1080, capture: 0, grade: -1, result: .12, marks_at: -1,
+      marks: [[-.3, -.22, .11, '#E8A13C', ''], [.26, .18, .09, '#E8A13C', ''], [-.1, .34, .1, '#FF5A4D', '']] },
+
+    // ---- 11  the part after the number
+    { t: 30.24, kind: 'card', label: '11 | DAY 0', eyebrow: 'Written on the device',
+      title: 'It names the clinic', rows: [
+        { k: 'Nearest charitable eye unit', v: 'named', c: 'b' },
+        { k: 'Cost to the patient', v: 'Rs 0', c: 'b' }] },
+    { t: 31.45, kind: 'draw', label: '11 | THE PLAN', fn: 'phone', top: 420, bottom: 420,
+      w: 540, h: 1080, cw: 540, ch: 1080, capture: 0, grade: -1, result: -1, marks_at: -1, marks: [],
+      rows: [{ k: 'Clinic named', v: 'free eye unit, nearest first', at: .08 },
+             { k: 'Visit priced', v: 'quoted before they travel', at: .36 },
+             { k: 'Call on day 10', v: 'in Urdu, out loud', at: .64 }] },
+    { t: 32.90, kind: 'count', v: 'up', label: '11 | DAY 10', to: 10, unit: 'days',
+      sub: 'then the phone rings — whether or not they went' },
+
+    // ---- 12  back to the eye, and out
+    { t: 34.48, kind: 'draw', v: 'z', label: '12 | THIS DOES', fn: 'retina',
+      w: 860, h: 860, cw: 790, ch: 790, vec: 'z', capture: 0, grade: .1, marks_at: .5,
+      marks: [[-.3, -.22, .11, '#E8A13C', 'haemorrhage'], [.26, .18, .09, '#E8A13C', 'exudate'],
+              [-.1, .34, .1, '#FF5A4D', 'neovascular']] },
+    { t: 35.90, kind: 'mascot', paper: true, label: '12 | NIGAHBAN', pose: 'present', h: 920,
+      left: true, top: 560, bottom: 840, fs: 92, lines: ['NIGAHBAN'] },
+  ],
+});
+</script></body></html>

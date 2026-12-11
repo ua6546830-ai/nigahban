@@ -1,10 +1,12 @@
 # Nigahban — social design system and distribution pack
 
-> **v2 supersedes everything below.** The films, the carousel and the copy
-> were rebuilt in `marketing/v2/` with a real voiceover cut to word-level
-> timestamps, a synthesised score and sound design, and a 3D stage shared
-> across every asset. Read `marketing/v2/README.md` first; the assets in this
-> folder are the earlier pass and are kept only for reference.
+> **`marketing/v3/` supersedes everything below, v2 included.** v3 is built
+> to the brand kit: cuts every 1 to 2 seconds, word-synced captions with
+> keyword boxes, UI cards, typing and cursor clicks, counters, his own
+> character art exactly as drawn, a sound effect on every event, and
+> −14 LUFS. v2 was a procedurally-built 3D world, which the kit records as
+> the one thing he rejects; it is kept only as working history. Read
+> `marketing/v3/README.md`.
 
 Everything in this folder renders from source. No frame, board or soundtrack
 here was drawn by hand, which means a wrong number is a one-line fix and a

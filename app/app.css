@@ -361,3 +361,44 @@ pre.urdu{ direction:rtl; text-align:right; border-left:0; border-right:3px solid
     transition-duration:.01ms !important; scroll-behavior:auto !important;
   }
 }
+
+/* ── in plain words ─────────────────────────────────────────
+   The one part of this screen a patient reads. Bigger than everything
+   around it, because it is read aloud across a counter and sometimes held
+   up to someone whose sight is already going. */
+.lay{
+  margin:20px 0 4px; border-top:4px solid var(--amber); background:var(--paper);
+  padding:20px 22px 22px;
+}
+.lay[hidden]{ display:none; }
+.layhead{ display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.lay h2{ margin:0; color:var(--amber-ink); }
+.langsw{ display:flex; gap:4px; }
+.lb{
+  font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer;
+  padding:0 14px; min-height:var(--tap);
+  border:1px solid var(--line-2); background:var(--paper-2); color:var(--muted);
+}
+.lb[lang="ur"]{ font-family:'Noto Nastaliq Urdu', var(--sans); font-size:17px; line-height:2.1; }
+.lb.active{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.laybody{ margin-top:16px; }
+.laybody .lq + .lq{ margin-top:16px; }
+.laybody .k{
+  margin:0 0 4px; font-size:11px; font-weight:600; letter-spacing:1.6px;
+  text-transform:uppercase; color:var(--faint);
+}
+.laybody .a{ margin:0; font-size:19px; line-height:1.5; color:var(--ink); }
+.laybody .foot{
+  margin:18px 0 0; padding-top:14px; border-top:1px solid var(--line);
+  font-size:14px; line-height:1.55; color:var(--muted);
+}
+.laybody.ur{ text-align:right; }
+.laybody.ur .k{ letter-spacing:0; text-transform:none; font-size:13px; }
+.laybody.ur .a{
+  font-family:'Noto Nastaliq Urdu', var(--serif); font-size:23px; line-height:2.5;
+}
+.laybody.ur .foot{ font-family:'Noto Nastaliq Urdu', var(--serif); font-size:17px; line-height:2.4; }
+@media (max-width:720px){
+  .lay{ padding:18px 16px 20px; }
+  .laybody .a{ font-size:18px; }
+}

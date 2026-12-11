@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -74,7 +74,19 @@
           <div class="act">Load a photograph on the left, then press &ldquo;Screen this eye&rdquo;. Everything happens on this device.</div>
         </div>
 
-        <h2>Diabetic retinopathy severity</h2>
+        <section id="lay" class="lay" aria-labelledby="layh" hidden>
+          <div class="layhead">
+            <h2 id="layh">In plain words &mdash; turn the screen to the patient</h2>
+            <div class="langsw" role="group" aria-label="Language of the plain-words reading">
+              <button class="lb active" type="button" data-lang="en" aria-pressed="true">English</button>
+              <button class="lb" type="button" data-lang="ur" aria-pressed="false" lang="ur">&#1575;&#1585;&#1583;&#1608;</button>
+            </div>
+          </div>
+          <div id="laybody" class="laybody"></div>
+          <div class="row"><button class="btn ghost" id="layspeak" type="button" hidden>Read it to the patient</button></div>
+        </section>
+
+        <h2 class="spaced">Diabetic retinopathy severity</h2>
         <div id="drbars" class="bars"></div>
         <div id="confset" class="confbox" hidden>
           <h3 class="conflabel">Calibrated prediction set</h3>

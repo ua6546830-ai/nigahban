@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nigahban — mascot rig</title>
+<style>
+  html,body{ margin:0; height:100%; background:transparent; }
+  body.paper{ background:#F1F1EF; }
+  body.ink{ background:radial-gradient(900px 700px at 70% -10%, #1C2C5A 0%, #121B32 40%, #0A0D15 75%); }
+  #stage{ position:relative; width:100%; height:100%; display:grid; place-items:center; }
+  #fig{ position:relative; will-change:transform; }
+  #fig img{ display:block; width:100%; height:auto; }
+  #lids{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .lid{ transform-box:fill-box; transform-origin:top center; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="fig">
+  <img id="art" alt="">
+  <svg id="lids" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+</div></div>
+<script>
+/* The rig is a pure function of time. Nothing is driven by requestAnimationFrame
+   in capture mode, so a renderer can ask for frame 37 and get exactly frame 37
+   however long the machine took to draw frame 36. */
+const Q = new URLSearchParams(location.search);
+const POSE  = Q.get("pose") || "present";
+const LOOP  = +(Q.get("loop") || 4);        // seconds
+const SCALE = +(Q.get("scale") || 1);
+const BG    = Q.get("bg") || "transparent";
+if (BG !== "transparent") document.body.classList.add(BG);
+
+let RIG = null, ART = null;
+
+const TAU = Math.PI * 2;
+/* two blinks a loop, slightly off the beat so it never looks metronomic */
+const BLINKS = [0.30, 0.76];
+const CLOSE = 0.055, HOLD = 0.030, OPEN = 0.075;
+/* The lid never travels the whole way. A fully shut eye on a flat cut-out
+   reads as a pale disc stuck to the face, because the lid is one colour and
+   the socket around it is shaded. Stopping at 0.82 leaves a sliver, which at
+   30fps reads as a blink and never as a sticker. */
+const SHUT = 0.82;
+
+function blinkAmount(t) {
+  const p = (t % LOOP) / LOOP;
+  let a = 0;
+  for (const b of BLINKS) {
+    let d = (p - b) * LOOP;
+    if (d < 0) d += LOOP;
+    if (d < CLOSE) a = Math.max(a, d / CLOSE);
+    else if (d < CLOSE + HOLD) a = 1;
+    else if (d < CLOSE + HOLD + OPEN) a = Math.max(a, 1 - (d - CLOSE - HOLD) / OPEN);
+  }
+  return a * SHUT;
+}
+
+function pose(t) {
+  const p = (t % LOOP) / LOOP;
+  /* breathing: the chest lifts, so the whole figure rises a little and the
+     head lags behind it by a fifth of a cycle, which is what makes it read
+     as a body and not a sticker being nudged */
+  const lift = -2.4 * Math.sin(p * TAU);
+  const tilt = 0.9 * Math.sin(p * TAU + 0.9);
+  const swell = 1 + 0.006 * Math.sin(p * TAU);
+  return { lift, tilt, swell, blink: blinkAmount(t) };
+}
+
+function apply(t) {
+  const s = pose(t);
+  document.getElementById("fig").style.transform =
+    `translateY(${s.lift.toFixed(3)}px) rotate(${s.tilt.toFixed(3)}deg) scale(${(s.swell * SCALE).toFixed(4)})`;
+  /* blink 0 = the panel is parked entirely above the eye; 1 = fully down */
+  for (const el of document.querySelectorAll(".lid")) {
+    const i = +el.dataset.i, e = RIG.poses[POSE].eyes[i];
+    el.setAttribute("transform", `translate(0 ${(s.blink * e.ry * 2.2).toFixed(3)})`);
+  }
+  window.__t = t;
+}
+
+async function boot() {
+  RIG = await (await fetch("rig.json")).json();
+  const P = RIG.poses[POSE];
+  const [w, h] = P.size;
+  const fig = document.getElementById("fig");
+  fig.style.width = w + "px";
+  const art = document.getElementById("art");
+  art.src = P.file;
+  art.alt = "";
+  const svg = document.getElementById("lids");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  /* The lid is a panel that slides down INSIDE a clip of the eye opening, so
+     it can never spill onto the brow, the nose bridge or the hair however far
+     it travels. Clip first, then move. The lash line rides on the panel and is
+     placed so that at full close it lands just below the eye's centre, which
+     is where a shut eye's lashes actually sit. */
+  svg.innerHTML =
+    `<defs>${P.eyes.map((e, i) => `
+      <clipPath id="eye${i}"><ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx * 0.97}" ry="${e.ry * 0.97}"/></clipPath>
+      <linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="${e.lid}" stop-opacity="1"/>
+        <stop offset="62%" stop-color="${e.lid}" stop-opacity="1"/>
+        <stop offset="100%" stop-color="${e.lid}" stop-opacity="1"/>
+      </linearGradient>`).join("")}</defs>` +
+    P.eyes.map((e, i) => {
+      const h = e.ry * 2.2;
+      const top = e.cy - e.ry - h;
+      const lash = e.cy - e.ry * 2.0;          // lands at cy + 0.2ry when shut
+      const w = e.rx * 2.4, x = e.cx - e.rx * 1.2;
+      return `<g clip-path="url(#eye${i})"><g class="lid" data-i="${i}">
+        <rect x="${x}" y="${top}" width="${w}" height="${h}" fill="url(#g${i})"/>
+        <path d="M ${x} ${lash - e.ry * 0.5} Q ${e.cx} ${lash + e.ry * 0.1} ${x + w} ${lash - e.ry * 0.5}"
+              fill="none" stroke="rgba(120,72,44,.28)" stroke-width="${(e.ry * 0.5).toFixed(2)}" stroke-linecap="round"/>
+        <path d="M ${x} ${lash} Q ${e.cx} ${lash + e.ry * 0.62} ${x + w} ${lash}"
+              fill="none" stroke="rgba(48,26,15,.72)" stroke-width="${Math.max(1.8, e.ry * 0.13).toFixed(2)}" stroke-linecap="round"/>
+      </g></g>`;
+    }).join("");
+  await art.decode().catch(() => {});
+  apply(0);
+  window.__rig = { apply, pose, LOOP, size: [w, h] };
+  document.title = "ready";
+  if (Q.get("play") === "1") {
+    const t0 = performance.now();
+    (function f() { apply((performance.now() - t0) / 1000); requestAnimationFrame(f); })();
+  }
+}
+boot();
+</script>
+</body>
+</html>

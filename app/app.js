@@ -169,6 +169,7 @@ function showScreening(r) {
       <div class="headline">Grade ${r.grade} — ${esc(DR_GRADES[r.grade].n)}</div>
       <div class="act">${esc(G.act)}${esc(spread)}</div>`;
   }
+  renderLay(r);
   bars($("#drbars"), DR_GRADES.map((g, i) => `${i} · ${g.n}`), r.drProbs, r.drSet);
 
   const cs = $("#confset"); cs.hidden = false;
@@ -197,6 +198,108 @@ function showScreening(r) {
   $("#planhint").textContent = sample
     ? "The agent will read this screening result directly."
     : "The agent needs Claude, which this view cannot reach.";
+}
+
+/* ------------------------------------------------- the patient's own words
+   Everything above this line is written for a pharmacist. This is written for
+   the person in the chair, who may not read, may not speak English, and has
+   almost certainly been told "your eyes are fine" by their own eyes, because
+   retinopathy does not hurt until it is late.
+
+   It is a lookup table rather than a call to the agent on purpose: the
+   screening layer works with no network, and the one thing a patient must
+   always get is the explanation of their own result. */
+const LAY = [
+  { // 0
+    en: ["The back of your eye looks clear today. Diabetes has not left marks on it yet.",
+         "This is good news. It does not mean diabetes can never harm your eyes — it means it has not started.",
+         "Come back for another photograph in one year. Keeping your sugar and blood pressure down is what keeps it this way."],
+    ur: ["آج آپ کی آنکھ کا پچھلا حصہ صاف دکھائی دے رہا ہے۔ ذیابیطس نے ابھی تک اس پر نشان نہیں چھوڑے۔",
+         "یہ اچھی خبر ہے۔ اس کا مطلب یہ نہیں کہ آگے چل کر نقصان نہیں ہو سکتا — مطلب یہ ہے کہ ابھی شروع نہیں ہوا۔",
+         "ایک سال بعد دوبارہ تصویر بنوائیں۔ شوگر اور بلڈ پریشر قابو میں رکھنا ہی اسے ایسا رکھے گا۔"],
+  },
+  { // 1
+    en: ["There are a few very small marks at the back of your eye.",
+         "This is the earliest change diabetes makes. It is not harming your sight and it needs no treatment today.",
+         "Another photograph in one year. What you do about your sugar now is what stops this growing."],
+    ur: ["آپ کی آنکھ کے پچھلے حصے میں چند بہت چھوٹے نشان ہیں۔",
+         "یہ وہ سب سے پہلی تبدیلی ہے جو ذیابیطس کرتی ہے۔ اس سے آپ کی نظر کو ابھی نقصان نہیں ہو رہا اور آج کسی علاج کی ضرورت نہیں۔",
+         "ایک سال بعد دوبارہ تصویر۔ آج آپ شوگر کا جو خیال رکھیں گے، وہی اسے بڑھنے سے روکے گا۔"],
+  },
+  { // 2
+    en: ["There are clear marks at the back of your eye — more than the earliest stage.",
+         "Your sight is probably still fine, because this stage usually has no symptoms at all. But it can move on quietly. That is why we looked with a camera instead of waiting for you to notice something.",
+         "See an eye doctor within four to eight weeks. Take the letter with you."],
+    ur: ["آپ کی آنکھ کے پچھلے حصے میں واضح نشان ہیں — پہلے درجے سے زیادہ۔",
+         "غالباً آپ کی نظر ابھی ٹھیک ہے، کیونکہ اس درجے میں عموماً کوئی علامت نہیں ہوتی۔ لیکن یہ خاموشی سے بڑھ سکتا ہے۔ اسی لیے ہم نے کیمرے سے دیکھا، آپ کے کچھ محسوس کرنے کا انتظار نہیں کیا۔",
+         "چار سے آٹھ ہفتوں کے اندر آنکھوں کے ڈاکٹر کو دکھائیں۔ یہ خط ساتھ لے جائیں۔"],
+  },
+  { // 3
+    en: ["There are many marks at the back of your eye, and some of them are the kind that come before bleeding.",
+         "You may still be seeing perfectly. At this stage that is normal, and it is not a reason to wait. Treatment now is far easier than treatment after a bleed.",
+         "See an eye doctor within two weeks. Take the letter, and take somebody with you."],
+    ur: ["آپ کی آنکھ کے پچھلے حصے میں کئی نشان ہیں، اور ان میں سے کچھ وہ ہیں جو خون بہنے سے پہلے آتے ہیں۔",
+         "ہو سکتا ہے آپ کو اب بھی بالکل صاف نظر آ رہا ہو۔ اس درجے میں یہ عام بات ہے، اور یہ انتظار کرنے کی وجہ نہیں۔ ابھی علاج کرانا خون بہنے کے بعد علاج کرانے سے کہیں آسان ہے۔",
+         "دو ہفتوں کے اندر آنکھوں کے ڈاکٹر کو دکھائیں۔ خط ساتھ لے جائیں اور کسی کو ساتھ لے کر جائیں۔"],
+  },
+  { // 4
+    en: ["New, fragile blood vessels have grown at the back of your eye.",
+         "These can bleed. This is the stage that takes sight away suddenly — and it can be treated, but it is treated before the bleed, not after it.",
+         "See an eye doctor within two weeks, sooner if you can. Take the letter with you."],
+    ur: ["آپ کی آنکھ کے پچھلے حصے میں نئی، کمزور خون کی نالیاں بن گئی ہیں۔",
+         "ان سے خون بہہ سکتا ہے۔ یہی وہ درجہ ہے جس سے اچانک نظر چلی جاتی ہے — اور اس کا علاج موجود ہے، لیکن علاج خون بہنے سے پہلے ہوتا ہے، بعد میں نہیں۔",
+         "دو ہفتوں کے اندر، اور جتنا جلد ہو سکے، آنکھوں کے ڈاکٹر کو دکھائیں۔ خط ساتھ لے جائیں۔"],
+  },
+];
+const LAY_LABELS = {
+  en: ["What the photograph shows", "What that means for you", "What to do"],
+  ur: ["تصویر میں کیا نظر آیا", "آپ کے لیے اس کا کیا مطلب ہے", "اب کیا کرنا ہے"],
+};
+const LAY_UNSURE = {
+  en: (a, b) => `The computer could not decide between stage ${a} and stage ${b}, so we are acting on the more serious one. A doctor needs to look at this photograph with their own eyes.`,
+  ur: (a, b) => `کمپیوٹر درجہ ${a} اور درجہ ${b} کے درمیان فیصلہ نہیں کر سکا، اس لیے ہم زیادہ سنگین درجے کے حساب سے چل رہے ہیں۔ یہ تصویر ڈاکٹر کو اپنی آنکھ سے دیکھنی ہوگی۔`,
+};
+const LAY_UNGRADED = {
+  en: ["The photograph did not come out clear enough to read, so no result was given.",
+       "This is a problem with the picture, not with your eye. Nothing has been found and nothing has been ruled out.",
+       "Let us take another photograph now. If it will not come out, see an eye doctor anyway."],
+  ur: ["تصویر اتنی صاف نہیں بنی کہ اسے پڑھا جا سکے، اس لیے کوئی نتیجہ نہیں دیا گیا۔",
+       "یہ تصویر کا مسئلہ ہے، آپ کی آنکھ کا نہیں۔ نہ کچھ پایا گیا ہے، نہ کچھ خارج کیا گیا ہے۔",
+       "آئیے ابھی دوبارہ تصویر بناتے ہیں۔ اگر صاف نہ بنے تو پھر بھی آنکھوں کے ڈاکٹر کو دکھائیں۔"],
+};
+const LAY_FOOT = {
+  en: "A computer read this photograph, not a doctor. It can be wrong. Its job is to work out who needs a doctor quickly — not to tell you what is wrong with you.",
+  ur: "یہ تصویر کمپیوٹر نے پڑھی ہے، ڈاکٹر نے نہیں۔ یہ غلط بھی ہو سکتا ہے۔ اس کا کام یہ طے کرنا ہے کہ کسے جلدی ڈاکٹر کی ضرورت ہے — یہ بتانا نہیں کہ آپ کو کیا بیماری ہے۔"
+};
+
+let layLang = "en";
+
+function layLines(r, L) {
+  if (!r.quality.gradable) return LAY_UNGRADED[L].slice();
+  const lines = LAY[r.worstGrade][L].slice();
+  if (r.drSet.length > 1) {
+    lines.splice(2, 0, LAY_UNSURE[L](r.drSet[0], r.drSet[r.drSet.length - 1]));
+  }
+  return lines;
+}
+
+function renderLay(r) {
+  const box = $("#lay");
+  box.hidden = false;
+  const L = layLang, rtl = L === "ur";
+  const lines = layLines(r, L);
+  const labels = LAY_LABELS[L];
+  const body = $("#laybody");
+  body.lang = L;
+  body.dir = rtl ? "rtl" : "ltr";
+  body.classList.toggle("ur", rtl);
+  body.innerHTML = lines.map((t, i) => {
+    /* the inserted uncertainty line borrows the label of the one before it */
+    const li = i < labels.length ? i : labels.length - 1;
+    const lab = (lines.length > labels.length && i === 2) ? "" : esc(labels[li]);
+    return `<div class="lq">${lab ? `<p class="k">${lab}</p>` : ""}<p class="a">${esc(t)}</p></div>`;
+  }).join("") + `<p class="foot">${esc(LAY_FOOT[L])}</p>`;
+  $("#layspeak").hidden = !tts;
 }
 
 /* ------------------------------------------------------------ the agent */
@@ -526,6 +629,24 @@ function copyFrom(srcSel, btnSel, label) {
 }
 copyFrom("#scriptbox", "#copyscript");
 copyFrom("#letterbox", "#copyletter");
+document.querySelectorAll(".lb").forEach(b => b.addEventListener("click", () => {
+  layLang = b.dataset.lang;
+  document.querySelectorAll(".lb").forEach(x => {
+    const on = x === b;
+    x.classList.toggle("active", on);
+    x.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if (screening) renderLay(screening);
+}));
+$("#layspeak").addEventListener("click", async () => {
+  if (!tts || !screening) return;
+  const b = $("#layspeak"), was = b.textContent;
+  b.disabled = true; b.textContent = "Reading…";
+  try { await tts.speak(layLines(screening, layLang).join(" ") + " " + LAY_FOOT[layLang], { language: layLang }); }
+  catch (e) { /* the pharmacist reads it off the screen instead */ }
+  b.disabled = false; b.textContent = was;
+});
+
 const LANG = { Urdu: "ur", Sindhi: "sd", Punjabi: "pa", Pashto: "ps", English: "en" };
 $("#speak").addEventListener("click", async () => {
   if (!tts || !currentPlan) return;

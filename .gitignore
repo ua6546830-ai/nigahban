@@ -6,3 +6,6 @@ reports/*.log
 node_modules/
 .vercel/
 qr.txt
+video/frames/
+mascot/out/frames-*/
+video/fonts/all.css

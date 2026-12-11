@@ -1,0 +1,180 @@
+{
+  "scale_factor": 1.28,
+  "note": "coordinates are in the source pose's own pixels",
+  "poses": {
+    "present": {
+      "file": "cute/present.webp",
+      "size": [
+        344,
+        520
+      ],
+      "figure_bbox": [
+        0,
+        0,
+        344,
+        520
+      ],
+      "eyes": [
+        {
+          "cx": 145,
+          "cy": 132,
+          "rx": 28,
+          "ry": 21,
+          "lid": "#EEA167"
+        },
+        {
+          "cx": 203,
+          "cy": 133,
+          "rx": 28,
+          "ry": 21,
+          "lid": "#EDAC79"
+        }
+      ]
+    },
+    "wave": {
+      "file": "cute/wave.webp",
+      "size": [
+        244,
+        520
+      ],
+      "figure_bbox": [
+        0,
+        0,
+        244,
+        520
+      ],
+      "eyes": [
+        {
+          "cx": 105,
+          "cy": 132,
+          "rx": 25,
+          "ry": 19,
+          "lid": "#EEA773"
+        },
+        {
+          "cx": 164,
+          "cy": 130,
+          "rx": 25,
+          "ry": 19,
+          "lid": "#EDAE79"
+        }
+      ]
+    },
+    "tablet": {
+      "file": "cute/tablet.webp",
+      "size": [
+        233,
+        520
+      ],
+      "figure_bbox": [
+        0,
+        0,
+        233,
+        520
+      ],
+      "eyes": [
+        {
+          "cx": 88,
+          "cy": 128,
+          "rx": 23,
+          "ry": 15,
+          "lid": "#E99E6C"
+        },
+        {
+          "cx": 148,
+          "cy": 131,
+          "rx": 21,
+          "ry": 15,
+          "lid": "#5A4441"
+        }
+      ]
+    },
+    "ai": {
+      "file": "cute/ai.webp",
+      "size": [
+        288,
+        520
+      ],
+      "figure_bbox": [
+        0,
+        0,
+        288,
+        520
+      ],
+      "eyes": [
+        {
+          "cx": 126,
+          "cy": 149,
+          "rx": 23,
+          "ry": 14,
+          "lid": "#70534F"
+        },
+        {
+          "cx": 186,
+          "cy": 143,
+          "rx": 23,
+          "ry": 14,
+          "lid": "#BF8565"
+        }
+      ]
+    },
+    "point-right": {
+      "file": "cute/point-right.webp",
+      "size": [
+        304,
+        520
+      ],
+      "figure_bbox": [
+        0,
+        0,
+        304,
+        520
+      ],
+      "eyes": [
+        {
+          "cx": 112,
+          "cy": 129,
+          "rx": 21,
+          "ry": 14,
+          "lid": "#ECA66D"
+        },
+        {
+          "cx": 163,
+          "cy": 126,
+          "rx": 19,
+          "ry": 14,
+          "lid": "#D4C3CD"
+        }
+      ]
+    },
+    "idea": {
+      "file": "cute/idea.webp",
+      "size": [
+        237,
+        520
+      ],
+      "figure_bbox": [
+        0,
+        0,
+        237,
+        520
+      ],
+      "eyes": [
+        {
+          "cx": 96,
+          "cy": 129,
+          "rx": 24,
+          "ry": 19,
+          "lid": "#EE9D6C"
+        },
+        {
+          "cx": 152,
+          "cy": 127,
+          "rx": 24,
+          "ry": 19,
+          "lid": "#EFAF82"
+        }
+      ]
+    }
+  }
+}

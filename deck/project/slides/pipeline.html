@@ -1,0 +1,16 @@
+<section id="pipeline" data-section="What we built and how well it screens." data-transition="fade">
+<p class="eyebrow">Architecture</p>
+<h2 style="width:1500px">The whole sensor fits in a browser tab.</h2>
+<div style="display:flex; align-items:center; gap:14px">
+<div class="card" style="flex:1"><p class="num">INPUT</p><h3>Retina photo</h3><p>Phone lens or any handheld fundus camera the site owns.</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; background:#D98A2B"></x-shape>
+<div class="card" style="flex:1"><p class="num">PREPARE</p><h3>Crop &amp; gate</h3><p>Disc found, squared, 224 px. Focus, coverage and exposure measured — an unreadable photo is refused, not guessed.</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; background:#D98A2B"></x-shape>
+<div class="card" style="flex:1"><p class="num">TWO MODELS</p><h3>Severity + disease</h3><p>MobileNetV3 graded 0–4 on EyePACS; a second on ODIR-5K for seven other causes of blindness. 4.2 M parameters each.</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; background:#D98A2B"></x-shape>
+<div class="card" style="flex:1"><p class="num">CALIBRATE</p><h3>A set, not a guess</h3><p>Conformal prediction turns the output into a set with a coverage guarantee, and hands the ambiguous ones to a human.</p></div>
+</div>
+<p class="lede" style="width:1680px">Identical preprocessing in Python and JavaScript, so the browser sees exactly what training saw. Nothing is uploaded; there is no server to call and no per-scan cost.</p>
+<p class="folio"></p>
+<aside>The gate and the calibration are the two steps that student projects skip, and they are the two that decide whether a screening tool is safe to put in front of a patient.</aside>
+</section>

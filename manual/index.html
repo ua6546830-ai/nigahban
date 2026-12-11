@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nigahban — Counter Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<a class="skip" href="#start">Skip to the manual</a>
+
+<header class="cover">
+  <svg class="motif" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="#E0953A" stroke-width="2.2" stroke-linecap="round">
+      <circle cx="200" cy="200" r="178" stroke-width="3"/><circle cx="286" cy="200" r="23"/>
+      <path d="M263 200 C 224 192, 180 160, 140 112"/><path d="M140 112 C 122 90, 104 76, 78 64"/>
+      <path d="M186 166 C 162 148, 128 140, 88 146"/><path d="M212 150 C 198 118, 190 86, 186 48"/>
+      <path d="M263 200 C 226 208, 182 240, 146 290"/><path d="M146 290 C 130 316, 112 334, 86 348"/>
+      <path d="M190 236 C 166 254, 130 262, 90 258"/><path d="M214 252 C 202 288, 196 322, 194 356"/>
+      <path d="M272 178 C 254 142, 238 112, 228 74"/><path d="M272 222 C 256 262, 244 296, 238 330"/>
+    </g>
+  </svg>
+  <p class="eyebrow">Counter manual · Version 1.0 · December 2026</p>
+  <h1>Nigahban</h1>
+  <p class="lede">How to run a retinal screen at a pharmacy counter, read what comes back, and make sure the patient is actually treated.</p>
+  <p class="byline">Dr Uzair Ahmad, R.Ph. · <a href="https://uzair-portfolio-murex.vercel.app/">uzair-portfolio-murex.vercel.app</a></p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><a href="#start">Before you screen anyone</a></li>
+    <li><a href="#photo">Taking the photograph</a></li>
+    <li><a href="#reading">Reading the result</a></li>
+    <li><a href="#plan">The care plan</a></li>
+    <li><a href="#followup">The follow-up, which is the point</a></li>
+    <li><a href="#rules">Six rules you do not break</a></li>
+    <li><a href="#trouble">When something goes wrong</a></li>
+    <li><a href="#what">What Nigahban is, and is not</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="start">
+  <p class="num">01</p>
+  <h2>Before you screen anyone</h2>
+  <p>Nigahban runs entirely inside the browser on the device in front of you. The grading model is downloaded once, then kept. After that first load you can screen with the phone in flight mode, and nothing you capture leaves the device unless you choose to generate a care plan.</p>
+
+  <h3>What you need at the counter</h3>
+  <ul class="checks">
+    <li>A phone or tablet with a camera, or a desktop with a fundus image already on it.</li>
+    <li>A way to photograph the retina. In a pilot clinic this is a handheld fundus camera. At a pharmacy counter it is a <b>+20 D condensing lens</b> held in front of the phone camera, or a clip-on smartphone fundus adapter.</li>
+    <li>A dim room. The pupil must dilate on its own, or be dilated by a prescriber. Nigahban does not dilate anyone.</li>
+    <li>Two minutes of the patient's attention, and a surface to rest your elbow on.</li>
+  </ul>
+
+  <h3>Who to screen</h3>
+  <p>Anyone with diagnosed diabetes who has not had a retinal examination in the last twelve months. In practice at a Pakistani counter, that is close to everyone who collects metformin, a sulfonylurea or insulin. You do not need a referral, a prescription or a diagnosis of eye disease to screen — that is the entire point of putting it at the counter.</p>
+
+  <div class="note">
+    <p class="note-k">Say this first</p>
+    <p>“This is a photograph of the back of your eye. It is not a diagnosis, and it does not replace an eye doctor. It tells us whether you need to see one, and how soon.” Say it before the photo, not after the result. It takes ten seconds and it is the difference between a screening service and a false promise.</p>
+  </div>
+</section>
+
+<section id="photo">
+  <p class="num">02</p>
+  <h2>Taking the photograph</h2>
+  <p>The photograph is the hardest part of this whole system, and it is the part the model cannot fix. A sharp, centred, well-exposed image of a dilated pupil will be graded well. A dark, off-centre, blurred one will be rejected — and Nigahban is built to reject it rather than guess.</p>
+
+  <div class="two">
+    <div>
+      <h3>What a usable image looks like</h3>
+      <ul class="checks">
+        <li>The optic disc (the bright circle) is visible, roughly a third of the way in from one edge.</li>
+        <li>The vessels are sharp enough that you can follow one from the disc to the edge.</li>
+        <li>The retina fills most of the frame. Black border all around is fine; the app crops it.</li>
+        <li>No large white glare patch across the middle.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What gets rejected</h3>
+      <ul class="crosses">
+        <li>Too dark — the pupil was not dilated, or the light missed it.</li>
+        <li>Too blurred — the phone moved, or the lens was at the wrong distance.</li>
+        <li>Mostly glare — the light is bouncing off the cornea, not the retina.</li>
+        <li>Not a retina at all — a face, a prescription, a thumb.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Nigahban scores every image for brightness, sharpness and retinal coverage <i>before</i> it grades it. If the score is below threshold it says <b>retake</b> and tells you which of the three failed. Do not argue with it and do not screen around it. A confident grade on an unusable photograph is the single most dangerous thing a screening tool can produce.</p>
+
+  <div class="note">
+    <p class="note-k">The technique, in one paragraph</p>
+    <p>Dim the room. Ask the patient to look at a fixed point past your ear. Hold the +20 D lens about 5 cm from their eye and bring the phone camera up behind it until the orange glow fills the lens. Tap to focus on the vessels, not the glow. Take three. Keep the best. Most people are usable by the fifth attempt in their first week, and by the second attempt after a fortnight.</p>
+  </div>
+</section>
+
+<section id="reading">
+  <p class="num">03</p>
+  <h2>Reading the result</h2>
+  <p>Nigahban gives you four things, and the order matters. The grade is the <i>least</i> important of them.</p>
+
+  <div class="cards">
+    <div class="card">
+      <p class="k">First</p>
+      <h3>The confidence set</h3>
+      <p>Not a single grade but the set of grades the model cannot rule out, calibrated so the true grade is inside it about 90 times out of 100. <b>This is the clinical answer.</b> A set of one means the model is sure. A set of three means it is not, and the patient needs a human.</p>
+    </div>
+    <div class="card">
+      <p class="k">Second</p>
+      <h3>The grade</h3>
+      <p>The single most likely grade, 0 to 4, on the international scale: none, mild, moderate, severe, proliferative. Useful shorthand. Never the thing you act on when the set has more than one member.</p>
+    </div>
+    <div class="card">
+      <p class="k">Third</p>
+      <h3>The heat map</h3>
+      <p>Where in the image the model is looking. Toggle it on. If the warm region sits on the vessels or the macula, the grade is probably reading real disease. If it sits on a glare patch or the image border, distrust it and retake.</p>
+    </div>
+    <div class="card">
+      <p class="k">Fourth</p>
+      <h3>The ocular screen</h3>
+      <p>A second model flags cataract, glaucoma, age-related macular degeneration, hypertensive retinopathy and myopic changes. A diabetic patient's sight is not only threatened by diabetes.</p>
+    </div>
+  </div>
+
+  <h3>What the sizes of the set mean at the counter</h3>
+  <table>
+    <thead><tr><th>Confidence set</th><th>What it means</th><th>What you do</th></tr></thead>
+    <tbody>
+      <tr><td><b>{0}</b></td><td>Confidently no retinopathy.</td><td>Reassure. Re-screen in twelve months. Log it.</td></tr>
+      <tr><td><b>{1}</b> or <b>{0,1}</b></td><td>Mild or none. No sight-threatening disease.</td><td>Re-screen in twelve months. Reinforce glycaemic control.</td></tr>
+      <tr><td><b>{2}</b>, <b>{2,3}</b></td><td>Referable retinopathy present.</td><td>Refer. Routine, within three months.</td></tr>
+      <tr><td><b>{3}</b>, <b>{4}</b>, <b>{3,4}</b></td><td>Sight-threatening.</td><td>Refer urgently, within two to four weeks.</td></tr>
+      <tr><td><b>three or more grades</b></td><td>The model is not confident enough to screen this patient.</td><td>Refer for a human reading. Do not reassure.</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Grades follow the International Clinical Diabetic Retinopathy severity scale. “Referable” means grade 2 and above, the threshold used in most national screening programmes.</p>
+</section>
+
+<section id="plan">
+  <p class="num">04</p>
+  <h2>The care plan</h2>
+  <p>Press <b>Build care plan</b> and Nigahban asks the patient four things: which city they are in, what is most likely to stop them attending, what language they speak at home, and who else is involved in the decision. Then an agent writes a plan around those answers.</p>
+
+  <p>It is not a template. The agent reads the confidence set rather than the grade, so it plans for the worst grade still in play. It searches a list of <b>real</b> eye hospitals and free clinics — LRBT, Al-Shifa Trust, Al-Ibrahim, SIOVS, Mayo, AKUH and others — and may not name a clinic that is not in that list. And it designs around the barrier the patient actually named, rather than restating the referral louder.</p>
+
+  <div class="two">
+    <div>
+      <h3>What it produces</h3>
+      <ul class="checks">
+        <li>An urgency level and a named clinic, with the cost stated honestly, including when it is free.</li>
+        <li>A short script <b>in the patient's own language</b> — Urdu, Sindhi, Punjabi, Pashto or English — that you can read aloud or play through the speaker.</li>
+        <li>A referral letter you can print or photograph and hand over.</li>
+        <li>Two or three follow-up actions with dates.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What you still own</h3>
+      <ul class="checks">
+        <li>Reading the plan before you deliver it. It is a draft for a pharmacist, not an instruction to a patient.</li>
+        <li>Correcting the clinic if you know a closer one.</li>
+        <li>Saying the sentence that the agent cannot: that you will ask them about it next month.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <p class="note-k">If the plan fails</p>
+    <p>When you log a patient as “did not attend”, Nigahban asks you why, then <b>re-plans</b> — and the agent is told explicitly that the previous plan failed and must not be repeated. A patient who did not go because of transport does not need the same letter printed again in a larger font. This is the loop that the referral slip has never had.</p>
+  </div>
+</section>
+
+<section id="followup">
+  <p class="num">05</p>
+  <h2>The follow-up, which is the point</h2>
+  <p>Every screen is written to a registry on the device. The registry is not a log file — it is the product. It tracks one number above all others:</p>
+  <p class="big">referral completion rate</p>
+  <p>the proportion of patients you referred who were actually seen. Not screens performed. Not sensitivity. <b>Attendance.</b></p>
+  <p>Open the <b>Case manager</b> tab at the start of each shift. It lists everyone who is due a call, sorted by how overdue they are. A call takes ninety seconds. If your completion rate is below sixty percent, the screening is not working, however good the model is — and the registry will tell you that honestly rather than hide it behind a count of scans.</p>
+</section>
+
+<section id="rules">
+  <p class="num">06</p>
+  <h2>Six rules you do not break</h2>
+  <ol class="rules">
+    <li><b>Never give a diagnosis.</b> You are reporting a screening result. The words are “this suggests you should see an eye doctor within X weeks”.</li>
+    <li><b>Never reassure on a rejected image.</b> “The photo was not good enough” is not “your eyes are fine”. Say the first; never the second.</li>
+    <li><b>Never reassure on a wide confidence set.</b> Three or more grades means refer, even if the most likely grade is zero.</li>
+    <li><b>Refer regardless of grade</b> if the patient reports sudden vision loss, floaters, flashes, eye pain, or vision that has changed in the last month. A screening photograph does not rule out a detachment or an acute glaucoma.</li>
+    <li><b>Never dilate pharmacologically</b> unless you are licensed to and a prescriber has authorised it. Dim light and patience, or a clinic.</li>
+    <li><b>Never change the referral timing downward</b> because the patient does not want to go. Change the plan; never the urgency.</li>
+  </ol>
+</section>
+
+<section id="trouble">
+  <p class="num">07</p>
+  <h2>When something goes wrong</h2>
+  <table>
+    <thead><tr><th>What you see</th><th>Why</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>“Loading model” never finishes</td><td>First load needs a connection; roughly 17 MB.</td><td>Connect once, wait, then it is cached. Later screens work offline.</td></tr>
+      <tr><td>Every image is rejected as too dark</td><td>The room is too bright, so the pupil is constricted.</td><td>Dim the room. Give the patient a minute in the dark before you try.</td></tr>
+      <tr><td>Every image is rejected as blurred</td><td>The lens is at the wrong distance, or autofocus has locked on the lens.</td><td>Tap the screen on the vessels. Rest your hand on something.</td></tr>
+      <tr><td>Grades look implausible across several patients</td><td>Something systematic: the lens, the lighting, or the camera.</td><td>Stop screening. Photograph a patient you know has been examined, and compare. Report it.</td></tr>
+      <tr><td>Care plan will not generate</td><td>The agent needs a connection; the grader does not.</td><td>Screen offline, generate the plan when you are back online. The result is kept.</td></tr>
+      <tr><td>The heat map sits on the image border</td><td>The model is reading an artefact, not the retina.</td><td>Retake. If it persists, treat the grade as unreliable and refer.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="what">
+  <p class="num">08</p>
+  <h2>What Nigahban is, and is not</h2>
+  <div class="two">
+    <div>
+      <h3>It is</h3>
+      <ul class="checks">
+        <li>A screening triage tool that runs offline on ordinary hardware.</li>
+        <li>A calibrated uncertainty estimate that knows when to hand a patient to a human.</li>
+        <li>An agent that plans, in the patient's language, around the barrier that patient actually has.</li>
+        <li>A registry that measures whether the patient was treated, not whether the model was clever.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It is not</h3>
+      <ul class="crosses">
+        <li>A diagnostic device. It is not registered with DRAP and must not be described as one.</li>
+        <li>A replacement for an ophthalmologist, an optometrist, or a dilated examination.</li>
+        <li>Validated on Pakistani eyes yet. It is trained on EyePACS and ODIR; a local validation set is Phase 1 of the roadmap, and until it exists every figure here is an out-of-country estimate.</li>
+        <li>A reason to delay care in a patient with symptoms.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="rule"></div>
+  <p class="byline">Nigahban — نگہبان — guardian.</p>
+  <p class="credit">Built by <b>Dr Uzair Ahmad, R.Ph.</b>, pharmacist and independent builder, for HealthaCon 2027 — PharmEvo × Technology Park &amp; Incubation Center, ICCBS, University of Karachi.<br><a href="https://uzair-portfolio-murex.vercel.app/">uzair-portfolio-murex.vercel.app</a></p>
+  <p class="small">This manual describes a research prototype. It is not medical device documentation and confers no regulatory status.</p>
+</footer>
+
+</body>
+</html>

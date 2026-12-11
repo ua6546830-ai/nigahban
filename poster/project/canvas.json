@@ -1,0 +1,34 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-11T13:05:00Z"
+  },
+  "title": "Nigahban \u2014 HealthaCon poster",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1680,
+      "h": 3960,
+      "title": "Roll-up banner \u2014 850 \u00d7 2000 mm"
+    }
+  },
+  "order": [
+    "Main.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -220,
+      "text": "Nigahban poster \u2014 1680 \u00d7 3960 px = 850 \u00d7 2004 mm roll-up banner",
+      "kind": "title1",
+      "maxW": 1680
+    }
+  },
+  "designSystems": []
+}

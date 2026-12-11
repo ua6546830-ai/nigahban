@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hook — a retinal screen at the pharmacy counter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:1080px; height:1350px; box-sizing:border-box; padding:84px 80px 76px; background:#0F1A1C; color:#F5F1E8; font-family:'Inter',Arial,sans-serif; display:flex; flex-direction:column; position:relative; overflow:hidden; font-variant-numeric:tabular-nums">
+  <div style="display:flex; justify-content:space-between; align-items:baseline; position:relative">
+    <p style="margin:0; font-size:21px; font-weight:600; letter-spacing:3.4px; text-transform:uppercase; color:#E0953A">Built for HealthaCon 2027</p>
+    <p style="margin:0; font-size:21px; font-weight:600; letter-spacing:2.6px; color:#6E7D7F">1&thinsp;/&thinsp;8</p>
+  </div>
+<div style="position:absolute; right:-230px; top:140px"><svg viewBox="0 0 400 400" width="840" height="840" aria-hidden="true" style="opacity:0.13">
+<g fill="none" stroke="#E0953A" stroke-width="2.4" stroke-linecap="round">
+<circle cx="200" cy="200" r="178" stroke-width="3.4"/><circle cx="286" cy="200" r="23"/>
+<path d="M263 200 C 224 192, 180 160, 140 112"/><path d="M140 112 C 122 90, 104 76, 78 64"/>
+<path d="M186 166 C 162 148, 128 140, 88 146"/><path d="M212 150 C 198 118, 190 86, 186 48"/>
+<path d="M263 200 C 226 208, 182 240, 146 290"/><path d="M146 290 C 130 316, 112 334, 86 348"/>
+<path d="M190 236 C 166 254, 130 262, 90 258"/><path d="M214 252 C 202 288, 196 322, 194 356"/>
+<path d="M272 178 C 254 142, 238 112, 228 74"/><path d="M272 222 C 256 262, 244 296, 238 330"/>
+<path d="M140 112 C 128 124, 112 130, 92 130"/><path d="M146 290 C 134 280, 118 274, 98 274"/>
+</g></svg></div>
+  <div style="position:relative; display:flex; flex-direction:column; height:100%">
+  <div style="flex-grow:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:40px">
+  <h1 style="margin:0; font-family:'Newsreader',Georgia,serif; font-size:104px; font-weight:400; line-height:.98; letter-spacing:-4.0px; color:#F5F1E8">I trained an AI to catch diabetic blindness.</h1>
+  <div style="width:130px; height:5px; background:#E0953A; margin:44px 0 0px"></div>
+  <p style="margin:40px 0 0; font-size:38px; font-weight:300; line-height:1.34; color:#F5F1E8">Then I built the part everyone skips: the bit that gets the patient actually treated.</p>
+  </div>
+  <p style="margin:auto 0 0; font-size:25px; font-weight:500; letter-spacing:.3px; color:#6E7D7F">Swipe &rarr;</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

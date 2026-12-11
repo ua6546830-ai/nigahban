@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+models/
+reports/*.log
+.DS_Store
+node_modules/
+.vercel/
+qr.txt

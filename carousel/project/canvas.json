@@ -1,0 +1,90 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-11T12:20:00Z"
+  },
+  "title": "Nigahban \u2014 Instagram carousel",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "title": "1 \u2014 Hook"
+    },
+    "S2.dc.html": {
+      "x": 1160,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "title": "2 \u2014 The problem"
+    },
+    "S3.dc.html": {
+      "x": 2320,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "title": "3 \u2014 The gap"
+    },
+    "S4.dc.html": {
+      "x": 3480,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "title": "4 \u2014 The sensor"
+    },
+    "S5.dc.html": {
+      "x": 4640,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "title": "5 \u2014 The rails"
+    },
+    "S6.dc.html": {
+      "x": 5800,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "title": "6 \u2014 The agent"
+    },
+    "S7.dc.html": {
+      "x": 6960,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "title": "7 \u2014 Honest limits"
+    },
+    "S8.dc.html": {
+      "x": 8120,
+      "y": 0,
+      "w": 1080,
+      "h": 1350,
+      "title": "8 \u2014 Close"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "S2.dc.html",
+    "S3.dc.html",
+    "S4.dc.html",
+    "S5.dc.html",
+    "S6.dc.html",
+    "S7.dc.html",
+    "S8.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -260,
+      "text": "Nigahban \u2014 8-slide carousel (1080 \u00d7 1350)",
+      "kind": "title1",
+      "maxW": 9200
+    }
+  },
+  "designSystems": []
+}

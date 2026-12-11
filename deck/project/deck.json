@@ -1,0 +1,66 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-11T12:09:20.857Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Nigahban \u2014 HealthaCon Pitch",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "scale",
+    "blindness",
+    "why-fails",
+    "real-failure",
+    "insight",
+    "solution",
+    "agent",
+    "channel",
+    "pipeline",
+    "uncertainty",
+    "model",
+    "results",
+    "triage",
+    "safety",
+    "demo",
+    "business",
+    "roadmap",
+    "ask"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Pakistan leads the world in diabetes, and almost none of it is screened.",
+      "start": "scale"
+    },
+    "s2": {
+      "description": "Screening is solved; the referral after it is not.",
+      "start": "real-failure"
+    },
+    "s3": {
+      "description": "What we built: two models, a calibration layer and an agent.",
+      "start": "pipeline"
+    },
+    "s4": {
+      "description": "How it stays safe, how it earns, and what we need next.",
+      "start": "safety"
+    }
+  },
+  "faces": {
+    "newsreader": {
+      "family": "Newsreader",
+      "href": "https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300..700;1,300..600&family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300..700;1,300..600&family=Inter:wght@400;500;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

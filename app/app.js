@@ -1,0 +1,545 @@
+/* Nigahban — screening + referral agent.
+   Two CNNs run offline in WebAssembly; an LLM case manager turns a positive
+   screen into a plan the patient can actually act on, and re-plans when they
+   do not. Nothing about the patient leaves this device except what the
+   pharmacist chooses to send to the agent. */
+
+/* ---------------------------------------------------------------- state */
+const DR_GRADES = [
+  { n: "No retinopathy",             tri: "Green — routine", col: "g", act: "Log and rescreen in 12 months." },
+  { n: "Mild non-proliferative",     tri: "Green — routine", col: "g", act: "Log and rescreen in 12 months." },
+  { n: "Moderate non-proliferative", tri: "Amber — referable", col: "a", act: "Ophthalmology within 4–8 weeks." },
+  { n: "Severe non-proliferative",   tri: "Red — urgent",    col: "r", act: "Ophthalmology within 2 weeks." },
+  { n: "Proliferative",              tri: "Red — urgent",    col: "r", act: "Ophthalmology within 2 weeks." },
+];
+const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
+
+/* Real Pakistani eye-care institutions. Contact details are deliberately
+   absent rather than invented: a pilot loads the verified directory. */
+const CLINICS = [
+  { id: "lrbt-khi",  name: "LRBT Free Base Eye Hospital, Korangi", city: "Karachi",    cost: "free",       note: "Layton Rahmatulla Benevolent Trust — free eye care, no means test." },
+  { id: "lrbt-lhr",  name: "LRBT Free Base Eye Hospital, Township", city: "Lahore",    cost: "free",       note: "Free eye care including laser and surgery." },
+  { id: "lrbt-mul",  name: "LRBT Free Base Eye Hospital",          city: "Multan",     cost: "free",       note: "Free eye care." },
+  { id: "lrbt-qta",  name: "LRBT Free Base Eye Hospital",          city: "Quetta",     cost: "free",       note: "Free eye care." },
+  { id: "alshifa-rwp", name: "Al-Shifa Trust Eye Hospital",        city: "Rawalpindi", cost: "subsidised", note: "Tertiary eye hospital; subsidised or free for those unable to pay." },
+  { id: "alshifa-suk", name: "Al-Shifa Trust Eye Hospital",        city: "Sukkur",     cost: "subsidised", note: "Subsidised tertiary eye care." },
+  { id: "alibrahim-khi", name: "Al-Ibrahim Eye Hospital (Isra Postgraduate Institute of Ophthalmology)", city: "Karachi", cost: "subsidised", note: "Charitable tertiary eye hospital in Malir." },
+  { id: "siovs-hyd", name: "Sindh Institute of Ophthalmology & Visual Sciences", city: "Hyderabad", cost: "public", note: "Public tertiary eye institute." },
+  { id: "hmc-pew",   name: "Hayatabad Medical Complex, Ophthalmology", city: "Peshawar", cost: "public",   note: "Public tertiary hospital." },
+  { id: "mayo-lhr",  name: "Mayo Hospital / King Edward Medical University, Eye Unit", city: "Lahore", cost: "public", note: "Public tertiary hospital." },
+  { id: "akuh-khi",  name: "Aga Khan University Hospital, Ophthalmology", city: "Karachi", cost: "private", note: "Private; retina service with anti-VEGF and laser." },
+];
+
+let drSession = null, ocSession = null, META = {}, OCMETA = {};
+let sample = null, db = null, tts = null, dictation = null;
+let lastCanvas = null, lastCam = null, heatOn = false, truthGrade = null;
+let screening = null, currentPlan = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ------------------------------------------------- preprocessing (= python) */
+function cropRetina(img) {
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const o = (j * w + i) * 4;
+    if (0.299 * d[o] + 0.587 * d[o + 1] + 0.114 * d[o + 2] > 12) {
+      if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j;
+    }
+  }
+  if (x1 < 0 || x1 - x0 < 32 || y1 - y0 < 32) { x0 = 0; y0 = 0; x1 = w - 1; y1 = h - 1; }
+  const cw = x1 - x0 + 1, ch = y1 - y0 + 1, s = Math.max(cw, ch);
+  const sq = document.createElement("canvas"); sq.width = sq.height = s;
+  const sx = sq.getContext("2d"); sx.fillStyle = "#000"; sx.fillRect(0, 0, s, s);
+  sx.drawImage(c, x0, y0, cw, ch, Math.floor((s - cw) / 2), Math.floor((s - ch) / 2), cw, ch);
+  const a = document.createElement("canvas"); a.width = a.height = 256;
+  a.getContext("2d").drawImage(sq, 0, 0, 256, 256);
+  const b = document.createElement("canvas"); b.width = b.height = 224;
+  b.getContext("2d").drawImage(a, 0, 0, 224, 224);
+  return b;
+}
+function toTensor(canvas) {
+  const d = canvas.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, 224, 224).data;
+  const N = 224 * 224, t = new Float32Array(3 * N);
+  for (let i = 0; i < N; i++) {
+    t[i] = (d[i * 4] / 255 - MEAN[0]) / STD[0];
+    t[N + i] = (d[i * 4 + 1] / 255 - MEAN[1]) / STD[1];
+    t[2 * N + i] = (d[i * 4 + 2] / 255 - MEAN[2]) / STD[2];
+  }
+  return new ort.Tensor("float32", t, [1, 3, 224, 224]);
+}
+function quality(canvas) {
+  const d = canvas.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, 224, 224).data;
+  const g = new Float32Array(224 * 224); let lit = 0, sum = 0;
+  for (let i = 0; i < 224 * 224; i++) {
+    g[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+    if (g[i] > 12) { lit++; sum += g[i]; }
+  }
+  const coverage = lit / (224 * 224), brightness = lit ? sum / lit : 0;
+  let n = 0, m = 0, m2 = 0;
+  for (let j = 1; j < 223; j++) for (let i = 1; i < 223; i++) {
+    const o = j * 224 + i; if (g[o] <= 12) continue;
+    const lap = g[o - 224] + g[o - 1] - 4 * g[o] + g[o + 1] + g[o + 224];
+    n++; const dl = lap - m; m += dl / n; m2 += dl * (lap - m);
+  }
+  const focus = n > 1 ? m2 / (n - 1) : 0;
+  const reasons = [];
+  if (coverage < 0.25) reasons.push("the retina fills too little of the frame");
+  if (focus < 30) reasons.push("the image is out of focus");
+  if (brightness < 28) reasons.push("the image is too dark");
+  if (brightness > 215) reasons.push("the image is over-exposed");
+  return { coverage, brightness, focus, gradable: !reasons.length, reasons };
+}
+const softmax = lg => { const m = Math.max(...lg), e = lg.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); };
+const conformalSet = (probs, qhat) => probs.map((p, i) => [i, p]).filter(([, p]) => p >= 1 - qhat).map(([i]) => i);
+
+/* ------------------------------------------------------------- rendering */
+function drawTo(canvas) {
+  const host = $("#drop"); host.innerHTML = ""; host.appendChild(canvas);
+  canvas.style.width = "100%"; canvas.style.height = "auto";
+}
+function renderHeat() {
+  if (!lastCanvas) return;
+  const out = document.createElement("canvas"); out.width = out.height = 448;
+  const c = out.getContext("2d"); c.imageSmoothingEnabled = true; c.drawImage(lastCanvas, 0, 0, 448, 448);
+  if (heatOn && lastCam) {
+    const S = 7, img = c.getImageData(0, 0, 448, 448), px = img.data;
+    let lo = Infinity, hi = -Infinity;
+    for (const v of lastCam) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    const rng = (hi - lo) || 1;
+    const at = (y, x) => (lastCam[Math.min(S - 1, Math.max(0, y)) * S + Math.min(S - 1, Math.max(0, x))] - lo) / rng;
+    for (let y = 0; y < 448; y++) for (let x = 0; x < 448; x++) {
+      const fy = y / 448 * S - 0.5, fx = x / 448 * S - 0.5;
+      const y0 = Math.floor(fy), x0 = Math.floor(fx), ty = fy - y0, tx = fx - x0;
+      const v = at(y0, x0) * (1 - tx) * (1 - ty) + at(y0, x0 + 1) * tx * (1 - ty)
+              + at(y0 + 1, x0) * (1 - tx) * ty + at(y0 + 1, x0 + 1) * tx * ty;
+      const t = Math.max(0, v - 0.5) / 0.5, a = Math.pow(t, 1.4) * 0.72;
+      if (a <= 0.004) continue;
+      const o = (y * 448 + x) * 4;
+      px[o] = px[o] * (1 - a) + 255 * a;
+      px[o + 1] = px[o + 1] * (1 - a) + (214 - 156 * t) * a;
+      px[o + 2] = px[o + 2] * (1 - a) + (66 - 54 * t) * a;
+    }
+    c.putImageData(img, 0, 0);
+  }
+  drawTo(out);
+}
+function bars(el, labels, probs, hit) {
+  el.innerHTML = labels.map((l, i) => `
+    <div class="bar"><div class="t${hit.includes(i) ? " hit" : ""}">${esc(l)}</div>
+    <div class="track"><div class="fill${hit.includes(i) ? "" : " dim"}" style="width:${(probs[i] * 100).toFixed(1)}%"></div></div>
+    <div class="v">${(probs[i] * 100).toFixed(1)}%</div></div>`).join("");
+}
+
+function showScreening(r) {
+  const v = $("#verdict");
+  if (!r.quality.gradable) {
+    v.style.borderLeftColor = "var(--n)";
+    v.innerHTML = `<div class="tri" style="color:var(--n)">Grey — retake</div>
+      <div class="headline">Image not gradable</div>
+      <div class="act">No grade issued because ${esc(r.quality.reasons.join(", and "))}. Recapture; if it stays unreadable, refer anyway.</div>`;
+  } else {
+    const G = DR_GRADES[r.worstGrade];
+    v.style.borderLeftColor = `var(--${G.col})`;
+    const spread = r.drSet.length > 1
+      ? ` The model cannot separate grade ${r.drSet[0]} from grade ${r.drSet[r.drSet.length - 1]}, so this is planned at the worse one.` : "";
+    v.innerHTML = `<div class="tri" style="color:var(--${G.col})">${esc(G.tri)}</div>
+      <div class="headline">Grade ${r.grade} — ${esc(DR_GRADES[r.grade].n)}</div>
+      <div class="act">${esc(G.act)}${esc(spread)}</div>`;
+  }
+  bars($("#drbars"), DR_GRADES.map((g, i) => `${i} · ${g.n}`), r.drProbs, r.drSet);
+
+  const cs = $("#confset"); cs.hidden = false;
+  $("#confvals").innerHTML = DR_GRADES.map((g, i) =>
+    `<span class="cv${r.drSet.includes(i) ? " in" : ""}">${i}</span>`).join("");
+  $("#conftext").textContent = r.drSet.length === 1
+    ? `A single grade at ${Math.round((META.coverage_target || 0.9) * 100)}% guaranteed coverage — this screen resolves without a specialist.`
+    : `${r.drSet.length} grades cannot be separated at ${Math.round((META.coverage_target || 0.9) * 100)}% guaranteed coverage. Conformal prediction flags this as one for a human to read.`;
+
+  if (r.ocProbs) {
+    bars($("#ocbars"), OCMETA.classes || [], r.ocProbs, r.ocSet || []);
+  }
+  const refer = (r.drProbs[2] + r.drProbs[3] + r.drProbs[4]) * 100;
+  $("#meta").innerHTML = `
+    <tr><td>Probability of referable retinopathy (grade ≥ 2)</td><td>${refer.toFixed(1)}%</td></tr>
+    <tr><td>Ordinal expected grade</td><td>${r.ev.toFixed(2)}</td></tr>
+    <tr><td>Focus (Laplacian variance)</td><td>${r.quality.focus.toFixed(0)}</td></tr>
+    <tr><td>Retina coverage of frame</td><td>${(r.quality.coverage * 100).toFixed(0)}%</td></tr>
+    <tr><td>Mean brightness</td><td>${r.quality.brightness.toFixed(0)}</td></tr>
+    <tr><td>Both models, this device</td><td>${r.ms} ms</td></tr>`;
+  $("#truth").innerHTML = truthGrade === null ? ""
+    : `Ground truth for this sample, from the held-out test set: <b>grade ${truthGrade} — ${esc(DR_GRADES[truthGrade].n)}</b>.`;
+  $("#heat").disabled = false;
+  $("#toCase").disabled = false;
+  $("#plan").disabled = !sample;
+  $("#planhint").textContent = sample
+    ? "The agent will read this screening result directly."
+    : "The agent needs Claude, which this view cannot reach.";
+}
+
+/* ------------------------------------------------------------ the agent */
+function logStep(icon, html) {
+  const l = $("#agentlog");
+  if (l.querySelector(".muted")) l.innerHTML = "";
+  const d = document.createElement("div");
+  d.className = "step";
+  d.innerHTML = `<span class="ic">${esc(icon)}</span><span class="sx">${html}</span>`;
+  l.appendChild(d); l.scrollTop = l.scrollHeight;
+}
+function patientContext() {
+  return {
+    ref: $("#p_ref").value || "unnamed case",
+    age: +$("#p_age").value, sex: $("#p_sex").value,
+    city: $("#p_city").value, years_with_diabetes: +$("#p_dur").value,
+    language: $("#p_lang").value, can_read: $("#p_lit").value === "yes",
+    stated_barriers: $("#p_barrier").value || "(none stated)",
+  };
+}
+
+const SYSTEM = `You are the case manager for Nigahban, a retinal screening service run from pharmacy counters in Pakistan.
+
+A pharmacist has just screened a patient's retina. Your goal is NOT to issue a referral. Your goal is that a patient who needs treatment actually receives it. A referral nobody acts on is a failure.
+
+Rules you must follow:
+- Call get_screening_result first, before anything else.
+- The calibrated prediction set, not the single grade, is the clinical truth. If the set spans several grades, plan for the WORST grade in it and say plainly that you did.
+- Call search_clinics before naming any clinic, and name only clinics it returns. Never invent a clinic, an address, a phone number or an appointment time.
+- Choose somewhere the patient can actually reach and afford. Free and charitable hospitals come first unless the patient can clearly pay.
+- Treat the stated barrier as the real problem to solve. Do not restate the referral louder. If she cannot travel alone, the plan involves an escort. If cost is the barrier, the plan is a free hospital. If the patient feels fine, the plan addresses that retinopathy is painless.
+- Finish by calling save_care_plan exactly once.
+
+The patient script is spoken aloud by the pharmacist, usually to someone who cannot read. Short sentences, no jargon, in the patient's own language. Say what will happen, what it costs, what to bring, who should come along, and what happens if they do not go — honestly, without frightening them into doing nothing.
+
+The referral letter is for the receiving ophthalmologist. Clinical and brief. State the output as an AI screening result, never a diagnosis; include the prediction set, the image-quality figures, and that the model is not locally validated.`;
+
+function agentTools() {
+  return [
+    {
+      name: "get_screening_result",
+      description: "The screening output for the patient in front of the pharmacist: severity grade, calibrated prediction set, other eye disease probabilities, and image quality.",
+      inputSchema: { type: "object", properties: {} },
+      execute: async () => {
+        logStep("→", "read the <b>screening result</b>");
+        if (!screening) throw new Error("no screening has been run");
+        return {
+          dr_grade: screening.grade,
+          dr_grade_meaning: DR_GRADES[screening.grade].n,
+          dr_prediction_set: screening.drSet,
+          dr_prediction_set_meaning: screening.drSet.map(i => `${i}: ${DR_GRADES[i].n}`),
+          worst_grade_in_set: screening.worstGrade,
+          coverage_guarantee: META.coverage_target || 0.9,
+          probability_referable: +(screening.drProbs.slice(2).reduce((a, b) => a + b, 0)).toFixed(3),
+          other_disease_top: screening.ocTop || null,
+          image_gradable: screening.quality.gradable,
+          image_quality_notes: screening.quality.reasons,
+          focus_laplacian_variance: Math.round(screening.quality.focus),
+        };
+      },
+    },
+    {
+      name: "search_clinics",
+      description: "The directory of real eye-care institutions. Filter by city and whether the patient needs free care.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          city: { type: "string", description: "City or district to search near" },
+          free_only: { type: "boolean", description: "Only free or subsidised institutions" },
+        },
+      },
+      execute: async ({ city, free_only }) => {
+        logStep("→", `searched clinics in <b>${esc(city || "all cities")}</b>${free_only ? " (free only)" : ""}`);
+        let r = CLINICS;
+        if (city) {
+          const near = r.filter(c => c.city.toLowerCase().includes(String(city).toLowerCase()));
+          r = near.length ? near : r;
+        }
+        if (free_only) r = r.filter(c => c.cost === "free" || c.cost === "subsidised" || c.cost === "public");
+        return {
+          note: "Contact details are intentionally absent — they are unverified in this prototype. Do not invent them.",
+          clinics: r.map(({ id, name, city, cost, note }) => ({ id, name, city, cost, note })),
+        };
+      },
+    },
+    {
+      name: "save_care_plan",
+      description: "Store the finished plan. Call once, last.",
+      inputSchema: {
+        type: "object",
+        required: ["urgency", "clinic_id", "reasoning", "barrier_strategy", "patient_script_native", "patient_script_english", "referral_letter", "followups"],
+        properties: {
+          urgency: { type: "string", enum: ["routine", "referable", "urgent"] },
+          clinic_id: { type: "string", description: "id from search_clinics" },
+          reasoning: { type: "string", description: "Two or three sentences: why this urgency and this clinic." },
+          barrier_strategy: { type: "string", description: "How this plan defeats the specific barrier stated." },
+          patient_script_native: { type: "string", description: "Spoken script in the patient's language." },
+          patient_script_english: { type: "string", description: "The same script in English, for the record." },
+          referral_letter: { type: "string", description: "Letter to the receiving ophthalmologist." },
+          followups: {
+            type: "array",
+            description: "Follow-up contacts, soonest first.",
+            items: {
+              type: "object",
+              required: ["day", "channel", "message"],
+              properties: {
+                day: { type: "integer", description: "Days after today" },
+                channel: { type: "string", description: "e.g. phone call, SMS, counter visit" },
+                message: { type: "string" },
+              },
+            },
+          },
+        },
+      },
+      execute: async (plan) => {
+        logStep("✓", `wrote the <b>care plan</b> — ${esc(plan.urgency)}, ${plan.followups.length} follow-ups`);
+        currentPlan = plan;
+        renderPlan(plan);
+        return { saved: true };
+      },
+    },
+  ];
+}
+
+async function runAgent(extra) {
+  if (!sample) return;
+  $("#plan").disabled = true;
+  $("#plan").textContent = "Thinking…";
+  $("#agentlog").innerHTML = "";
+  logStep("•", "case manager started");
+  const ctx = patientContext();
+  const msg = `${SYSTEM}
+
+PATIENT CONTEXT (from the counter)
+${JSON.stringify(ctx, null, 2)}
+
+${extra || ""}
+
+Work through it now. Call get_screening_result, then search_clinics, then save_care_plan.`;
+  try {
+    await sample(msg, {
+      tools: agentTools(),
+      modelTier: "complex",
+      onText: ({ text }) => { /* reasoning streams; the plan arrives via the tool */ },
+    });
+    if (!currentPlan) logStep("!", "the agent finished without writing a plan — try again");
+  } catch (e) {
+    logStep("!", `agent error: ${esc(e && e.message ? e.message : e)}`);
+  }
+  $("#plan").disabled = false;
+  $("#plan").textContent = currentPlan ? "Re-run the plan" : "Build the care plan";
+}
+
+function renderPlan(p) {
+  $("#planout").hidden = false;
+  const cls = p.urgency === "urgent" ? "r" : p.urgency === "referable" ? "a" : "g";
+  const pill = $("#plan_urgency"); pill.className = `pill ${cls}`; pill.textContent = p.urgency;
+  const clinic = CLINICS.find(c => c.id === p.clinic_id);
+  $("#plan_clinic").textContent = clinic ? `${clinic.name} — ${clinic.city} (${clinic.cost})` : p.clinic_id;
+  const sb = $("#scriptbox");
+  sb.textContent = p.patient_script_native + "\n\n— — —\n\n" + p.patient_script_english;
+  sb.className = /[؀-ۿ]/.test(p.patient_script_native) ? "urdu" : "";
+  $("#letterbox").textContent = p.referral_letter;
+  $("#stepsbox").innerHTML =
+    `<p class="muted small"><b>Why:</b> ${esc(p.reasoning)}</p>
+     <p class="muted small"><b>Working around the barrier:</b> ${esc(p.barrier_strategy)}</p>` +
+    p.followups.map(f => `<div class="case" style="margin-top:8px">
+      <div class="top"><span class="ref">Day ${esc(f.day)} · ${esc(f.channel)}</span></div>
+      <div class="sub">${esc(f.message)}</div></div>`).join("");
+  $("#speak").hidden = !tts;
+}
+
+/* ------------------------------------------------------------- registry */
+async function loadRegistry() {
+  const list = $("#reglist"), kp = $("#regkpis");
+  if (!db) { list.innerHTML = '<p class="muted small">The registry needs sign-in, which this view cannot reach.</p>'; return; }
+  let snap;
+  try { snap = await db.collection("cases").orderBy("created", "desc").limit(100).get(); }
+  catch (e) { list.innerHTML = '<p class="muted small">Could not read the registry.</p>'; return; }
+  const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const flagged = rows.filter(r => r.urgency !== "routine");
+  const attended = flagged.filter(r => r.outcome === "attended");
+  const pct = flagged.length ? Math.round(100 * attended.length / flagged.length) : 0;
+  kp.innerHTML = [
+    [rows.length, "screens recorded"],
+    [flagged.length, "referred (amber or red)"],
+    [attended.length, "confirmed treated"],
+    [pct + "%", "referral completion"],
+  ].map(([f, c]) => `<div class="kpi"><div class="f">${esc(f)}</div><div class="c">${esc(c)}</div></div>`).join("");
+  if (!rows.length) { list.innerHTML = '<p class="muted small">No cases saved yet.</p>'; return; }
+  list.innerHTML = rows.map(r => `<div class="case" data-id="${esc(r.id)}">
+      <div class="top"><span class="ref">${esc(r.ref)} · grade ${esc(r.grade)} · ${esc(r.clinic || "—")}</span>
+      <span class="pill ${r.urgency === "urgent" ? "r" : r.urgency === "referable" ? "a" : "g"}">${esc(r.urgency)}</span></div>
+      <div class="sub">${esc(r.age)} / ${esc(r.sex)} · ${esc(r.city)} · outcome: <b>${esc(r.outcome || "pending")}</b>${r.outcome_reason ? " — " + esc(r.outcome_reason) : ""}</div>
+      <div class="outrow">
+        <button data-act="attended">Attended</button>
+        <button data-act="not-yet">Did not attend</button>
+        <button data-act="replan">Ask the agent to re-plan</button>
+      </div></div>`).join("");
+}
+
+async function saveCase() {
+  if (!db || !currentPlan || !screening) return;
+  const ctx = patientContext();
+  const clinic = CLINICS.find(c => c.id === currentPlan.clinic_id);
+  const id = "c" + Date.now().toString(36);
+  await db.doc("cases/" + id).set({
+    ref: ctx.ref, age: ctx.age, sex: ctx.sex, city: ctx.city,
+    grade: screening.grade, set: screening.drSet, urgency: currentPlan.urgency,
+    clinic: clinic ? clinic.name : currentPlan.clinic_id,
+    barriers: ctx.stated_barriers, outcome: "pending",
+    created: new Date().toISOString(),
+  });
+  $("#savecase").textContent = "Saved ✓";
+  setTimeout(() => ($("#savecase").textContent = "Save to registry"), 1800);
+  loadRegistry();
+}
+
+/* ------------------------------------------------------------------ wire */
+function handleImage(img, truth) {
+  truthGrade = truth === undefined ? null : truth;
+  lastCanvas = cropRetina(img); lastCam = null; heatOn = false;
+  $("#heat").textContent = "Heat map: off";
+  renderHeat();
+  $("#run").disabled = !drSession;
+  $("#truth").textContent = truthGrade === null ? "" : "Sample loaded. Ground truth is revealed after screening.";
+}
+function loadFile(f) {
+  const r = new FileReader();
+  r.onload = e => { const im = new Image(); im.onload = () => handleImage(im); im.src = e.target.result; };
+  r.readAsDataURL(f);
+}
+
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
+  t.classList.add("active"); $("#" + t.dataset.tab).classList.add("active");
+  if (t.dataset.tab === "registry") loadRegistry();
+}));
+document.querySelectorAll(".mini").forEach(m => m.addEventListener("click", () => {
+  document.querySelectorAll(".mini").forEach(x => x.classList.remove("active"));
+  document.querySelectorAll(".pane").forEach(x => x.classList.remove("active"));
+  m.classList.add("active"); $("#" + m.dataset.pane).classList.add("active");
+}));
+
+$("#drop").addEventListener("click", () => $("#file").click());
+$("#drop").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#file").click(); } });
+$("#file").addEventListener("change", e => e.target.files[0] && loadFile(e.target.files[0]));
+["dragenter", "dragover"].forEach(ev => $("#drop").addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => $("#drop").addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.remove("over"); }));
+$("#drop").addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+$("#heat").addEventListener("click", () => { if (!lastCam) return; heatOn = !heatOn; $("#heat").textContent = `Heat map: ${heatOn ? "on" : "off"}`; renderHeat(); });
+$("#toCase").addEventListener("click", () => document.querySelector('.tab[data-tab="case"]').click());
+$("#plan").addEventListener("click", () => runAgent());
+$("#savecase").addEventListener("click", saveCase);
+$("#copyscript").addEventListener("click", () => navigator.clipboard.writeText($("#scriptbox").textContent).catch(() => {}));
+$("#copyletter").addEventListener("click", () => navigator.clipboard.writeText($("#letterbox").textContent).catch(() => {}));
+const LANG = { Urdu: "ur", Sindhi: "sd", Punjabi: "pa", Pashto: "ps", English: "en" };
+$("#speak").addEventListener("click", async () => {
+  if (!tts || !currentPlan) return;
+  const code = LANG[$("#p_lang").value] || "en";
+  try {
+    await tts.speak(currentPlan.patient_script_native.slice(0, 1900), { language: code });
+  } catch (e) {
+    try { await tts.speak(currentPlan.patient_script_english.slice(0, 1900), { language: "en" }); }
+    catch (e2) {}
+  }
+});
+$("#reglist").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-act]"); if (!b || !db) return;
+  const id = b.closest(".case").dataset.id, act = b.dataset.act;
+  if (act === "attended") { await db.doc("cases/" + id).update({ outcome: "attended" }); loadRegistry(); }
+  if (act === "not-yet") {
+    const row = b.closest(".outrow");
+    if (!row.querySelector("input")) {
+      const i = document.createElement("input");
+      i.placeholder = "Why not? (then press Enter)";
+      i.style.cssText = "flex:1;min-width:200px;margin-top:0";
+      i.addEventListener("keydown", async ev => {
+        if (ev.key !== "Enter") return;
+        await db.doc("cases/" + id).update({ outcome: "did not attend", outcome_reason: i.value });
+        loadRegistry();
+      });
+      row.appendChild(i); i.focus();
+    }
+  }
+  if (act === "replan") {
+    document.querySelector('.tab[data-tab="case"]').click();
+    runAgent(`IMPORTANT — THIS IS A RE-PLAN. The patient did NOT attend after the previous plan. The previous plan sent them to "${currentPlan ? currentPlan.clinic_id : "a clinic"}" with this strategy: "${currentPlan ? currentPlan.barrier_strategy : "unknown"}". It failed. Do not repeat it. Work out what else could be blocking them, choose a different lever — a different hospital, a different day, involving a family member, a shorter first visit — and write a genuinely different plan.`);
+  }
+});
+
+$("#run").addEventListener("click", async () => {
+  if (!drSession || !lastCanvas) return;
+  $("#run").disabled = true; $("#run").textContent = "Screening…";
+  try {
+    const q = quality(lastCanvas), tensor = toTensor(lastCanvas), t0 = performance.now();
+    const dr = await drSession.run({ image: tensor });
+    let ocProbs = null, ocSet = null, ocTop = null;
+    if (ocSession) {
+      const oc = await ocSession.run({ image: toTensor(lastCanvas) });
+      ocProbs = softmax(Array.from(oc.logits.data));
+      ocSet = conformalSet(ocProbs, OCMETA.qhat != null ? OCMETA.qhat : 0.9);
+      const order = ocProbs.map((p, i) => [i, p]).sort((a, b) => b[1] - a[1]);
+      ocTop = order.slice(0, 3).map(([i, p]) => ({ condition: (OCMETA.classes || [])[i], probability: +p.toFixed(3) }));
+    }
+    const ms = Math.round(performance.now() - t0);
+    const drProbs = softmax(Array.from(dr.logits.data));
+    const ev = drProbs.reduce((s, p, i) => s + p * i, 0);
+    let grade = 0; for (const t of (META.thresholds || [0.5, 1.5, 2.5, 3.5])) if (ev > t) grade++;
+    const drSet = conformalSet(drProbs, META.qhat != null ? META.qhat : 0.9);
+    const cam = dr.cam.data, S = 7;
+    lastCam = new Float32Array(S * S);
+    for (let k = 2; k < 5; k++) for (let i = 0; i < S * S; i++) lastCam[i] += cam[k * S * S + i];
+    screening = { drProbs, drSet, grade, worstGrade: drSet.length ? Math.max(grade, ...drSet) : grade,
+                  ev, quality: q, ocProbs, ocSet, ocTop, ms };
+    showScreening(screening);
+    renderHeat();
+  } catch (err) {
+    $("#verdict").innerHTML = `<div class="tri" style="color:var(--r)">Error</div>
+      <div class="headline">Could not screen this image</div><div class="act">${esc(err)}</div>`;
+  }
+  $("#run").disabled = false; $("#run").textContent = "Screen this eye";
+});
+
+/* ---------------------------------------------------------------- boot */
+(async () => {
+  const sm = $("#samples");
+  sm.innerHTML = [0, 1, 2, 3, 4].map(i => `<button data-s="${i}">Sample ${i + 1}</button>`).join("");
+  sm.addEventListener("click", e => {
+    const b = e.target.closest("button[data-s]"); if (!b) return;
+    const g = +b.dataset.s, im = new Image();
+    im.onload = () => handleImage(im, g); im.src = `sample${g}.jpg`;
+  });
+
+  try {
+    ort.env.wasm.wasmPaths = "./"; ort.env.wasm.numThreads = 1; ort.env.logLevel = "error";
+    META = await (await fetch("model_meta.json")).json();
+    try { OCMETA = await (await fetch("ocular_meta.json")).json(); } catch (e) { OCMETA = {}; }
+    // The host serves a fixed set of extensions and .onnx is not one of them, so the
+    // graphs ship as .wasm and are handed to the runtime as bytes rather than a URL.
+    const bytes = async (u) => new Uint8Array(await (await fetch(u)).arrayBuffer());
+    const t0 = performance.now();
+    drSession = await ort.InferenceSession.create(await bytes("dr-model.wasm"), { executionProviders: ["wasm"] });
+    try { ocSession = await ort.InferenceSession.create(await bytes("ocular-model.wasm"), { executionProviders: ["wasm"] }); }
+    catch (e) { ocSession = null; }
+    const mb = (META.size_mb || 0) + (OCMETA.size_mb || 0);
+    $("#mstatus").innerHTML = `<b>● ${ocSession ? "Two models" : "Model"} ready</b> — ${mb.toFixed(1)} MB, offline in ${Math.round(performance.now() - t0)} ms`;
+    if (lastCanvas) $("#run").disabled = false;
+  } catch (e) {
+    $("#mstatus").textContent = "Models failed to load: " + e;
+  }
+
+  const use = (n) => (window.claude && window.claude.use)
+    ? Promise.resolve(window.claude.use(n)).catch(() => null) : Promise.resolve(null);
+  [sample, db, tts] = await Promise.all([use("sample"), use("db"), use("tts")]);
+  $("#astatus").innerHTML = sample
+    ? `<b>● Case manager ready</b>${db ? " · registry on" : ""}`
+    : "Agent unavailable in this view";
+  if (!sample) $("#astatus").classList.add("warn");
+  if (screening) { $("#plan").disabled = !sample; }
+  if (db) loadRegistry();
+})();

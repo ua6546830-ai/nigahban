@@ -1,0 +1,11 @@
+{
+  "thresholds": [
+    0.5,
+    1.5,
+    2.5,
+    3.5
+  ],
+  "input": 224,
+  "size_mb": 17.02,
+  "PLACEHOLDER": true
+}

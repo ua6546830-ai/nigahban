@@ -507,6 +507,39 @@ function renderPlan(p) {
 }
 
 /* ------------------------------------------------------------- registry */
+
+/* Which follow-up is next for this case, and is it late?
+   Day numbers are counted from the screening, which is the only date a
+   pharmacy counter reliably has. A case the patient has attended, or one
+   that was closed, drops off the sheet; everything else keeps its place in
+   the queue until somebody actually rings. */
+function withDue(r) {
+  r.due = null;
+  if (r.outcome === "attended" || r.outcome === "closed") return r;
+  const sched = (r.followups || []).slice().sort((a, b) => a.day - b.day);
+  if (!sched.length || !r.created) return r;
+  const started = new Date(r.created).getTime();
+  if (!isFinite(started)) return r;
+  const elapsed = Math.floor((Date.now() - started) / 86400000);
+  const done = r.calls_made || 0;
+  const next = sched[Math.min(done, sched.length - 1)];
+  const days = elapsed - next.day;                 // >0 late, 0 today, <0 ahead
+  r.due = {
+    day: next.day, channel: next.channel, message: next.message, days,
+    label: days > 0 ? `${days} day${days === 1 ? "" : "s"} overdue`
+         : days === 0 ? "Call today"
+         : `Due in ${-days} day${days === -1 ? "" : "s"}`,
+  };
+  return r;
+}
+
+/* Sort key: overdue urgent cases at the top, settled cases at the bottom. */
+function rank(r) {
+  if (!r.due) return -1e6 + new Date(r.created || 0).getTime() / 1e9;
+  const weight = r.urgency === "urgent" ? 3 : r.urgency === "referable" ? 2 : 1;
+  return r.due.days * 10 + weight;
+}
+
 async function loadRegistry() {
   const list = $("#reglist"), kp = $("#regkpis");
   list.setAttribute("aria-busy", "true");
@@ -514,24 +547,31 @@ async function loadRegistry() {
   let snap;
   try { snap = await db.collection("cases").orderBy("created", "desc").limit(100).get(); }
   catch (e) { list.innerHTML = '<p class="muted small">Could not read the registry. Check the connection and open this tab again.</p>'; list.setAttribute("aria-busy", "false"); return; }
-  const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).map(withDue);
   const flagged = rows.filter(r => r.urgency !== "routine");
   const attended = flagged.filter(r => r.outcome === "attended");
   const pct = flagged.length ? Math.round(100 * attended.length / flagged.length) : 0;
+  const callable = rows.filter(r => r.due && r.due.days >= 0);
   kp.innerHTML = [
-    [rows.length, "screens recorded"],
-    [flagged.length, "referred (amber or red)"],
-    [attended.length, "confirmed treated"],
-    [pct + "%", "referral completion"],
-  ].map(([f, c]) => `<div class="kpi"><div class="v">${esc(f)}</div><div class="t">${esc(c)}</div></div>`).join("");
+    [callable.length, "to call today", callable.length ? "r" : ""],
+    [rows.length, "screens recorded", ""],
+    [flagged.length, "referred (amber or red)", ""],
+    [attended.length, "confirmed treated", ""],
+    [pct + "%", "referral completion", ""],
+  ].map(([f, c, k]) => `<div class="kpi${k ? " hot" : ""}"><div class="v">${esc(f)}</div><div class="t">${esc(c)}</div></div>`).join("");
+  /* Most overdue first. A list in the order things were entered is an
+     archive; a list in the order people need ringing is a shift's work. */
+  rows.sort((a, b) => rank(b) - rank(a));
   if (!rows.length) { list.innerHTML = '<p class="muted small">No cases saved yet.</p>'; list.setAttribute("aria-busy", "false"); return; }
   list.innerHTML = rows.map(r => {
     const who = esc(r.ref || "this case");
-    return `<div class="case" data-id="${esc(r.id)}" data-ref="${who}">
+    return `<div class="case${r.due && r.due.days >= 0 ? " due" : ""}" data-id="${esc(r.id)}" data-ref="${who}" data-calls="${esc(r.calls_made || 0)}">
       <div class="top"><span class="ref">${who} · grade ${esc(r.grade)} · ${esc(r.clinic || "—")}</span>
       <span class="pill ${r.urgency === "urgent" ? "r" : r.urgency === "referable" ? "a" : "g"}">${esc(r.urgency)}</span></div>
+      ${r.due ? `<p class="duerow"><b>${esc(r.due.label)}</b> — ${esc(r.due.channel)}: ${esc(r.due.message)}</p>` : ""}
       <p class="sub">${esc(r.age)} / ${esc(r.sex)} · ${esc(r.city)} · screened ${esc(when(r.created))} · outcome: <b>${esc(r.outcome || "pending")}</b>${r.outcome_reason ? " — " + esc(r.outcome_reason) : ""}</p>
       <div class="outrow">
+        ${r.due ? `<button type="button" data-act="called" aria-label="Record that ${who} was called today">Called them</button>` : ""}
         <button type="button" data-act="attended" aria-label="Mark ${who} as attended">Attended</button>
         <button type="button" data-act="not-yet" aria-label="Record that ${who} did not attend">Did not attend</button>
         <button type="button" data-act="replan" aria-label="Ask the agent to re-plan ${who}">Ask the agent to re-plan</button>
@@ -595,6 +635,9 @@ async function saveCase() {
     grade: screening.grade, set: screening.drSet, urgency: currentPlan.urgency,
     clinic: clinic ? clinic.name : currentPlan.clinic_id,
     barriers: ctx.stated_barriers, outcome: "pending",
+    /* The schedule travels with the case. Without it the registry is a list
+       of things that happened; with it, it is tomorrow's call sheet. */
+    followups: (currentPlan.followups || []).map(f => ({ day: f.day, channel: f.channel, message: f.message })),
     created: new Date().toISOString(),
   });
   $("#savecase").textContent = "Saved to the registry";
@@ -731,6 +774,13 @@ $("#reglist").addEventListener("click", async e => {
   const b = e.target.closest("button[data-act]"); if (!b || !db) return;
   const id = b.closest(".case").dataset.id, act = b.dataset.act;
   if (act === "attended") { await db.doc("cases/" + id).update({ outcome: "attended" }); loadRegistry(); }
+  /* A call made is the only way the sheet moves on. The case drops to the
+     next step of its own schedule rather than disappearing. */
+  if (act === "called") {
+    const made = Number(b.closest(".case").dataset.calls || 0) + 1;
+    await db.doc("cases/" + id).update({ calls_made: made, last_call: new Date().toISOString() });
+    loadRegistry();
+  }
   if (act === "not-yet") {
     const row = b.closest(".outrow");
     if (!row.querySelector("input")) {
@@ -856,7 +906,7 @@ $("#run").addEventListener("click", async () => {
     try { ocSession = await ort.InferenceSession.create(await bytes("ocular-model.wasm"), { executionProviders: ["wasm"] }); }
     catch (e) { ocSession = null; }
     const mb = (META.size_mb || 0) + (OCMETA.size_mb || 0);
-    $("#mstatus").innerHTML = `<b>● ${ocSession ? "Two models" : "Model"} ready</b> — ${mb.toFixed(1)} MB, offline in ${Math.round(performance.now() - t0)} ms`;
+    $("#mstatus").innerHTML = `<b><i aria-hidden="true">●</i> ${ocSession ? "Two models" : "Model"} ready</b> — ${mb.toFixed(1)} MB, offline in ${Math.round(performance.now() - t0)} ms`;
     if (lastCanvas) $("#run").disabled = false;
   } catch (e) {
     $("#mstatus").textContent = "Models failed to load: " + e;
@@ -875,8 +925,8 @@ $("#run").addEventListener("click", async () => {
   if (!tts && OFF && OFF.tts.has("en")) tts = OFF.tts;
 
   $("#astatus").innerHTML = sample
-    ? `<b>● Case manager: AI</b>${db ? (db.local ? " · registry on this device" : " · registry on") : ""}`
-    : `<b>● Case manager: on-device protocol</b>${db && db.local ? " · registry on this device" : ""}`;
+    ? `<b><i aria-hidden="true">●</i> Case manager: AI</b>${db ? (db.local ? " · registry on this device" : " · registry on") : ""}`
+    : `<b><i aria-hidden="true">●</i> Case manager: on-device protocol</b>${db && db.local ? " · registry on this device" : ""}`;
   $("#astatus").classList.toggle("warn", !sample && !OFF);
   $("#astatus").title = sample
     ? "A language model plans the referral, with the clinic directory as a tool."

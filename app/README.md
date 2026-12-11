@@ -17,3 +17,40 @@ Serve it with anything:
 ```bash
 python -m http.server 8077
 ```
+
+## What is in here
+
+| | |
+|---|---|
+| `index.html` | the whole interface: three stages, one page |
+| `app.css` | the design system — one `:root` light set and one `.dark` set, shadcn-standard token names in the brand's blue |
+| `app.js` | capture, preprocessing, both models, the heat map, the registry |
+| `offline.js` | the half that needs no model: the protocol planner, the on-device registry, the browser's own voice |
+| `sw.js` | the service worker that copies the app and both graphs onto the device |
+| `fonts/` | Poppins, Inter, JetBrains Mono, Noto Nastaliq Urdu — self-hosted |
+| `dr-model.wasm`, `ocular-model.wasm` | the two ONNX graphs |
+| `evaluation.json`, `samples.json`, `*_meta.json` | written by `src/ship.py`, read by the accuracy panel |
+
+## Offline is meant literally
+
+The page fetches nothing from any other origin — no font CDN, no analytics, no
+model host. On the first visit the service worker copies the shell, then the
+runtime, both 17 MB graphs and the demo eyes into the browser's cache, and the
+chip in the masthead says so: *Saved to this device — opens with no network*.
+
+That claim is a test, not a sentence:
+
+```bash
+node src/offlinetest.js
+```
+
+It loads the page, waits for the copy to finish, turns the network off **at the
+browser** so the server cannot answer by accident, reloads, and screens an eye.
+
+## Design tokens
+
+`app.css` opens with a `:root` / `.dark` pair using the shadcn names
+(`--background`, `--primary`, `--muted`, `--chart-1` …) as HSL channel triples.
+Everything else in the file is written against those, so the palette is one
+place. The brand's blue is `#3f6dff` → `hsl(226 100% 62%)`; the paper is
+`#f1f1ef`; the ink is `#0b0d14`.

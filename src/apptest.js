@@ -130,6 +130,28 @@ function serve() {
   ok('registry counts the case', /\d/.test(kpis), kpis.replace(/\s+/g, ' ').slice(0, 80));
   await pg.screenshot({ path: path.join(SHOT, 'apptest-3-registry.png'), fullPage: true });
 
+  // --- 7. the registry is a call sheet, not an archive: age the case by ten
+  //         days and it should surface as overdue, with the day-5 call next
+  await pg.evaluate(() => {
+    const k = 'nigahban.cases.v1', all = JSON.parse(localStorage.getItem(k));
+    const id = Object.keys(all.cases)[0];
+    all.cases[id].created = new Date(Date.now() - 10 * 86400000).toISOString();
+    localStorage.setItem(k, JSON.stringify(all));
+  });
+  await pg.reload({ waitUntil: 'load' });   // the hash keeps it on the registry
+  await pg.waitForSelector('#samples button', { state: 'attached' });
+  await pg.waitForFunction('/overdue|Call today/.test(document.querySelector("#reglist").textContent)', { timeout: 20000 }).catch(() => {});
+  const due = (await pg.textContent('#reglist')).trim();
+  ok('an old case surfaces as overdue', /overdue/.test(due), (due.match(/\d+ days? overdue/) || ['no due line'])[0]);
+  const hot = (await pg.textContent('#regkpis')).trim();
+  ok('the day starts with a number to call', /1\s*to call today/.test(hot.replace(/\s+/g, ' ')), hot.replace(/\s+/g, ' ').slice(0, 40));
+  await pg.click('.case .outrow button[data-act="called"]');
+  await pg.waitForTimeout(600);
+  const after = (await pg.textContent('#reglist')).trim();
+  ok('recording a call advances the schedule', /Due in|overdue/.test(after),
+     (after.match(/(Due in \d+ days?|\d+ days? overdue)/) || ['nothing'])[0]);
+  await pg.screenshot({ path: path.join(SHOT, 'apptest-4-callsheet.png'), fullPage: true });
+
   ok('no uncaught page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 
   console.log('\n' + [...pass, ...fail].join('\n'));

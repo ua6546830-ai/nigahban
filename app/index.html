@@ -3,46 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F5F1E8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f1f1ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
 <title>Nigahban — Retinal Screening &amp; Referral Agent</title>
 <meta name="claude:search" content="Nigahban is a working prototype of a pharmacy-counter eye screening system for Pakistan. It grades a retina photograph for diabetic retinopathy and seven other eye diseases with two neural networks running offline in the browser, shows a calibrated uncertainty set, then an AI case manager plans the referral: it picks a clinic, writes the patient script and the referral letter, schedules follow-ups and re-plans when a patient does not attend. Three tabs: screen the eye, plan the referral, follow it up.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<!-- Every typeface is served from this folder. A tool whose claim is that it
+     needs no internet cannot fetch its fonts from Google. -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/jetbrains-mono-latin-500-normal.woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>
+/* Set the theme before the first paint, so a returning dark-mode user never
+   sees a white flash. Inline on purpose: a separate file would be too late. */
+(function(){try{var t=localStorage.getItem('nigahban.theme');
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the screening tool</a>
 <div class="shell">
   <header>
     <div class="brand">
+      <span class="mark-cross" aria-hidden="true"></span>
+      <div>
       <h1>Nigah<span>ban</span></h1>
-      <p>Retinal screening and referral agent · pharmacy counter · Pakistan</p>
+      <p>Retinal screening &amp; referral agent · pharmacy counter · Pakistan</p>
+      </div>
     </div>
     <div class="statuses">
       <div id="mstatus" class="chip" role="status" aria-live="polite">Loading models…</div>
       <div id="astatus" class="chip" role="status" aria-live="polite">Agent: checking…</div>
+      <div id="cstatus" class="chip" role="status" aria-live="polite" hidden></div>
     </div>
+    <button id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark">
+      <svg class="moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+    </button>
   </header>
 
-  <div class="howto" id="howto">
-    <button class="close" id="hideHowto" type="button" aria-label="Hide these four orientation steps">Hide</button>
-    <div class="s"><b>Step one &middot; Screen</b><p>Photograph the retina through a condensing lens, or drop a fundus image in. It is graded <em>on this device</em>, offline, in under a second. A photograph that is too dark or too blurred is refused rather than guessed at.</p></div>
-    <div class="s"><b>Step two &middot; Read the set</b><p>Act on the <em>confidence set</em>, not the single grade. One grade means the model is sure. Three means it has formally declined, and the patient needs a human.</p></div>
-    <div class="s"><b>Step three &middot; Plan</b><p>Ask the patient what would stop them going. The agent writes the plan around <em>that</em> &mdash; a real clinic, its true cost, a script in their language, a letter.</p></div>
-    <div class="s"><b>Step four &middot; Follow up</b><p>The registry reports one number: <em>referral completion rate</em>. Open it at the start of each shift and call whoever is overdue.</p></div>
-  </div>
+  <details class="howto" id="howto">
+    <summary>How this works &mdash; four steps</summary>
+    <div class="steps">
+      <div class="s"><b>One &middot; Screen</b><p>Photograph the retina through a condensing lens, or drop a fundus image in. It is graded <em>on this device</em>, offline, in under a second. A photograph too dark or too blurred is refused rather than guessed at.</p></div>
+      <div class="s"><b>Two &middot; Read the set</b><p>Act on the <em>confidence set</em>, not the single grade. One grade means the model is sure. Three means it has formally declined, and the patient needs a human.</p></div>
+      <div class="s"><b>Three &middot; Plan</b><p>Ask the patient what would stop them going. The agent writes the plan around <em>that</em> &mdash; a real clinic, its true cost, a script in their language, a letter.</p></div>
+      <div class="s"><b>Four &middot; Follow up</b><p>The registry reports one number: <em>referral completion rate</em>. Open it at the start of each shift and call whoever is overdue.</p></div>
+    </div>
+  </details>
 
   <nav class="tabs" aria-label="Stages of a screening">
     <div role="tablist" aria-label="Stages of a screening">
       <button class="tab active" id="tab-screen" data-tab="screen" type="button"
-              role="tab" aria-selected="true" aria-controls="screen" tabindex="0">Screen the eye</button>
+              role="tab" aria-selected="true" aria-controls="screen" tabindex="0"><span class="n" aria-hidden="true">1</span>Screen the eye</button>
       <button class="tab" id="tab-case" data-tab="case" type="button"
-              role="tab" aria-selected="false" aria-controls="case" tabindex="-1">Plan the referral</button>
+              role="tab" aria-selected="false" aria-controls="case" tabindex="-1"><span class="n" aria-hidden="true">2</span>Plan the referral</button>
       <button class="tab" id="tab-registry" data-tab="registry" type="button"
-              role="tab" aria-selected="false" aria-controls="registry" tabindex="-1">Follow it up</button>
+              role="tab" aria-selected="false" aria-controls="registry" tabindex="-1"><span class="n" aria-hidden="true">3</span>Follow it up</button>
     </div>
   </nav>
 
@@ -86,32 +108,51 @@
           <div class="row"><button class="btn ghost" id="layspeak" type="button" hidden>Read it to the patient</button></div>
         </section>
 
-        <h2 class="spaced">Diabetic retinopathy severity</h2>
-        <div id="drbars" class="bars"></div>
-        <div id="confset" class="confbox" hidden>
-          <h3 class="conflabel">Calibrated prediction set</h3>
-          <div id="confvals" class="confvals"></div>
-          <p class="conftext" id="conftext"></p>
-        </div>
-
-        <h2 class="spaced">Other eye disease, same photograph</h2>
-        <div id="ocbars" class="bars"><p class="muted small">A second model checks for cataract, glaucoma, AMD and hypertensive changes in the same photograph. It runs with the severity grade.</p></div>
-
-        <h2 class="spaced">How good is this model, honestly</h2>
-        <table id="howgood">
-          <caption class="sr-only">Held-out performance of the shipped models</caption>
-          <tbody><tr><td>Loading the evaluation report&hellip;</td><td>&mdash;</td></tr></tbody>
-        </table>
-        <p class="muted small" id="howgoodnote"></p>
-
-        <h2 class="spaced">Capture quality &amp; timing</h2>
-        <table id="meta">
-          <caption class="sr-only">Capture quality and inference timing for the screened photograph</caption>
-          <tbody><tr><td>Brightness, sharpness and retinal coverage appear here</td><td>&mdash;</td></tr></tbody>
-        </table>
         <div class="row spaced">
-          <button class="btn" id="toCase" type="button" disabled>Open a case</button>
+          <button class="btn" id="toCase" type="button" disabled>Open a case &rarr;</button>
         </div>
+
+        <!-- Everything below is detail. It is all still here, one tap away,
+             but it is not in the way of the person with a patient waiting. -->
+        <details class="drawer" id="d-dr">
+          <summary>Severity, grade by grade <span class="hint">the numbers</span></summary>
+          <div class="body">
+            <div id="drbars" class="bars"></div>
+            <div id="confset" class="confbox" hidden>
+              <h3 class="conflabel">Calibrated prediction set</h3>
+              <div id="confvals" class="confvals"></div>
+              <p class="conftext" id="conftext"></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="drawer" id="d-oc">
+          <summary>Other eye disease, same photograph <span class="hint">8 checks</span></summary>
+          <div class="body">
+            <div id="ocbars" class="bars"><p class="muted small">A second model checks for cataract, glaucoma, AMD and hypertensive changes in the same photograph. It runs with the severity grade.</p></div>
+          </div>
+        </details>
+
+        <details class="drawer" id="d-ev">
+          <summary>How good is this model, honestly <span class="hint">held-out</span></summary>
+          <div class="body">
+            <table id="howgood">
+              <caption class="sr-only">Held-out performance of the shipped models</caption>
+              <tbody><tr><td>Loading the evaluation report&hellip;</td><td>&mdash;</td></tr></tbody>
+            </table>
+            <p class="muted small" id="howgoodnote"></p>
+          </div>
+        </details>
+
+        <details class="drawer" id="d-meta">
+          <summary>Capture quality &amp; timing <span class="hint">this photo</span></summary>
+          <div class="body">
+            <table id="meta">
+              <caption class="sr-only">Capture quality and inference timing for the screened photograph</caption>
+              <tbody><tr><td>Brightness, sharpness and retinal coverage appear here</td><td>&mdash;</td></tr></tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -209,13 +250,76 @@
   </footer>
 </div>
 <script>
+/* Three small bits of behaviour that belong to the page, not to the model. */
 (function(){
-  var k='nigahban.howto.hidden', box=document.getElementById('howto'), btn=document.getElementById('hideHowto');
-  try{ if(localStorage.getItem(k)==='1') box.hidden=true; }catch(e){}
-  btn.addEventListener('click', function(){
-    box.hidden=true;
-    try{ localStorage.setItem(k,'1'); }catch(e){}
+  /* 1. The four steps open themselves once, on the very first visit, and are
+        a closed line for ever after. Nobody reads an explainer twice. */
+  var box = document.getElementById('howto'), seen = 'nigahban.seen.v2';
+  try {
+    if (!localStorage.getItem(seen)) { box.open = true; localStorage.setItem(seen, '1'); }
+  } catch (e) { box.open = true; }
+
+  /* 2. Light or dark, remembered. The <head> already applied it; this only
+        keeps the button honest and lets the choice be changed. */
+  var btn = document.getElementById('themeToggle'), root = document.documentElement;
+  function paint() {
+    var dark = root.classList.contains('dark');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('aria-label', dark ? 'Switch to light' : 'Switch to dark');
+  }
+  btn.addEventListener('click', function () {
+    root.classList.toggle('dark');
+    try { localStorage.setItem('nigahban.theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+    paint();
   });
+  paint();
+
+  /* 3. The stage switcher is a stepper, so it has to know what is finished.
+        Watched rather than wired, so app.js stays the single owner of state:
+        a screen is done when a case can be opened, a plan when one exists. */
+  var marks = [
+    { tab: 'screen', node: document.getElementById('toCase'), done: function (n) { return !n.disabled; } },
+    { tab: 'case',   node: document.getElementById('planout'), done: function (n) { return !n.hidden; } }
+  ];
+  function sweep() {
+    marks.forEach(function (m) {
+      var t = document.querySelector('.tab[data-tab="' + m.tab + '"]');
+      if (t) t.classList.toggle('done', m.done(m.node));
+    });
+  }
+  marks.forEach(function (m) {
+    new MutationObserver(sweep).observe(m.node, { attributes: true, attributeFilter: ['disabled', 'hidden'] });
+  });
+  sweep();
+
+  /* 4. Install the device copy. Until this has run, "offline" only means
+        "nothing is uploaded"; after it, the app opens with the aeroplane
+        mode on, models and all. The chip says which of the two is true. */
+  if ('serviceWorker' in navigator) {
+    var chip = document.getElementById('cstatus');
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data || {};
+      if (d.type !== 'cache') return;
+      chip.hidden = false;
+      chip.classList.toggle('warn', !d.ready);
+      chip.innerHTML = d.ready
+        ? '<b><i aria-hidden="true">●</i> Saved to this device</b> — opens with no network'
+        : '<b><i aria-hidden="true">●</i> Saving to this device</b> — ' + d.have + ' of ' + d.total + ' files';
+      chip.title = d.ready
+        ? 'Every file, both models included, is stored in this browser. Turn the network off and it still works.'
+        : 'Still copying the app and the two models into this browser.';
+    });
+    addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).then(function () {
+        return navigator.serviceWorker.ready;
+      }).then(function (reg) {
+        /* Warm after the page has what it needs, not in competition with it. */
+        var warm = function () { reg.active && reg.active.postMessage({ cmd: 'warm' }); };
+        reg.active && reg.active.postMessage({ cmd: 'status' });
+        'requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 8000 }) : setTimeout(warm, 4000);
+      }).catch(function () { /* file:// or a browser without it: the app still runs */ });
+    });
+  }
 })();
 </script>
 <script src="offline.js"></script>

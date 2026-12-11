@@ -44,7 +44,7 @@ if ev:
     RAILS_LABEL  = ("of patients had their true grade inside the set it returned, "
                     "against the 90% it was calibrated for.")
 else:
-    SENSOR_STAT, SENSOR_LABEL = "&mdash;", "AUC for referable retinopathy. Final training run in progress."
+    SENSOR_STAT, SENSOR_LABEL = None, "AUC for referable retinopathy lands here. Final training run in progress."
     RAILS_STAT,  RAILS_LABEL  = "90%", "the coverage it is calibrated to hold on data it has never seen."
 
 # ---- parts --------------------------------------------------------------
@@ -120,6 +120,20 @@ def statrows(items, dark):
 </div>''')
     return f'<div style="margin:0">{"".join(out)}</div>'
 
+def bigstat(value, label, dark, mt=40):
+    """A number and its caption. With no number yet, the caption stands alone
+    rather than leaving a stray dash where the figure will go."""
+    mute = MUTE_ON_D if dark else MUTE
+    blue = LIGHTBLUE if dark else BLUE
+    if not value:
+        return (f'<p style="margin:{mt}px 0 0; font-family:\'Inter\',Arial,sans-serif; font-size:32px; '
+                f'line-height:1.3; color:{mute}">{label}</p>')
+    return f"""<div style="display:flex; align-items:baseline; gap:28px; margin-top:{mt}px">
+<span style="font-family:'Poppins',Arial,sans-serif; font-size:80px; font-weight:800; letter-spacing:-4px; line-height:1; color:{blue}">{value}</span>
+<span style="flex:1; font-family:'Inter',Arial,sans-serif; font-size:34px; line-height:1.3; color:{mute}">{label}</span>
+</div>"""
+
+
 def mascot(src, w, right, bottom, extra=""):
     return (f'<img src="{src}" alt="" aria-hidden="true" style="position:absolute; '
             f'right:{right}px; bottom:{bottom}px; width:{w}px; height:auto; {extra}">')
@@ -162,13 +176,13 @@ S = []
 
 # 1 — cover ---------------------------------------------------------------
 S.append(slide("Main.dc.html", 1, "I trained an AI to catch diabetic blindness", "Build in Public", False,
-  f'''<div style="width:700px">
+  f'''<div style="width:590px">
 {eyebrow("Built for HealthaCon 2027", False)}
-{head("I trained an AI to catch diabetic blindness.", False, 102, 0.97, -3.8)}
+{head("I trained an AI to catch diabetic blindness.", False, 94, 0.98, -3.2)}
 {sub("Then I built the part everyone skips: getting the patient actually treated.", False, 42, 36, 1.34, INK)}
 </div>''',
   "Swipe &rarr;",
-  mascot(MASCOT, 372, 44, 92)))
+  mascot(MASCOT, 352, 40, 112)))
 
 # 2 — the problem ---------------------------------------------------------
 S.append(slide("S2.dc.html", 2, "Pakistan is first in the world for diabetes", "The problem", False,
@@ -199,10 +213,7 @@ S.append(slide("S4.dc.html", 4, "A grader small enough to live in a browser tab"
 {iconrow(cross(30), BLUE, "MobileNetV3, 4.2M parameters", "17&nbsp;MB of ONNX. Graded on the device, offline, in under a second.", False, 28, 46, 37)}
 {iconrow(cross(30), BLUE, "A second model for the rest of the eye", "Cataract, glaucoma, AMD and hypertensive retinopathy, from ODIR-5K.", False, 28, 46, 37)}
 </div>
-<div style="display:flex; align-items:baseline; gap:28px; margin-top:40px">
-  <span style="font-family:'Poppins',Arial,sans-serif; font-size:80px; font-weight:800; letter-spacing:-4px; line-height:1; color:{BLUE}">{SENSOR_STAT}</span>
-  <span style="flex:1; font-family:'Inter',Arial,sans-serif; font-size:34px; line-height:1.3; color:{MUTE}">{SENSOR_LABEL}</span>
-</div>''',
+{bigstat(SENSOR_STAT, SENSOR_LABEL, False)}''',
   HANDLE, pad=20))
 
 # 5 — the rails -----------------------------------------------------------
@@ -214,10 +225,7 @@ S.append(slide("S5.dc.html", 5, "It is allowed to say I do not know", "The rails
 {iconrow("&#10003;", GREEN, "&#123;2&#125; &mdash; one grade", "The model is sure. Screened at the counter, no specialist needed.", False, 28, 46, 37)}
 {iconrow("&times;", RED, "&#123;1, 2, 3&#125; &mdash; three grades", "The model has formally declined to grade this eye. A human reads it.", False, 28, 46, 37)}
 </div>
-<div style="display:flex; align-items:baseline; gap:28px; margin-top:40px">
-  <span style="font-family:'Poppins',Arial,sans-serif; font-size:80px; font-weight:800; letter-spacing:-4px; line-height:1; color:{BLUE}">{RAILS_STAT}</span>
-  <span style="flex:1; font-family:'Inter',Arial,sans-serif; font-size:34px; line-height:1.3; color:{MUTE}">{RAILS_LABEL}</span>
-</div>''',
+{bigstat(RAILS_STAT, RAILS_LABEL, False)}''',
   HANDLE, pad=20))
 
 # 6 — the agent -----------------------------------------------------------
@@ -246,16 +254,17 @@ S.append(slide("S7.dc.html", 7, "What it cannot do yet", "Stated plainly", False
 
 # 8 — close ---------------------------------------------------------------
 S.append(slide("S8.dc.html", 8, "We do not count scans. We count the patients who were seen.", "Nigahban", True,
-  f'''<div style="width:650px">
-{head(f'We do not count scans. We count the patients who were {em("seen.", True)}', True, 80, 1.04, -2.6)}
+  f'''<div style="width:560px">
+{head(f'We do not count scans. We count the patients who were {em("seen.", True)}', True, 74, 1.04, -2.4)}
 {sub("Every screen writes to a registry, and it reports one number: <b style='color:#E8ECF6; font-weight:600'>referral completion rate</b>. Not sensitivity. Not scans performed.", True, 40, 36)}
 <div style="margin-top:46px">
-  <p style="margin:0; font-family:'Noto Nastaliq Urdu',serif; font-size:58px; line-height:1.9; color:{LIGHTBLUE}; direction:rtl">&#1606;&#1711;&#1729;&#1576;&#1575;&#1606;</p>
-  <p style="margin:10px 0 0; font-family:'Inter',Arial,sans-serif; font-size:32px; color:{MUTE_ON_D}">Nigahban &mdash; guardian. Built for HealthaCon 2027.</p>
+  <p style="margin:0; font-family:'Noto Nastaliq Urdu',serif; font-size:58px; line-height:1.9; color:{LIGHTBLUE}; direction:rtl; text-align:left">&#1606;&#1711;&#1729;&#1576;&#1575;&#1606;</p>
+  <p style="margin:10px 0 0; font-family:'Inter',Arial,sans-serif; font-size:30px; color:{MUTE_ON_D}">Nigahban &mdash; guardian. Built for HealthaCon 2027.</p>
+  <p style="margin:12px 0 0; font-family:'Inter',Arial,sans-serif; font-size:29px; font-weight:500; color:{LIGHTBLUE}">uzair-portfolio-murex.vercel.app</p>
 </div>
 </div>''',
   HANDLE,
-  mascot(WAVE, 300, 52, 118, "image-rendering:auto")))
+  mascot(MASCOT, 296, 44, 118)))
 
 # -------------------------------------------------------------------------
 titles = ["1 — Cover", "2 — The problem", "3 — The gap", "4 — The sensor",

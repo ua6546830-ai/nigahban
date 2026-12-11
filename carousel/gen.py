@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Nigahban Instagram carousel — 8 artboards, 1080 x 1350.
-Same identity as the deck, the manual and the banner: Newsreader over Inter,
-bone paper, deep ink, amber. Metrics are read from reports/evaluation.json
-when it exists, so slide 4 fills itself once training finishes."""
+"""Nigahban Instagram carousel — 8 artboards at 1080 x 1350.
+
+Built in Uzair Ahmad's own brand system, taken from the Rx Decoded / Desi Dawai
+Myths / Beyond the Counter carousels: brand blue #3F6DFF, off-white #F1F1EF and
+near-black #0A0D15, Poppins titles over Inter body, Playfair Display italic for
+the one emphasised word, the blue cross chip and series name top left, the
+counter top right, the name and handle in the footer, and the 3D mascot.
+
+Metrics are read from reports/evaluation.json when it exists, so slides 4 and 5
+fill themselves the moment training finishes."""
 import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -10,42 +16,116 @@ OUT  = ROOT / "project"
 OUT.mkdir(exist_ok=True)
 W, H = 1080, 1350
 
-INK, PAPER, PAPER2 = "#0F1A1C", "#F5F1E8", "#FBF8F1"
-AMBER, AMBERINK, TEAL, RUST = "#E0953A", "#9A5416", "#14534F", "#A33A2A"
-MUTED, MUTEDD, LINE = "#4C5558", "#9FB0B2", "#DCD3C2"
-FONTS = ("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght"
-         "@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600;700&display=swap")
+# ---- the brand ----------------------------------------------------------
+BLUE, DEEP, LIGHTBLUE = "#3F6DFF", "#2346C9", "#7EA2FF"
+PAPER, INK_D   = "#F1F1EF", "#0A0D15"
+INK, MUTE      = "#10131C", "#5B6275"
+INK_ON_D, MUTE_ON_D = "#E8ECF6", "#9AA6C4"
+RED, GREEN     = "#E0413B", "#16A34A"
+DARK_BG = ("radial-gradient(1100px 820px at 88% -8%, #1C2C5A 0%, "
+           "#121B32 38%, #0A0D15 72%)")
+NAME, HANDLE = "Uzair Ahmad &middot; Pharm.D", "@dr.uzair.m.ahmad"
+MASCOT = "/_blob/cf2b7e33f5285ae5e3f31a54dfa8be2d"   # arms-crossed, lab coat
+WAVE   = "/_blob/a7d4162dc9541caca0c2f7784caed106"   # waving
 
+FONTS = ("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800"
+         "&family=Inter:wght@400;500;600"
+         "&family=Playfair+Display:ital,wght@1,700"
+         "&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap")
+
+# ---- metrics ------------------------------------------------------------
 ev_path = ROOT.parent / "reports" / "evaluation.json"
 ev = json.loads(ev_path.read_text()) if ev_path.exists() else None
 if ev:
     dr, cf = ev["dr"]["test"], ev["dr"]["conformal"]
     SENSOR_STAT  = f"{dr['referable_auc']:.3f}".lstrip("0")
-    SENSOR_LABEL = "AUC for referable retinopathy, on 7,026 held-out images it had never seen"
+    SENSOR_LABEL = "AUC for referable retinopathy, on 7,026 held-out images it had never seen."
     RAILS_STAT   = f"{cf['coverage']*100:.0f}%"
-    RAILS_LABEL  = "of patients had their true grade inside the set it returned — against a 90% target it was calibrated to"
+    RAILS_LABEL  = ("of patients had their true grade inside the set it returned, "
+                    "against the 90% it was calibrated for.")
 else:
-    SENSOR_STAT, SENSOR_LABEL = "—", "AUC for referable retinopathy — final training run in progress"
-    RAILS_STAT,  RAILS_LABEL  = "90%", "the coverage it is calibrated to hold on data it has never seen"
+    SENSOR_STAT, SENSOR_LABEL = "&mdash;", "AUC for referable retinopathy. Final training run in progress."
+    RAILS_STAT,  RAILS_LABEL  = "90%", "the coverage it is calibrated to hold on data it has never seen."
 
+# ---- parts --------------------------------------------------------------
+def cross(size=28, col="#FFFFFF"):
+    b = size * 0.30
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true">'
+            f'<path d="M10.2 3h3.6v7.2H21v3.6h-7.2V21h-3.6v-7.2H3v-3.6h7.2z" fill="{col}"/></svg>')
 
-def motif(size, op, color=AMBER, sw=2.4):
-    return f'''<svg viewBox="0 0 400 400" width="{size}" height="{size}" aria-hidden="true" style="opacity:{op}">
-<g fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round">
-<circle cx="200" cy="200" r="178" stroke-width="{sw*1.4:.1f}"/><circle cx="286" cy="200" r="23"/>
-<path d="M263 200 C 224 192, 180 160, 140 112"/><path d="M140 112 C 122 90, 104 76, 78 64"/>
-<path d="M186 166 C 162 148, 128 140, 88 146"/><path d="M212 150 C 198 118, 190 86, 186 48"/>
-<path d="M263 200 C 226 208, 182 240, 146 290"/><path d="M146 290 C 130 316, 112 334, 86 348"/>
-<path d="M190 236 C 166 254, 130 262, 90 258"/><path d="M214 252 C 202 288, 196 322, 194 356"/>
-<path d="M272 178 C 254 142, 238 112, 228 74"/><path d="M272 222 C 256 262, 244 296, 238 330"/>
-<path d="M140 112 C 128 124, 112 130, 92 130"/><path d="M146 290 C 134 280, 118 274, 98 274"/>
-</g></svg>'''
+def chipicon(glyph, bg, size=62):
+    return (f'<span style="flex:none; width:{size}px; height:{size}px; border-radius:16px; '
+            f'background:{bg}; display:flex; align-items:center; justify-content:center; '
+            f'color:#fff; font-family:\'Inter\',Arial,sans-serif; font-size:{int(size*0.52)}px; '
+            f'font-weight:600; line-height:1">{glyph}</span>')
 
+def header(series, n, dark):
+    mute = MUTE_ON_D if dark else MUTE
+    ink  = INK_ON_D if dark else INK
+    return f'''<div style="display:flex; justify-content:space-between; align-items:center">
+  <div style="display:flex; align-items:center; gap:22px">
+    <span style="width:52px; height:52px; border-radius:15px; background:{BLUE}; display:flex; align-items:center; justify-content:center">{cross(28)}</span>
+    <span style="font-family:'Poppins',Arial,sans-serif; font-size:30px; font-weight:600; letter-spacing:-.2px; color:{ink}">{series}</span>
+  </div>
+  <span style="font-family:'Inter',Arial,sans-serif; font-size:29px; font-weight:400; color:{mute}">{n}/8</span>
+</div>'''
 
-def slide(path, n, title, dark, inner, kicker, lang="en"):
-    bg, fg = (INK, PAPER) if dark else (PAPER, INK)
-    kick_c = AMBER if dark else AMBERINK
-    idx_c  = "#6E7D7F" if dark else MUTED
+def footer(right, dark):
+    mute = MUTE_ON_D if dark else MUTE
+    return f'''<div style="display:flex; justify-content:space-between; align-items:center; font-family:'Inter',Arial,sans-serif; font-size:25px; color:{mute}">
+  <span>{NAME}</span><span>{right}</span>
+</div>'''
+
+def eyebrow(t, dark, col=None):
+    col = col or (LIGHTBLUE if dark else BLUE)
+    return (f'<p style="margin:0 0 26px; font-family:\'Poppins\',Arial,sans-serif; font-size:30px; '
+            f'font-weight:600; letter-spacing:-.1px; color:{col}">{t}</p>')
+
+def head(t, dark, size=104, lh=0.98, ls=-3.6):
+    ink = INK_ON_D if dark else INK
+    return (f'<h1 style="margin:0; font-family:\'Poppins\',Arial,sans-serif; font-size:{size}px; '
+            f'font-weight:800; line-height:{lh}; letter-spacing:{ls}px; color:{ink}">{t}</h1>')
+
+def sub(t, dark, size=44, mt=34, lh=1.36, col=None):
+    col = col or (MUTE_ON_D if dark else MUTE)
+    return (f'<p style="margin:{mt}px 0 0; font-family:\'Inter\',Arial,sans-serif; font-size:{size}px; '
+            f'font-weight:400; line-height:{lh}; color:{col}">{t}</p>')
+
+def em(t, dark):
+    col = LIGHTBLUE if dark else BLUE
+    return f'<span style="font-family:\'Playfair Display\',Georgia,serif; font-style:italic; font-weight:700; color:{col}">{t}</span>'
+
+def iconrow(glyph, bg, title, body, dark, gap=30, tsize=56, bsize=42):
+    ink  = INK_ON_D if dark else INK
+    mute = MUTE_ON_D if dark else MUTE
+    b = (f'<p style="margin:14px 0 0; font-family:\'Inter\',Arial,sans-serif; font-size:{bsize}px; '
+         f'font-weight:400; line-height:1.34; color:{mute}">{body}</p>') if body else ""
+    return f'''<div style="display:flex; gap:{gap}px; align-items:flex-start; margin:0">
+{chipicon(glyph, bg)}
+<div style="flex:1"><p style="margin:0; font-family:'Poppins',Arial,sans-serif; font-size:{tsize}px; font-weight:700; line-height:1.14; letter-spacing:-1.2px; color:{ink}">{title}</p>{b}</div>
+</div>'''
+
+def statrows(items, dark):
+    """Big blue term on the left, plain description on the right, hairline between."""
+    line = "rgba(255,255,255,.14)" if dark else "rgba(16,19,28,.12)"
+    ink  = INK_ON_D if dark else INK
+    mute = MUTE_ON_D if dark else MUTE
+    blue = LIGHTBLUE if dark else BLUE
+    out = []
+    for i, (term, desc) in enumerate(items):
+        top = f"border-top:1px solid {line}; " if i else ""
+        out.append(f'''<div style="{top}display:flex; gap:38px; align-items:baseline; padding:{30 if i else 0}px 0 30px">
+<p style="flex:none; width:300px; margin:0; font-family:'Poppins',Arial,sans-serif; font-size:72px; font-weight:800; letter-spacing:-3px; line-height:1; color:{blue}">{term}</p>
+<p style="flex:1; margin:0; font-family:'Inter',Arial,sans-serif; font-size:40px; font-weight:400; line-height:1.32; color:{mute}">{desc}</p>
+</div>''')
+    return f'<div style="margin:0">{"".join(out)}</div>'
+
+def mascot(src, w, right, bottom, extra=""):
+    return (f'<img src="{src}" alt="" aria-hidden="true" style="position:absolute; '
+            f'right:{right}px; bottom:{bottom}px; width:{w}px; height:auto; {extra}">')
+
+def slide(path, n, title, series, dark, body, foot_right, art="", lang="en", pad=52):
+    bg = DARK_BG if dark else PAPER
     return path, f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -59,12 +139,15 @@ def slide(path, n, title, dark, inner, kicker, lang="en"):
 <link rel="stylesheet" href="{FONTS}">
 <style>body{{margin:0}}</style>
 </helmet>
-<div style="width:{W}px; height:{H}px; box-sizing:border-box; padding:84px 80px 76px; background:{bg}; color:{fg}; font-family:'Inter',Arial,sans-serif; display:flex; flex-direction:column; position:relative; overflow:hidden; font-variant-numeric:tabular-nums">
-  <div style="display:flex; justify-content:space-between; align-items:baseline; position:relative">
-    <p style="margin:0; font-size:21px; font-weight:600; letter-spacing:3.4px; text-transform:uppercase; color:{kick_c}">{kicker}</p>
-    <p style="margin:0; font-size:21px; font-weight:600; letter-spacing:2.6px; color:{idx_c}">{n}&thinsp;/&thinsp;8</p>
-  </div>
-{inner}
+<div style="width:{W}px; height:{H}px; box-sizing:border-box; padding:78px 88px 76px; background:{bg}; display:flex; flex-direction:column; position:relative; overflow:hidden">
+{art}
+<div style="position:relative; display:flex; flex-direction:column; height:100%">
+{header(series, n, dark)}
+<div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:{pad}px 0">
+{body}
+</div>
+{footer(foot_right, dark)}
+</div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":{H}}}}}'>
@@ -75,181 +158,110 @@ class Component extends DCLogic {{
 </body>
 </html>'''
 
+S = []
 
-def h1(t, size=98, c=None, ls=-3.6):
-    c = c or INK
-    return (f'<h1 style="margin:0; font-family:\'Newsreader\',Georgia,serif; font-size:{size}px;'
-            f' font-weight:400; line-height:.98; letter-spacing:{ls}px; color:{c}">{t}</h1>')
+# 1 — cover ---------------------------------------------------------------
+S.append(slide("Main.dc.html", 1, "I trained an AI to catch diabetic blindness", "Build in Public", False,
+  f'''<div style="width:700px">
+{eyebrow("Built for HealthaCon 2027", False)}
+{head("I trained an AI to catch diabetic blindness.", False, 102, 0.97, -3.8)}
+{sub("Then I built the part everyone skips: getting the patient actually treated.", False, 42, 36, 1.34, INK)}
+</div>''',
+  "Swipe &rarr;",
+  mascot(MASCOT, 372, 44, 92)))
 
-def h2(t, size=86, c=None, ls=-3.0, italic=False):
-    c = c or INK
-    st = "italic" if italic else "normal"
-    return (f'<h2 style="margin:0; font-family:\'Newsreader\',Georgia,serif; font-size:{size}px;'
-            f' font-weight:400; font-style:{st}; line-height:1.0; letter-spacing:{ls}px; color:{c}">{t}</h2>')
+# 2 — the problem ---------------------------------------------------------
+S.append(slide("S2.dc.html", 2, "Pakistan is first in the world for diabetes", "The problem", False,
+  f'''{eyebrow("The problem", False)}
+{head("Pakistan is first in the world for diabetes.", False, 74, 1.02, -2.4)}
+<div style="margin-top:40px">{statrows([
+  ("34.5M", "adults live with diabetes in Pakistan today. 70.2 million are projected by 2050."),
+  ("31.4%", "of adults &mdash; the highest age-standardised rate of any country on earth."),
+  ("&gt;70%", "of diabetics in Pakistani clinic studies had never had retinal screening."),
+], False)}</div>
+{sub("IDF Diabetes Atlas, 11th ed. &middot; Pakistani single-centre studies", False, 26, 10)}''',
+  HANDLE))
 
-def p(t, size=34, c=None, mt=30, lh=1.42, w=600):
-    c = c or MUTED
-    return f'<p style="margin:{mt}px 0 0; font-size:{size}px; font-weight:{w}; line-height:{lh}; color:{c}">{t}</p>'
+# 3 — the gap -------------------------------------------------------------
+S.append(slide("S3.dc.html", 3, "The algorithm was solved in 2016", "The gap", True,
+  f'''{eyebrow("The gap", True)}
+{head(f'The algorithm was solved in 2016. The delivery {em("never was.", True)}', True, 86, 1.04, -2.8)}
+{sub("Google hit 90.3% sensitivity on this exact task a decade ago, in JAMA. Nothing since has changed that. What nobody has built is the part after the finding &mdash; in a country with roughly 15 ophthalmologists per million people and no national screening programme at all.", True, 42, 44)}
+{sub("Gulshan V, et al. JAMA. 2016;316(22):2402&ndash;2410.", True, 26, 34)}''',
+  HANDLE))
 
-def rule(c=AMBER, w=120, mt=34, mb=0):
-    return f'<div style="width:{w}px; height:5px; background:{c}; margin:{mt}px 0 {mb}px"></div>'
+# 4 — the sensor ----------------------------------------------------------
+S.append(slide("S4.dc.html", 4, "A grader small enough to live in a browser tab", "The sensor", False,
+  f'''{eyebrow("Layer 1 &mdash; the sensor", False)}
+{head("A grader small enough to live in a browser tab.", False, 66, 1.04, -2.2)}
+<div style="display:flex; flex-direction:column; gap:30px; margin-top:40px">
+{iconrow(cross(30), BLUE, "25,290 real retina photographs", "From the public EyePACS screening set, graded 0&ndash;4 by human readers.", False, 28, 46, 37)}
+{iconrow(cross(30), BLUE, "MobileNetV3, 4.2M parameters", "17&nbsp;MB of ONNX. Graded on the device, offline, in under a second.", False, 28, 46, 37)}
+{iconrow(cross(30), BLUE, "A second model for the rest of the eye", "Cataract, glaucoma, AMD and hypertensive retinopathy, from ODIR-5K.", False, 28, 46, 37)}
+</div>
+<div style="display:flex; align-items:baseline; gap:28px; margin-top:40px">
+  <span style="font-family:'Poppins',Arial,sans-serif; font-size:80px; font-weight:800; letter-spacing:-4px; line-height:1; color:{BLUE}">{SENSOR_STAT}</span>
+  <span style="flex:1; font-family:'Inter',Arial,sans-serif; font-size:34px; line-height:1.3; color:{MUTE}">{SENSOR_LABEL}</span>
+</div>''',
+  HANDLE, pad=20))
 
-B_INK   = "<b style='color:" + INK + "; font-weight:600'>"
-B_PAPER = "<b style='color:" + PAPER + "; font-weight:600'>"
+# 5 — the rails -----------------------------------------------------------
+S.append(slide("S5.dc.html", 5, "It is allowed to say I do not know", "The rails", False,
+  f'''{eyebrow("Layer 2 &mdash; the rails", False)}
+{head(f'It is allowed to say {em("&ldquo;I don&rsquo;t know.&rdquo;", False)}', False, 72, 1.04, -2.4)}
+{sub("Most screening AI returns one grade and a confidence score nobody can check. Nigahban returns the <b style='color:#10131C; font-weight:600'>set</b> of grades it cannot rule out, with a coverage guarantee that holds on data it has never seen.", False, 36, 28)}
+<div style="display:flex; flex-direction:column; gap:28px; margin-top:38px">
+{iconrow("&#10003;", GREEN, "&#123;2&#125; &mdash; one grade", "The model is sure. Screened at the counter, no specialist needed.", False, 28, 46, 37)}
+{iconrow("&times;", RED, "&#123;1, 2, 3&#125; &mdash; three grades", "The model has formally declined to grade this eye. A human reads it.", False, 28, 46, 37)}
+</div>
+<div style="display:flex; align-items:baseline; gap:28px; margin-top:40px">
+  <span style="font-family:'Poppins',Arial,sans-serif; font-size:80px; font-weight:800; letter-spacing:-4px; line-height:1; color:{BLUE}">{RAILS_STAT}</span>
+  <span style="flex:1; font-family:'Inter',Arial,sans-serif; font-size:34px; line-height:1.3; color:{MUTE}">{RAILS_LABEL}</span>
+</div>''',
+  HANDLE, pad=20))
 
+# 6 — the agent -----------------------------------------------------------
+S.append(slide("S6.dc.html", 6, "A referral slip is not a plan", "The agent", True,
+  f'''{eyebrow("Layer 3 &mdash; the agent", True)}
+{head("A referral slip is not a plan.", True, 84, 1.02, -3.0)}
+{sub("So an agent writes one. It reads the confidence set rather than the grade, searches real Pakistani eye hospitals, and designs around whatever the patient says will actually stop them going.", True, 36, 28)}
+<div style="display:flex; flex-direction:column; gap:28px; margin-top:38px">
+{iconrow(cross(30), BLUE, "A named clinic, with its real cost", "LRBT, Al-Shifa Trust, SIOVS, Al-Ibrahim &mdash; and it may not invent one.", True, 28, 46, 37)}
+{iconrow(cross(30), BLUE, "A script in the patient&rsquo;s language", "Urdu, Sindhi, Punjabi or Pashto, spoken aloud by the phone.", True, 28, 46, 37)}
+{iconrow(cross(30), BLUE, "A re-plan when they do not go", "The agent is told the last plan failed and may not repeat it.", True, 28, 46, 37)}
+</div>''',
+  HANDLE, pad=20))
 
-def rows(items, dark=False, accent=None):
-    accent = accent or AMBER
-    line = "#26393C" if dark else LINE
-    tc   = PAPER if dark else INK
-    sc   = "#9FB0B2" if dark else MUTED
-    out = []
-    for i, (big, small) in enumerate(items):
-        top = f"border-top:2px solid {line}; " if i else f"border-top:4px solid {accent}; "
-        out.append(f'''<div style="{top}padding:26px 0 24px">
-<p style="margin:0; font-size:36px; font-weight:600; line-height:1.3; color:{tc}">{big}</p>
-<p style="margin:9px 0 0; font-size:27px; line-height:1.4; color:{sc}">{small}</p></div>''')
-    return "".join(out)
+# 7 — honest limits -------------------------------------------------------
+S.append(slide("S7.dc.html", 7, "What it cannot do yet", "Stated plainly", False,
+  f'''{eyebrow("Stated plainly", False, RED)}
+{head("What it cannot do &mdash; yet.", False, 84, 1.02, -3.0)}
+<div style="display:flex; flex-direction:column; gap:28px; margin-top:38px">
+{iconrow("&times;", RED, "Trained on American and Chinese eyes", "EyePACS and ODIR. It must be revalidated on Pakistani retinas before any clinical claim, and that is Phase&nbsp;1, not a footnote.", False, 28, 46, 37)}
+{iconrow("&times;", RED, "It triages. It does not diagnose.", "Not a registered device. Every amber and red case goes to an ophthalmologist.", False, 28, 46, 37)}
+{iconrow("&times;", RED, "It refuses blurred photographs", "Instead of guessing at them, which is the most dangerous thing a screening tool can do.", False, 28, 46, 37)}
+</div>
+{sub("A model you cannot name the limits of is not one you should trust.", False, 32, 38, 1.3, INK)}''',
+  HANDLE, pad=20))
 
-def big_stat(value, label, dark=False, c=None):
-    c = c or (AMBER if dark else AMBERINK)
-    lc = "#9FB0B2" if dark else MUTED
-    return f'''<div style="margin:0">
-<p style="margin:0; font-family:'Newsreader',Georgia,serif; font-size:170px; font-weight:400; line-height:.84; letter-spacing:-7px; color:{c}">{value}</p>
-<p style="margin:22px 0 0; font-size:29px; line-height:1.38; color:{lc}">{label}</p></div>'''
+# 8 — close ---------------------------------------------------------------
+S.append(slide("S8.dc.html", 8, "We do not count scans. We count the patients who were seen.", "Nigahban", True,
+  f'''<div style="width:650px">
+{head(f'We do not count scans. We count the patients who were {em("seen.", True)}', True, 80, 1.04, -2.6)}
+{sub("Every screen writes to a registry, and it reports one number: <b style='color:#E8ECF6; font-weight:600'>referral completion rate</b>. Not sensitivity. Not scans performed.", True, 40, 36)}
+<div style="margin-top:46px">
+  <p style="margin:0; font-family:'Noto Nastaliq Urdu',serif; font-size:58px; line-height:1.9; color:{LIGHTBLUE}; direction:rtl">&#1606;&#1711;&#1729;&#1576;&#1575;&#1606;</p>
+  <p style="margin:10px 0 0; font-family:'Inter',Arial,sans-serif; font-size:32px; color:{MUTE_ON_D}">Nigahban &mdash; guardian. Built for HealthaCon 2027.</p>
+</div>
+</div>''',
+  HANDLE,
+  mascot(WAVE, 300, 52, 118, "image-rendering:auto")))
 
-def grow(x=""):
-    return f'<div style="flex-grow:1; display:flex; flex-direction:column; justify-content:center">{x}</div>'
-
-def foot(t, dark=False):
-    c = "#6E7D7F" if dark else MUTED
-    return f'<p style="margin:auto 0 0; font-size:25px; font-weight:500; letter-spacing:.3px; color:{c}">{t}</p>'
-
-
-SLIDES = []
-
-# 1 — hook ------------------------------------------------------------------
-SLIDES.append(slide("Main.dc.html", 1, "Hook — a retinal screen at the pharmacy counter", True,
-  f'''<div style="position:absolute; right:-230px; top:140px">{motif(840, .13)}</div>
-  <div style="position:relative; display:flex; flex-direction:column; height:100%">
-  <div style="flex-grow:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:40px">
-  {h1("I trained an AI to catch diabetic blindness.", 104, PAPER, -4.0)}
-  {rule(AMBER, 130, 44)}
-  {p("Then I built the part everyone skips: the bit that gets the patient actually treated.", 38, PAPER, 40, 1.34, 300)}
-  </div>
-  {foot("Swipe &rarr;", True)}
-  </div>''',
-  "Built for HealthaCon 2027"))
-
-# 2 — the problem -----------------------------------------------------------
-SLIDES.append(slide("S2.dc.html", 2, "Pakistan is first in the world for diabetes", False,
-  f'''{grow(f"""
-  {h2("Pakistan is first in the world for diabetes.", 84)}
-  <div style="margin:46px 0 0">{rows([
-    ("34.5 million adults", "live with diabetes in Pakistan today &mdash; 70.2 million projected by 2050."),
-    ("31.4% of adults", "the highest age-standardised rate of any country on earth."),
-    ("More than 70%", "of diabetics in Pakistani clinic studies had never had a retinal exam."),
-  ])}</div>""")}
-  {foot("IDF Diabetes Atlas, 11th ed. &middot; Pakistani single-centre studies")}''',
-  "01 &nbsp; The problem"))
-
-# 3 — the gap ---------------------------------------------------------------
-SLIDES.append(slide("S3.dc.html", 3, "The algorithm was solved in 2016", True,
-  f'''<div style="position:absolute; left:-280px; bottom:-220px">{motif(760, .11)}</div>
-  <div style="position:relative; display:flex; flex-direction:column; height:100%">
-  {grow(f"""
-  {h2("The algorithm was solved in 2016. The delivery never was.", 80, PAPER, -2.8, True)}
-  {rule(AMBER, 130, 46)}
-  {p("Google hit 90.3% sensitivity on this exact task a decade ago, in JAMA. Nothing since has changed that. What nobody has built is the part after the finding &mdash; in a country with roughly 15 ophthalmologists per million people and no national screening programme at all.", 32, "#C8D2D3", 42, 1.46)}
-  """)}
-  {foot("Gulshan V, et al. JAMA. 2016;316(22):2402&ndash;2410.", True)}
-  </div>''',
-  "02 &nbsp; The gap"))
-
-# 4 — the sensor ------------------------------------------------------------
-SLIDES.append(slide("S4.dc.html", 4, "The sensor — a grader that fits in a browser tab", False,
-  f'''{grow(f"""
-  {h2("A grader small enough to live in a browser tab.", 76)}
-  <div style="margin:44px 0 0">{rows([
-    ("25,290 real retina photographs", "from the public EyePACS screening set, graded 0&ndash;4 by human readers."),
-    ("MobileNetV3, 4.2M parameters", "17&nbsp;MB of ONNX. Graded on the device, offline, in under a second."),
-    ("A second model for the rest of the eye", "cataract, glaucoma, AMD and hypertensive retinopathy, from ODIR-5K."),
-  ], accent=AMBER)}</div>
-  <p style="margin:34px 0 0; font-family:'Newsreader',Georgia,serif; font-size:78px; font-weight:400; line-height:1; letter-spacing:-2.6px; color:{AMBERINK}">{SENSOR_STAT}</p>
-  <p style="margin:14px 0 0; font-size:27px; line-height:1.38; color:{MUTED}">{SENSOR_LABEL}</p>
-  """)}''',
-  "03 &nbsp; The sensor"))
-
-# 5 — the rails -------------------------------------------------------------
-SLIDES.append(slide("S5.dc.html", 5, "The rails — it knows when it does not know", False,
-  f'''{grow(f"""
-  {h2("It is allowed to say &ldquo;I don&rsquo;t know&rdquo;.", 88)}
-  {p(f"Most screening AI returns one grade and a confidence number nobody can check. Nigahban returns the {B_INK}set</b> of grades it cannot rule out &mdash; and that set comes with a mathematical coverage guarantee, not a vibe.", 32, MUTED, 34, 1.46)}
-  <div style="margin:38px 0 0; display:flex; gap:26px">
-    <div style="flex:1; border-top:4px solid {TEAL}; padding:22px 0 0">
-      <p style="margin:0; font-family:'Newsreader',Georgia,serif; font-size:50px; color:{TEAL}; letter-spacing:-1px">&#123;2&#125;</p>
-      <p style="margin:14px 0 0; font-size:27px; line-height:1.35; color:{INK}; font-weight:500">One grade. Screened at the counter.</p>
-    </div>
-    <div style="flex:1; border-top:4px solid {RUST}; padding:22px 0 0">
-      <p style="margin:0; font-family:'Newsreader',Georgia,serif; font-size:50px; color:{RUST}; letter-spacing:-1px">&#123;1,2,3&#125;</p>
-      <p style="margin:14px 0 0; font-size:27px; line-height:1.35; color:{INK}; font-weight:500">Three grades. The model has formally declined. A human reads it.</p>
-    </div>
-  </div>
-  <p style="margin:36px 0 0; font-size:28px; line-height:1.4; color:{MUTED}"><b style="color:{INK}; font-weight:600">{RAILS_STAT}</b> &mdash; {RAILS_LABEL}.</p>
-  """)}''',
-  "04 &nbsp; The rails"))
-
-# 6 — the agent -------------------------------------------------------------
-SLIDES.append(slide("S6.dc.html", 6, "The agent — a plan built around the barrier", True,
-  f'''<div style="position:absolute; right:-250px; bottom:-200px">{motif(700, .11)}</div>
-  <div style="position:relative; display:flex; flex-direction:column; height:100%">
-  {grow(f"""
-  {h2("A referral slip is not a plan.", 92, PAPER, -3.2)}
-  {p("So an agent writes one. It reads the confidence set rather than the grade, searches real Pakistani eye hospitals, and designs around whatever the patient says will actually stop them going.", 32, "#C8D2D3", 36, 1.46)}
-  <div style="margin:40px 0 0">{rows([
-    ("A named clinic, with its real cost", "LRBT, Al-Shifa Trust, SIOVS, Al-Ibrahim &mdash; and it is told it may not invent one."),
-    ("A script in the patient&rsquo;s language", "Urdu, Sindhi, Punjabi or Pashto, spoken aloud by the phone."),
-    ("A re-plan when they do not go", "the agent is told the last plan failed and may not repeat it."),
-  ], dark=True)}</div>
-  """)}
-  </div>''',
-  "05 &nbsp; The agent"))
-
-# 7 — honest limits ---------------------------------------------------------
-SLIDES.append(slide("S7.dc.html", 7, "What it cannot do yet", False,
-  f'''{grow(f"""
-  {h2("What it cannot do &mdash; yet.", 92, INK, -3.2)}
-  <div style="margin:44px 0 0">{rows([
-    ("Trained on American and Chinese eyes", "EyePACS and ODIR. It must be revalidated on Pakistani retinas before any clinical claim, and that is Phase&nbsp;1, not a footnote."),
-    ("It triages. It does not diagnose.", "Not a registered device. Every amber and red case goes to an ophthalmologist."),
-    ("It refuses blurred and dark photographs", "instead of guessing at them &mdash; which is the single most dangerous thing a screening tool can do."),
-  ], accent=RUST)}</div>
-  """)}
-  {foot("A model you cannot name the limits of is not one you should trust.")}''',
-  "06 &nbsp; Stated plainly", ))
-
-# 8 — close -----------------------------------------------------------------
-SLIDES.append(slide("S8.dc.html", 8, "We do not count scans. We count patients who were seen.", True,
-  f'''<div style="position:absolute; right:-200px; top:-150px">{motif(780, .13)}</div>
-  <div style="position:relative; display:flex; flex-direction:column; height:100%">
-  {grow(f"""
-  {h2("We do not count scans. We count the patients who were seen.", 76, PAPER, -2.6)}
-  {rule(AMBER, 130, 44)}
-  {p(f"Every screen writes to a registry, and the registry reports one number: {B_PAPER}referral completion rate</b>. Not sensitivity. Not scans performed. Whether the patient was actually treated.", 32, "#C8D2D3", 40, 1.46)}
-  """)}
-  <div style="border-top:2px solid #26393C; padding:30px 0 0">
-    <p style="margin:0; font-family:'Newsreader',Georgia,serif; font-size:46px; font-weight:300; font-style:italic; color:{PAPER}">Nigahban &mdash; &#1606;&#1711;&#1729;&#1576;&#1575;&#1606; &mdash; guardian.</p>
-    <p style="margin:22px 0 0; font-size:29px; font-weight:600; color:{PAPER}">Dr Uzair Ahmad, R.Ph.</p>
-    <p style="margin:8px 0 0; font-size:27px; color:{AMBER}">uzair-portfolio-murex.vercel.app</p>
-  </div>
-  </div>''',
-  "07 &nbsp; The endpoint"))
-
-# ---------------------------------------------------------------------------
-titles = ["1 — Hook", "2 — The problem", "3 — The gap", "4 — The sensor",
+# -------------------------------------------------------------------------
+titles = ["1 — Cover", "2 — The problem", "3 — The gap", "4 — The sensor",
           "5 — The rails", "6 — The agent", "7 — Honest limits", "8 — Close"]
 boards, order = {}, []
-for i, (path, html) in enumerate(SLIDES):
+for i, (path, html) in enumerate(S):
     (OUT / path).write_text(html)
     boards[path] = {"x": i * (W + 80), "y": 0, "w": W, "h": H, "title": titles[i]}
     order.append(path)
@@ -263,9 +275,9 @@ canvas = {
     "boards": boards,
     "order": order,
     "notes": {"t1": {"x": 0, "y": -260,
-                     "text": "Nigahban — 8-slide carousel (1080 × 1350)",
+                     "text": "Nigahban — 8-slide carousel (1080 × 1350), Uzair Ahmad brand system",
                      "kind": "title1", "maxW": 8 * (W + 80) - 80}},
     "designSystems": [],
 }
 (OUT / "canvas.json").write_text(json.dumps(canvas, indent=2))
-print("carousel:", len(SLIDES), "slides; metrics:", "real" if ev else "pending")
+print("carousel:", len(S), "slides; metrics:", "real" if ev else "pending")

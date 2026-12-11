@@ -26,17 +26,18 @@ Comment RETINA and I will send you the full write-up.
 
 ## Alt text (paste per slide in Advanced settings → Write alt text)
 
-1. Dark slide in serif type reading “I trained an AI to catch diabetic blindness”, with a faint amber line drawing of a retina and its branching blood vessels behind it.
-2. Cream slide headed “Pakistan is first in the world for diabetes”, listing 34.5 million adults with diabetes, a 31.4% rate, and over 70% never given a retinal exam.
-3. Dark slide in serif italic reading “The algorithm was solved in 2016. The delivery never was.”, citing the 2016 JAMA paper below.
-4. Cream slide headed “A grader small enough to live in a browser tab”, listing 25,290 training photographs, MobileNetV3 at 4.2 million parameters, and a second model for the rest of the eye.
-5. Cream slide headed “It is allowed to say I don’t know”, showing two panels: a single grade in a set, screened at the counter, and a set of three grades sent to a human.
+1. Off-white cover reading “I trained an AI to catch diabetic blindness”, with the 3D mascot in a white lab coat standing at the right.
+2. Off-white slide headed “Pakistan is first in the world for diabetes”, listing 34.5 million adults with diabetes, a 31.4% rate, and over 70% never given a retinal exam.
+3. Dark navy slide reading “The algorithm was solved in 2016. The delivery never was.”, citing the 2016 JAMA paper below.
+4. Off-white slide headed “A grader small enough to live in a browser tab”, listing 25,290 training photographs, MobileNetV3 at 4.2 million parameters, and a second model for the rest of the eye.
+5. Off-white slide headed “It is allowed to say I don’t know”, showing two panels: a single grade in a set, screened at the counter, and a set of three grades sent to a human.
 6. Dark slide reading “A referral slip is not a plan”, listing a named clinic with its real cost, a script in the patient’s language, and a re-plan when they do not attend.
-7. Cream slide headed “What it cannot do — yet”, listing training on non-Pakistani eyes, triage rather than diagnosis, and refusal of unreadable photographs.
-8. Dark closing slide reading “We do not count scans. We count the patients who were seen.”, signed Dr Uzair Ahmad, R.Ph., with the Urdu word Nigahban meaning guardian.
+7. Off-white slide headed “What it cannot do — yet”, listing training on non-Pakistani eyes, triage rather than diagnosis, and refusal of unreadable photographs.
+8. Dark closing slide reading “We do not count scans. We count the patients who were seen.”, with the Urdu word نگہبان meaning guardian, and the waving mascot at the right.
 
 ## Posting notes
 
-- No link in the caption — captions are not clickable. The portfolio link is on slide 8 and belongs in the bio.
+- No link in the caption — captions are not clickable. Keep uzair-portfolio-murex.vercel.app in the bio.
 - First comment, post it yourself right after publishing: “Full write-up, the deck and the live demo: uzair-portfolio-murex.vercel.app”
+- Slides are in your brand system: #3F6DFF, Poppins over Inter, Playfair italic for the one emphasised word, the cross chip and series name top left, the mascot on slides 1 and 8.
 - Export the slides from the canvas at 1080 × 1350.

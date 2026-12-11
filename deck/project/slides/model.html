@@ -4,10 +4,10 @@
 <div class="cards">
 <div class="card" style="flex:1"><p class="num">BACKBONE</p><h3>MobileNetV3-Large</h3><p>4.2 M parameters, ImageNet-pretrained. Benchmarked here at 38.1 images per second against EfficientNet-B0&rsquo;s 18.9 on the same four cores.</p></div>
 <div class="card" style="flex:1"><p class="num">OBJECTIVE</p><h3>Ordinal-smoothed</h3><p>Grade 3 mistaken for grade 4 is not the same error as grade 3 mistaken for grade 0, so the loss does not treat them alike.</p></div>
-<div class="card" style="flex:1"><p class="num">IMBALANCE</p><h3>1 / &radic;frequency</h3><p>The raw set is 73% grade 0. Full rebalancing destroys calibration, which conformal prediction then depends on, so we rebalance by the square root.</p></div>
+<div class="card" style="flex:1"><p class="num">IMBALANCE</p><h3>1 / &radic;frequency</h3><p>The raw set is 73% grade 0. Full rebalancing destroys the calibration conformal prediction depends on, so we rebalance by the square root.</p></div>
 <div class="card" style="flex:1"><p class="num">DECODING</p><h3>Expected grade</h3><p>&Sigma;&nbsp;i&middot;p&#7522;, with cut points fitted on validation by coordinate ascent &mdash; because the grades are ordered and argmax throws that away.</p></div>
 </div>
-<p class="lede" style="width:1700px">Identical preprocessing in Python and JavaScript: the browser crops, pads and normalises the retina exactly as training did. A 7&times;7 class-activation map rides out as a second ONNX output, so the pharmacist can see where it looked.</p>
+<p class="lede" style="width:1664px">Identical preprocessing in Python and JavaScript: the browser crops, pads and normalises exactly as training did. A 7&times;7 class-activation map rides out as a second ONNX output, so the pharmacist sees where it looked.</p>
 <p class="folio"></p>
 <aside>The defensible answer to &ldquo;why not a bigger model&rdquo; is that the constraint is the product. A transformer that needs a server has not solved the Pakistani problem; it has moved it.</aside>
 </section>

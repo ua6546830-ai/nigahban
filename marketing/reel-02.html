@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Nigahban — reel 02 — The slip of paper</title>
+<style>
+@font-face{font-family:'Poppins';font-weight:600;font-display:block;src:url('fonts/poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:block;src:url('fonts/poppins-700.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;font-display:block;src:url('fonts/poppins-800.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:block;src:url('fonts/inter-400.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:block;src:url('fonts/inter-500.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:block;src:url('fonts/inter-600.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:block;src:url('fonts/playfair-700i.woff2') format('woff2')}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:400;font-display:block;src:url('fonts/noto-nastaliq-urdu-400.woff2') format('woff2')}
+</style>
+<link rel="stylesheet" href="ds.css">
+<style>
+  /* one scene is printed on paper, so the break in the pathway lands harder */
+  .scene.paper{ background:var(--paper); color:var(--ink); }
+  .scene.paper .body{ color:var(--ink-soft); }
+  .scene.paper .meta{ color:var(--blue-deep); }
+  .scene.paper .on  { color:var(--ink); }
+  .scene.paper .accent{ color:var(--blue-deep); }
+
+  .path{ display:flex; align-items:center; gap:0; margin-top:58px; }
+  .node2{ display:flex; flex-direction:column; align-items:center; gap:14px; width:150px; flex:none; }
+  .node2 .ring{ width:100px; height:100px; border-radius:28px; display:flex; align-items:center;
+                justify-content:center; background:rgba(63,109,255,.12);
+                border:3px solid rgba(63,109,255,.42); }
+  .node2 .ring.off{ background:rgba(224,65,59,.10); border-color:rgba(224,65,59,.45); }
+  .node2 .lab{ font-family:'Inter',sans-serif; font-weight:600; font-size:23px; letter-spacing:1.6px;
+               text-transform:uppercase; text-align:center; line-height:1.25; }
+  .link{ flex:1; height:5px; border-radius:3px; background:var(--blue); transform-origin:left; }
+  .link.broken{ background:repeating-linear-gradient(90deg, var(--red) 0 16px, transparent 16px 32px); }
+
+  .logbox{ display:flex; flex-direction:column; gap:22px; margin-top:52px; }
+  .refwrap{ margin-top:46px; }
+</style>
+</head>
+<body>
+<div class="stage reel dark" id="stage">
+
+  <div class="ticks" id="ticks"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+  <div class="topbar" id="topbar">
+    <span class="chip"><span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.2H21v3.6h-7.2V21h-3.6v-7.2H3v-3.6h7.2z" fill="#fff"/></svg></span>NIGAHBAN</span>
+    <span class="counter" id="beatno">01 / 05</span>
+  </div>
+
+  <!-- ===== 1. the hook ===== -->
+  <div class="scene" id="s1">
+    <div class="scenefill" style="flex:1"></div>
+    <p class="meta" id="s1meta">AFTER TEN YEARS OF RETINAL AI</p>
+    <p class="head" id="s1a" style="margin-top:30px; max-width:930px">Every eye-screening model ends in the same&nbsp;place.</p>
+    <div class="rule" id="s1rule" style="margin-top:52px"></div>
+    <p class="mega" id="s1b" style="margin-top:52px; font-size:124px; max-width:960px">A number on a <span class="em accent">screen</span>.</p>
+    <div class="scenefill" style="flex:1"></div>
+    <p class="body" id="s1src" style="font-size:26px">Gulshan V, et al. JAMA 2016 — 90.3% sensitivity, 98.1% specificity. A decade on, a person with diabetes in Karachi is still not screened.</p>
+  </div>
+
+  <!-- ===== 2. the break ===== -->
+  <div class="scene paper" id="s2">
+    <div class="scenefill" style="flex:1"></div>
+    <p class="meta">THE FAILURE NOBODY BUILDS FOR</p>
+    <p class="head" id="s2head" style="margin-top:26px; max-width:920px">Screening is not the last mile. The referral&nbsp;is.</p>
+    <div class="path" id="path">
+      <div class="node2" id="n1"><span class="ring"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#2346C9" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#2346C9"/></svg></span><span class="lab">Screened</span></div>
+      <span class="link" id="l1"></span>
+      <div class="node2" id="n2"><span class="ring"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="#2346C9" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h6M9 15h6" stroke="#2346C9" stroke-width="2" stroke-linecap="round"/></svg></span><span class="lab">Given a slip</span></div>
+      <span class="link" id="l2"></span>
+      <div class="node2" id="n3"><span class="ring"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7l7-6 7 6v7z" fill="none" stroke="#2346C9" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="lab">Goes home</span></div>
+      <span class="link broken" id="l3"></span>
+      <div class="node2" id="n4"><span class="ring off"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="#E0413B" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="lab" style="color:#C2322C">Treated</span></div>
+    </div>
+    <div class="scenefill" style="flex:1"></div>
+    <p class="body" id="s2foot" style="max-width:930px">Research on AI-enabled retinopathy screening in South Asia reports referral adherence as <b class="on">suboptimal</b> — knowledge, logistics and health-system friction, not missed diagnoses. <b class="on">No Pakistani figure has ever been published.</b></p>
+  </div>
+
+  <!-- ===== 3. the agent ===== -->
+  <div class="scene" id="s3">
+    <div class="scenefill" style="flex:1"></div>
+    <p class="meta">WHAT WE BUILT INSTEAD</p>
+    <p class="head" id="s3head" style="margin-top:26px; max-width:900px">The step <span class="em accent">after</span> the number.</p>
+    <div class="logbox" id="logbox">
+      <p class="log" id="g1"><span class="k">read_result</span> grade 3 · set {3} · 90% coverage <span class="tick">✓</span></p>
+      <p class="log" id="g2"><span class="k">find_clinic</span> nearest retina service, 4.2 km <span class="tick">✓</span></p>
+      <p class="log" id="g3"><span class="k">estimate_cost</span> Rs 1,800 first visit, subsidised list <span class="tick">✓</span></p>
+      <p class="log" id="g4"><span class="k">write_letter</span> Urdu for the patient, English for the doctor <span class="tick">✓</span></p>
+      <p class="log" id="g5"><span class="k">schedule_callback</span> pharmacist phones on day 10 <span class="tick">✓</span></p>
+    </div>
+    <div class="refwrap" id="refwrap">
+      <div class="refcard">
+        <div class="row"><span class="lab">Referral</span><span class="val" style="color:#C2322C">Urgent · 2 weeks</span></div>
+        <div class="row"><span class="lab">Clinic</span><span class="val">Named, 4.2 km</span></div>
+        <div class="row"><span class="lab">Cost</span><span class="val">Rs 1,800</span></div>
+        <div class="row"><span class="lab">Follow-up</span><span class="val">Call on day 10</span></div>
+      </div>
+    </div>
+    <div class="scenefill" style="flex:1"></div>
+  </div>
+
+  <!-- ===== 4. the metric ===== -->
+  <div class="scene" id="s4">
+    <div class="scenefill" style="flex:1"></div>
+    <p class="meta">THE NUMBER WE REPORT</p>
+    <p class="head" id="s4a" style="margin-top:28px; max-width:930px">Not accuracy.</p>
+    <p class="mega accent" id="s4b" style="margin-top:22px; font-size:112px; max-width:980px">Referral completion rate.</p>
+    <p class="body" id="s4c" style="margin-top:46px; max-width:930px">A better detector moves a number that is already good. Nothing in the market moves the one that decides whether somebody keeps their sight.</p>
+    <div class="scenefill" style="flex:1"></div>
+    <p class="body" id="s4foot" style="font-size:26px">Phase 2 is a randomised comparison against a paper referral slip. If the agent does not beat paper, that should be published too.</p>
+  </div>
+
+  <!-- ===== 5. close ===== -->
+  <div class="scene" id="s5">
+    <div class="scenefill" style="flex:1"></div>
+    <p class="meta" id="s5meta" style="text-align:center">HEALTHACON 2027 · PHARMEVO × ICCBS</p>
+    <p class="mega accent" id="s5mark" style="text-align:center; font-size:118px; margin-top:24px">Nigahban</p>
+    <p class="ur on" id="s5ur" style="text-align:center; font-size:72px; margin-top:4px">نگہبان</p>
+    <p class="sub" id="s5sub" style="text-align:center; margin-top:18px; color:var(--on-dark-soft); font-size:42px">the screening that finishes the job</p>
+    <p class="body" id="s5cred" style="text-align:center; margin-top:54px; font-size:30px">Built by <b class="on">Dr Uzair Ahmad, R.Ph.</b><br>uzair-portfolio-murex.vercel.app &nbsp;·&nbsp; @dr.uzair.m.ahmad</p>
+    <div class="scenefill" style="flex:1"></div>
+  </div>
+
+  <div class="mascot" id="mascot" style="right:40px; height:540px; opacity:0"><img src="mascot/point-right.webp" alt=""></div>
+
+  <div class="vignette" id="vig"></div>
+
+  <div class="footer" id="footer">
+    <span><b>Dr Uzair Ahmad, R.Ph.</b></span>
+    <span>@dr.uzair.m.ahmad</span>
+  </div>
+</div>
+
+<script src="ds.js"></script>
+<script>
+const BEATS = [[0.00, 4.60], [4.60, 10.40], [10.40, 16.60], [16.60, 20.60], [20.60, 24.00]];
+const TOTAL = 24.00;
+
+function render(t) {
+  ticks($('#ticks'), t, BEATS);
+  $('#beatno').textContent =
+    String(BEATS.findIndex(([a, b]) => t >= a && t < b) + 1 || 5).padStart(2, '0') + ' / 05';
+
+  const o5last = hold(t, BEATS[4][0] + .55, TOTAL + .4, .35);
+  const chrome = seg(t, .15, .8, E.out) * (1 - seg(t, TOTAL - .6, TOTAL, E.in));
+  $('#topbar').style.opacity = chrome;
+  $('#footer').style.opacity = chrome * (1 - o5last);
+  $('#ticks').style.opacity  = chrome;
+
+  /* the paper scene needs dark chrome, so the furniture inverts with it */
+  const onPaper = hold(t, BEATS[1][0], BEATS[1][1], .32);
+  const inkify = c => `rgba(${lerp(232,16,onPaper)|0},${lerp(236,19,onPaper)|0},${lerp(246,28,onPaper)|0},${c})`;
+  $('#footer').style.color = inkify(.72);
+  $('#beatno').style.color = inkify(.72);
+  document.querySelector('.topbar .chip').style.color = inkify(1);
+  document.querySelector('.footer b').style.color = inkify(1);
+  $('#vig').style.opacity  = 1 - onPaper;
+
+  /* ---- 1 ---- */
+  const o1 = hold(t, BEATS[0][0], BEATS[0][1], .32);
+  $('#s1').style.opacity = o1;
+  if (o1 > 0) {
+    rise($('#s1meta'), t, .30, .95, 22);
+    words($('#s1a'), t, .60, 1.70);
+    $('#s1rule').style.transformOrigin = 'left';
+    $('#s1rule').style.transform = `scaleX(${seg(t, 1.75, 2.25, E.out)})`;
+    words($('#s1b'), t, 2.20, 3.10);
+    rise($('#s1src'), t, 3.35, 4.00, 20);
+  }
+
+  /* ---- 2 ---- */
+  $('#s2').style.opacity = onPaper;
+  if (onPaper > 0) {
+    words($('#s2head'), t, 4.90, 5.95);
+    ['#n1','#n2','#n3','#n4'].forEach((s, i) => pop($(s), t, 5.85 + i * .42, 6.45 + i * .42, .82));
+    ['#l1','#l2'].forEach((s, i) => {
+      const el = $(s); el.style.transformOrigin = 'left';
+      el.style.transform = `scaleX(${seg(t, 6.25 + i * .42, 6.70 + i * .42, E.out)})`;
+    });
+    const lb = $('#l3'); lb.style.transformOrigin = 'left';
+    lb.style.transform = `scaleX(${seg(t, 7.55, 8.05, E.out)})`;
+    /* the broken link flashes twice, then stays */
+    lb.style.opacity = t < 8.05 ? 1 : (.55 + .45 * Math.abs(Math.sin((t - 8.05) * 5.2)) * (t < 9.0 ? 1 : 0)) || 1;
+    rise($('#s2foot'), t, 8.60, 9.40, 24);
+  }
+
+  /* ---- 3 ---- */
+  const o3 = hold(t, BEATS[2][0], BEATS[2][1], .32);
+  $('#s3').style.opacity = o3;
+  if (o3 > 0) {
+    words($('#s3head'), t, 10.70, 11.45);
+    ['#g1','#g2','#g3','#g4','#g5'].forEach((s, i) =>
+      rise($(s), t, 11.25 + i * .34, 11.80 + i * .34, 26));
+    rise($('#refwrap'), t, 13.75, 14.60, 54);
+  }
+
+  /* ---- 4 ---- */
+  const o4 = hold(t, BEATS[3][0], BEATS[3][1], .32);
+  $('#s4').style.opacity = o4;
+  if (o4 > 0) {
+    rise($('#s4a'), t, 16.85, 17.40, 28);
+    words($('#s4b'), t, 17.30, 18.25);
+    rise($('#s4c'), t, 18.30, 18.95, 26);
+    rise($('#s4foot'), t, 19.35, 19.95, 20);
+  }
+
+  /* ---- 5 ---- */
+  const o5 = hold(t, BEATS[4][0], TOTAL + .4, .34);
+  $('#s5').style.opacity = o5;
+  if (o5 > 0) {
+    rise($('#s5meta'), t, 20.85, 21.40, 20);
+    pop($('#s5mark'),  t, 21.00, 21.75, .92);
+    rise($('#s5ur'),   t, 21.45, 22.10, 26);
+    rise($('#s5sub'),  t, 21.80, 22.40, 20);
+    rise($('#s5cred'), t, 22.15, 22.85, 18);
+  }
+
+  const m = $('#mascot');
+  const mu = seg(t, 21.15, 21.95, E.out);
+  m.style.opacity = mu;
+  m.style.transform = `translateY(${(1 - mu) * 70 + float(t, 6, 3.6, .3)}px)`;
+}
+
+window.render = render;
+window.TOTAL = TOTAL;
+render(0);
+</script>
+</body></html>

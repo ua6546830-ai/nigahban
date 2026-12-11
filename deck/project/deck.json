@@ -30,9 +30,12 @@
     "triage",
     "safety",
     "demo",
+    "film",
     "business",
     "roadmap",
-    "ask"
+    "ask",
+    "film-script",
+    "film-script-2"
   ],
   "sections": {
     "s1": {
@@ -50,6 +53,10 @@
     "s4": {
       "description": "How it stays safe, how it earns, and what we need next.",
       "start": "safety"
+    },
+    "s5": {
+      "description": "Appendix: the patient explainer, word for word, in Urdu and English.",
+      "start": "film-script"
     }
   },
   "faces": {
@@ -60,6 +67,10 @@
     "inter": {
       "family": "Inter",
       "href": "https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300..700;1,300..600&family=Inter:wght@400;500;600;700&display=swap"
+    },
+    "noto-nastaliq-urdu": {
+      "family": "Noto Nastaliq Urdu",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap"
     }
   },
   "designSystems": []

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Nigahban — reel 01 — One in three</title>
+<style>
+@font-face{font-family:'Poppins';font-weight:600;font-display:block;src:url('fonts/poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:block;src:url('fonts/poppins-700.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;font-display:block;src:url('fonts/poppins-800.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:block;src:url('fonts/inter-400.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:block;src:url('fonts/inter-500.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:block;src:url('fonts/inter-600.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:700;font-display:block;src:url('fonts/playfair-700i.woff2') format('woff2')}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:400;font-display:block;src:url('fonts/noto-nastaliq-urdu-400.woff2') format('woff2')}
+</style>
+<link rel="stylesheet" href="ds.css">
+<style>
+  /* reel 01 only */
+  #s1 .mega{ font-size:138px; letter-spacing:-7px; }
+  #s2 .dots{ width:762px; gap:16px; }
+  #s2 .dots i{ transition:none; }
+  #s3 .frame{ width:640px; height:640px; }
+  .netwrap{ position:absolute; right:76px; top:50%; transform:translateY(-50%); }
+  .scenefill{ flex:1; }
+</style>
+</head>
+<body>
+<div class="stage reel dark" id="stage">
+
+  <!-- progress ticks -->
+  <div class="ticks" id="ticks"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+  <!-- persistent furniture -->
+  <div class="topbar" id="topbar">
+    <span class="chip"><span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3h3.6v7.2H21v3.6h-7.2V21h-3.6v-7.2H3v-3.6h7.2z" fill="#fff"/></svg></span>NIGAHBAN</span>
+    <span class="counter" id="beatno">01 / 05</span>
+  </div>
+
+  <!-- ===== 1. the denominator ===== -->
+  <div class="scene" id="s1">
+    <div class="scenefill"></div>
+    <p class="meta" id="s1meta">THE DENOMINATOR</p>
+    <p class="mega accent" id="s1num" style="margin-top:26px">0</p>
+    <p class="sub on" id="s1lab" style="margin-top:30px; max-width:860px">adults in Pakistan are living with&nbsp;diabetes.</p>
+    <div class="rule" id="s1rule" style="margin-top:46px"></div>
+    <p class="head" id="s1kick" style="margin-top:46px; max-width:900px">The highest rate <span class="em accent">on earth</span>.</p>
+    <div class="scenefill"></div>
+    <p class="body" id="s1src" style="font-size:26px">IDF Diabetes Atlas, 11th edition, 2025 — 31.4% age-standardised prevalence, ranked 1st globally.</p>
+  </div>
+
+  <!-- ===== 2. nobody looks ===== -->
+  <div class="scene" id="s2">
+    <div class="scenefill"></div>
+    <p class="meta">THE BLIND SPOT</p>
+    <p class="head" id="s2head" style="margin-top:28px; max-width:920px">More than seven in ten have never had their eyes&nbsp;checked.</p>
+    <div class="dots" id="dots" style="margin:56px auto 0"></div>
+    <div class="scenefill"></div>
+    <p class="body" id="s2foot" style="max-width:900px">Diabetic retinopathy is painless until it is permanent. There are about <b class="on">15 ophthalmologists per million people</b> in Pakistan.</p>
+  </div>
+
+  <!-- ===== 3. the scan ===== -->
+  <div class="scene" id="s3">
+    <div class="scenefill"></div>
+    <p class="meta">ONE PHOTOGRAPH</p>
+    <div style="display:flex; align-items:center; gap:52px; margin-top:34px">
+      <div class="frame" id="frame">
+        <div class="grid" id="s3grid"></div>
+        <img src="img/retina.webp" alt="A retina photograph">
+        <div class="scanveil" id="veil"></div>
+        <div class="scanline" id="line"></div>
+        <span class="bracket tl"></span><span class="bracket tr"></span>
+        <span class="bracket bl"></span><span class="bracket br"></span>
+      </div>
+      <div id="net"></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:28px; margin-top:44px" id="s3stats">
+      <span class="verdict v-red" id="verdict"><span class="dot"></span>GRADE 3 · REFER</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:40px; margin-top:30px" id="s3meta2">
+      <span class="sub accent" id="clock" style="font-size:58px">0.00s</span>
+      <span class="offline"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0M12 19.5h.01" stroke="#6FE09A" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M3 3l18 18" stroke="#6FE09A" stroke-width="2.4" stroke-linecap="round"/></svg>NO INTERNET</span>
+    </div>
+    <div class="scenefill"></div>
+    <p class="body" id="s3foot">Graded on the device. Nothing leaves the phone.</p>
+  </div>
+
+  <!-- ===== 4. why offline matters ===== -->
+  <div class="scene" id="s4">
+    <div class="scenefill"></div>
+    <p class="meta">WHY IT HAS TO BE OFFLINE</p>
+    <p class="head" id="s4head" style="margin-top:28px; max-width:910px">Load-shedding does not pause a&nbsp;queue.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:54px">
+      <div class="badge" id="b1"><span class="fig">17 MB</span><span class="cap">the whole model, cached once on the phone they already own</span></div>
+      <div class="badge" id="b2"><span class="fig">Rs 0</span><span class="cap">marginal cost per scan — there is no server to call</span></div>
+      <div class="badge" id="b3"><span class="fig">90%</span><span class="cap">conformal coverage: the grade set it returns contains the truth at a stated rate</span></div>
+      <div class="badge" id="b4"><span class="fig">80k</span><span class="cap">pharmacy counters in Pakistan — against about 3,500 ophthalmologists</span></div>
+    </div>
+    <div class="scenefill"></div>
+    <p class="body" id="s4foot" style="font-size:26px">Pharmacy count: national pharmacy-network figures, 40k–80k, to be verified against the DRAP registry.</p>
+  </div>
+
+  <!-- ===== 5. close ===== -->
+  <div class="scene" id="s5">
+    <div class="scenefill"></div>
+    <p class="meta" id="s5meta" style="text-align:center">HEALTHACON 2027</p>
+    <p class="mega accent" id="s5mark" style="text-align:center; font-size:118px; margin-top:24px">Nigahban</p>
+    <p class="ur on" id="s5ur" style="text-align:center; font-size:72px; margin-top:4px">نگہبان</p>
+    <p class="sub" id="s5sub" style="text-align:center; margin-top:18px; color:var(--on-dark-soft); font-size:44px">guardian</p>
+    <p class="body" id="s5cred" style="text-align:center; margin-top:54px; font-size:30px">Built by <b class="on">Dr Uzair Ahmad, R.Ph.</b><br>uzair-portfolio-murex.vercel.app &nbsp;·&nbsp; @dr.uzair.m.ahmad</p>
+    <div class="scenefill"></div>
+  </div>
+
+  <div class="mascot" id="mascot" style="left:48px; height:560px; opacity:0"><img src="mascot/wave.webp" alt=""></div>
+
+  <div class="vignette"></div>
+
+  <div class="footer" id="footer">
+    <span><b>Dr Uzair Ahmad, R.Ph.</b></span>
+    <span>@dr.uzair.m.ahmad</span>
+  </div>
+</div>
+
+<script src="ds.js"></script>
+<script>
+/* ---------- the cut ----------------------------------------------- */
+const BEATS = [[0.00, 4.20], [4.20, 9.10], [9.10, 14.60], [14.60, 18.40], [18.40, 22.00]];
+const TOTAL = 22.00;
+
+/* ---------- one-time build ---------------------------------------- */
+const dots = $('#dots');
+for (let i = 0; i < 100; i++) dots.appendChild(document.createElement('i'));
+const DOTI = [...dots.children];
+/* 71 of the hundred go dark. The order is a fixed permutation — multiply the
+   index by 37 mod 101, which is a bijection on 0..99 — so the field empties
+   in a scatter rather than a block, and empties the same way every render. */
+const DARKORDER = [...Array(100).keys()]
+  .sort((a, b) => ((a * 37) % 101) - ((b * 37) % 101))
+  .slice(0, 71);
+
+/* the network: three columns of nodes, every edge drawn */
+(function buildNet(){
+  const cols = [[0,5],[1,6],[2,5]], W = 300, H = 420, pad = 26;
+  let nodes = [], svg = [`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">`];
+  cols.forEach(([c, n], ci) => {
+    const x = pad + (W - pad*2) * (ci / (cols.length - 1));
+    for (let i = 0; i < n; i++) nodes.push({ x, y: pad + (H - pad*2) * (n === 1 ? .5 : i/(n-1)), c: ci });
+  });
+  for (const a of nodes) for (const b of nodes) if (b.c === a.c + 1)
+    svg.push(`<line class="edge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#7EA2FF" stroke-width="1.4" opacity="0"/>`);
+  for (const n of nodes)
+    svg.push(`<circle class="node" cx="${n.x}" cy="${n.y}" r="9" fill="#3F6DFF" opacity="0"/>`);
+  svg.push('</svg>');
+  $('#net').innerHTML = svg.join('');
+})();
+const EDGES = $$('#net .edge'), NODES = $$('#net .node');
+
+/* ---------- the frame --------------------------------------------- */
+function render(t) {
+  ticks($('#ticks'), t, BEATS);
+  $('#beatno').textContent =
+    String(BEATS.findIndex(([a, b]) => t >= a && t < b) + 1 || 5).padStart(2, '0') + ' / 05';
+
+  const o5last = hold(t, BEATS[4][0] + .55, TOTAL + .4, .35);
+  const chrome = seg(t, .15, .8, E.out) * (1 - seg(t, TOTAL - .6, TOTAL, E.in));
+  $('#topbar').style.opacity = chrome;
+  $('#footer').style.opacity = chrome * (1 - o5last);
+  $('#ticks').style.opacity  = chrome;
+
+  /* ---- 1 ---- */
+  const o1 = hold(t, BEATS[0][0], BEATS[0][1], .32);
+  $('#s1').style.opacity = o1;
+  if (o1 > 0) {
+    rise($('#s1meta'), t, .30, .95);
+    countUp($('#s1num'), t, .55, 2.45, 34500000);
+    rise($('#s1lab'),  t, 1.90, 2.55);
+    $('#s1rule').style.transform = `scaleX(${seg(t, 2.35, 2.85, E.out)})`;
+    $('#s1rule').style.transformOrigin = 'left';
+    words($('#s1kick'), t, 2.70, 3.45);
+    rise($('#s1src'),  t, 3.35, 3.90, 22);
+  }
+
+  /* ---- 2 ---- */
+  const o2 = hold(t, BEATS[1][0], BEATS[1][1], .32);
+  $('#s2').style.opacity = o2;
+  if (o2 > 0) {
+    words($('#s2head'), t, 4.45, 5.45);
+    const grown = seg(t, 5.20, 6.40, E.out);           // dots appear
+    const died  = seg(t, 6.45, 8.05, E.io);            // 71 of them go out
+    DOTI.forEach((d, i) => {
+      const own = i / 100;
+      d.style.opacity = clamp((grown - own * .55) * 3.2, 0, 1);
+      d.style.transform = `scale(${clamp((grown - own * .55) * 3.2, 0, 1)})`;
+      d.style.background = 'var(--blue)';
+    });
+    const kill = Math.round(died * 71);
+    for (let k = 0; k < kill; k++) {
+      const d = DOTI[DARKORDER[k]];
+      d.style.background = 'rgba(232,236,246,.13)';
+    }
+    rise($('#s2foot'), t, 7.70, 8.40, 24);
+  }
+
+  /* ---- 3 ---- */
+  const o3 = hold(t, BEATS[2][0], BEATS[2][1], .32);
+  $('#s3').style.opacity = o3;
+  if (o3 > 0) {
+    pop($('#frame'), t, 9.35, 9.95, .88);
+    $('#s3grid').style.opacity = .3 * seg(t, 9.6, 10.1);
+    scan($('#line'), $('#veil'), t, 9.95, 12.05, 640, 2);
+    EDGES.forEach((e, i) => {
+      const s = 10.10 + (i % 11) * .035;
+      e.style.opacity = seg(t, s, s + .5) * (.22 + .5 * Math.abs(Math.sin((t * 1.7 + i) * 1.1)));
+    });
+    NODES.forEach((n, i) => {
+      const s = 10.00 + i * .045;
+      n.setAttribute('opacity', seg(t, s, s + .4) * (.55 + .45 * Math.abs(Math.sin((t * 2.1 + i * .7)))));
+    });
+    countUp($('#clock'), t, 10.20, 12.10, 0.47, { dp: 2, suffix: 's', group: false });
+    $('#s3meta2').style.opacity = seg(t, 10.20, 10.70, E.out);
+    pop($('#verdict'), t, 12.15, 12.70, .86);
+    $('#s3stats').style.opacity = seg(t, 12.15, 12.55);
+    rise($('#s3foot'), t, 12.80, 13.40, 22);
+  }
+
+  /* ---- 4 ---- */
+  const o4 = hold(t, BEATS[3][0], BEATS[3][1], .32);
+  $('#s4').style.opacity = o4;
+  if (o4 > 0) {
+    words($('#s4head'), t, 14.85, 15.70);
+    ['#b1', '#b2', '#b3', '#b4'].forEach((s, i) => rise($(s), t, 15.45 + i * .16, 16.15 + i * .16, 34));
+    rise($('#s4foot'), t, 17.40, 17.95, 20);
+  }
+
+  /* ---- 5 ---- */
+  const o5 = hold(t, BEATS[4][0], TOTAL + .4, .34);
+  $('#s5').style.opacity = o5;
+  if (o5 > 0) {
+    rise($('#s5meta'), t, 18.65, 19.20, 20);
+    pop($('#s5mark'),  t, 18.80, 19.55, .92);
+    rise($('#s5ur'),   t, 19.25, 19.90, 26);
+    rise($('#s5sub'),  t, 19.60, 20.20, 20);
+    rise($('#s5cred'), t, 19.95, 20.65, 18);
+  }
+
+  /* mascot: only on the close, breathing */
+  const m = $('#mascot');
+  const mu = seg(t, 18.95, 19.75, E.out);
+  m.style.opacity = mu;
+  m.style.transform = `translateY(${(1 - mu) * 70 + float(t, 7, 3.4)}px)`;
+}
+
+window.render = render;
+window.TOTAL = TOTAL;
+render(0);
+</script>
+</body></html>

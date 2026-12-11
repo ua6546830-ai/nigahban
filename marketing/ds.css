@@ -1,0 +1,250 @@
+/* =====================================================================
+   Nigahban social design system  ·  v1
+   Dr Uzair Ahmad, R.Ph.  ·  uzair-portfolio-murex.vercel.app
+
+   One stylesheet behind every reel and carousel so the feed reads as one
+   voice. It is written for two canvases only: 1080x1920 (reel) and
+   1080x1350 (carousel). Nothing here is responsive on purpose — a fixed
+   canvas is what makes a frame renderer deterministic, and determinism is
+   what lets the same markup be a video and a still.
+
+   Everything that moves is driven from JS by writing custom properties or
+   inline transforms. There is not one CSS @keyframes in this file, because
+   a frame renderer seeks to an arbitrary t and CSS animation cannot be
+   asked where it would have been.
+   ===================================================================== */
+
+/* ---- 1. tokens --------------------------------------------------- */
+:root{
+  /* brand, taken from the Rx Decoded / Beyond the Counter carousels */
+  --blue:#3F6DFF;
+  --blue-deep:#2346C9;
+  --blue-light:#7EA2FF;
+  --paper:#F1F1EF;
+  --paper-2:#FFFFFF;
+  --ink:#0A0D15;
+  --ink-2:#10131C;
+  --ink-soft:#5B6275;
+  --on-dark:#E8ECF6;
+  --on-dark-soft:#9AA6C4;
+  --red:#E0413B;
+  --amber:#E89B3C;
+  --green:#16A34A;
+
+  /* the one gradient the brand uses on dark artboards */
+  --deep:radial-gradient(1100px 820px at 86% -10%, #1C2C5A 0%, #121B32 38%, #0A0D15 74%);
+
+  /* type scale — four sizes on a reel, five on a carousel */
+  --t-mega:150px;
+  --t-head:86px;
+  --t-sub:52px;
+  --t-body:40px;
+  --t-meta:28px;
+
+  /* rhythm */
+  --pad:92px;
+  --r-lg:34px;
+  --r-md:22px;
+  --r-sm:14px;
+
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+
+/* ---- 2. canvas ---------------------------------------------------- */
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ background:#000; }
+.stage{
+  position:relative; overflow:hidden;
+  font-family:'Inter', system-ui, sans-serif;
+  color:var(--on-dark);
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.stage.reel{ width:1080px; height:1920px; }
+.stage.card{ width:1080px; height:1350px; }
+.stage.light{ background:var(--paper); color:var(--ink); }
+.stage.dark { background:var(--ink); background-image:var(--deep); }
+
+/* every beat is a full-bleed layer; JS sets its opacity */
+.scene{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  padding:var(--pad);
+  opacity:0;
+  will-change:opacity, transform;
+}
+.scene.pad-wide{ padding:76px; }
+/* a reel carries a topbar and a footer, so its scenes keep clear of both */
+.stage.reel .scene{ padding:184px 92px 178px; }
+.stage.card .scene{ padding:150px 86px 132px; }
+
+/* ---- 3. type ------------------------------------------------------ */
+.mega{ font-family:'Poppins',sans-serif; font-weight:800; font-size:var(--t-mega);
+       line-height:.94; letter-spacing:-6px; }
+.head{ font-family:'Poppins',sans-serif; font-weight:700; font-size:var(--t-head);
+       line-height:1.06; letter-spacing:-2.6px; }
+.sub { font-family:'Poppins',sans-serif; font-weight:600; font-size:var(--t-sub);
+       line-height:1.16; letter-spacing:-1.2px; }
+.body{ font-family:'Inter',sans-serif; font-weight:400; font-size:var(--t-body);
+       line-height:1.42; letter-spacing:-.3px; color:var(--on-dark-soft); }
+.light .body{ color:var(--ink-soft); }
+.meta{ font-family:'Inter',sans-serif; font-weight:600; font-size:var(--t-meta);
+       letter-spacing:3.4px; text-transform:uppercase; color:var(--blue-light); }
+.light .meta{ color:var(--blue-deep); }
+.em  { font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:700;
+       letter-spacing:-1px; }
+.ur  { font-family:'Noto Nastaliq Urdu',serif; direction:rtl; line-height:2.1; }
+.accent{ color:var(--blue); }
+.light .accent{ color:var(--blue-deep); }
+.on   { color:var(--on-dark); }
+.light .on{ color:var(--ink); }
+
+/* ---- 4. furniture: the chip, the rail, the footer ----------------- */
+.chip{
+  display:inline-flex; align-items:center; gap:16px;
+  font-family:'Inter',sans-serif; font-weight:600; font-size:26px;
+  letter-spacing:2.6px; text-transform:uppercase;
+}
+.chip .mark{
+  width:52px; height:52px; border-radius:15px; background:var(--blue);
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.topbar{
+  position:absolute; left:var(--pad); right:var(--pad); top:68px;
+  display:flex; align-items:center; justify-content:space-between;
+  z-index:6;
+}
+.counter{
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:26px;
+  letter-spacing:3px; color:var(--on-dark-soft);
+}
+.light .counter{ color:var(--ink-soft); }
+.footer{
+  position:absolute; left:var(--pad); right:var(--pad); bottom:62px;
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-family:'Inter',sans-serif; font-size:25px; letter-spacing:.2px;
+  color:var(--on-dark-soft); z-index:6;
+}
+.light .footer{ color:var(--ink-soft); }
+.footer b{ color:var(--on-dark); font-weight:600; }
+.light .footer b{ color:var(--ink); }
+
+/* a 4px accent rule, the system's full stop */
+.rule{ height:5px; width:132px; background:var(--blue); border-radius:3px; }
+
+/* ---- 5. elements -------------------------------------------------- */
+
+/* the capture frame: four corner brackets round a square */
+.frame{ position:relative; }
+.frame .bracket{ position:absolute; width:62px; height:62px; border:5px solid var(--blue); }
+.frame .bracket.tl{ left:-5px;  top:-5px;    border-right:none; border-bottom:none; border-radius:10px 0 0 0; }
+.frame .bracket.tr{ right:-5px; top:-5px;    border-left:none;  border-bottom:none; border-radius:0 10px 0 0; }
+.frame .bracket.bl{ left:-5px;  bottom:-5px; border-right:none; border-top:none;    border-radius:0 0 0 10px; }
+.frame .bracket.br{ right:-5px; bottom:-5px; border-left:none;  border-top:none;    border-radius:0 0 10px 0; }
+.frame img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:6px; }
+
+/* the scan line that sweeps the capture frame */
+.scanline{
+  position:absolute; left:0; right:0; height:4px;
+  background:linear-gradient(90deg, transparent, var(--blue-light), transparent);
+  box-shadow:0 0 34px 10px rgba(126,162,255,.44);
+}
+.scanveil{
+  position:absolute; left:0; right:0; top:0;
+  background:linear-gradient(180deg, rgba(63,109,255,.26), rgba(63,109,255,0));
+  pointer-events:none;
+}
+
+/* grid overlay, the look of a machine looking */
+.grid{
+  position:absolute; inset:0; opacity:.3;
+  background-image:
+    linear-gradient(to right, rgba(126,162,255,.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(126,162,255,.5) 1px, transparent 1px);
+  background-size:64px 64px;
+}
+
+/* verdict pill */
+.verdict{
+  display:inline-flex; align-items:center; gap:18px;
+  padding:20px 34px; border-radius:var(--r-md);
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:40px; letter-spacing:-.6px;
+}
+.verdict .dot{ width:22px; height:22px; border-radius:50%; flex:none; }
+.v-red  { background:rgba(224,65,59,.16);  color:#FF8A84; }
+.v-red   .dot{ background:var(--red); }
+.v-amber{ background:rgba(232,155,60,.16); color:#F7C27E; }
+.v-amber .dot{ background:var(--amber); }
+.v-green{ background:rgba(22,163,74,.16);  color:#6FE09A; }
+.v-green .dot{ background:var(--green); }
+
+/* a small stat badge: figure over caption */
+.badge{
+  background:rgba(255,255,255,.05); border:1px solid rgba(126,162,255,.22);
+  border-radius:var(--r-md); padding:26px 30px; display:flex; flex-direction:column; gap:8px;
+}
+.light .badge{ background:#fff; border:1px solid #E2E3E0; }
+.badge .fig{ font-family:'Poppins',sans-serif; font-weight:800; font-size:62px;
+             letter-spacing:-2.4px; color:var(--blue-light); line-height:1; }
+.light .badge .fig{ color:var(--blue-deep); }
+.badge .cap{ font-size:27px; line-height:1.3; color:var(--on-dark-soft); }
+.light .badge .cap{ color:var(--ink-soft); }
+
+/* the offline badge, with a struck-through wifi arc */
+.offline{
+  display:inline-flex; align-items:center; gap:14px;
+  font-family:'Inter',sans-serif; font-weight:600; font-size:28px; letter-spacing:2.6px;
+  color:#6FE09A; text-transform:uppercase;
+}
+
+/* a numbered step chip */
+.step{
+  display:flex; align-items:center; gap:22px;
+}
+.step .n{
+  width:68px; height:68px; border-radius:20px; flex:none;
+  background:var(--blue); color:#fff;
+  font-family:'Poppins',sans-serif; font-weight:700; font-size:34px;
+  display:flex; align-items:center; justify-content:center;
+}
+.step .n.ghost{ background:transparent; border:3px solid rgba(126,162,255,.4); color:var(--blue-light); }
+
+/* the dot field, for "how many of a hundred" */
+.dots{ display:grid; grid-template-columns:repeat(10, 1fr); gap:18px; }
+.dots i{ display:block; width:100%; aspect-ratio:1; border-radius:50%; background:var(--blue); }
+
+/* a tool-call log line, monospaced on purpose */
+.log{
+  font-family:'Inter',sans-serif; font-weight:500; font-size:30px; letter-spacing:-.2px;
+  display:flex; gap:18px; align-items:baseline; color:var(--on-dark-soft);
+}
+.log .k{ color:var(--blue-light); font-weight:600; }
+.log .tick{ color:#6FE09A; }
+
+/* the referral card */
+.refcard{
+  background:#fff; color:var(--ink); border-radius:var(--r-lg);
+  padding:40px 44px; display:flex; flex-direction:column; gap:20px;
+  box-shadow:0 40px 90px rgba(0,0,0,.45);
+}
+.refcard .row{ display:flex; justify-content:space-between; align-items:baseline; gap:24px;
+               border-top:1px solid #E6E7E4; padding-top:18px; }
+.refcard .row:first-of-type{ border-top:none; padding-top:0; }
+.refcard .lab{ font-size:26px; letter-spacing:2.2px; text-transform:uppercase;
+               color:var(--ink-soft); font-weight:600; }
+.refcard .val{ font-family:'Poppins',sans-serif; font-weight:700; font-size:38px;
+               letter-spacing:-1px; text-align:right; }
+
+/* mascot */
+.mascot{ position:absolute; bottom:0; pointer-events:none; }
+.mascot img{ display:block; height:100%; width:auto; }
+
+/* vignette + grain, so a flat gradient reads as a photograph of light */
+.vignette{ position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(130% 92% at 50% 42%, transparent 46%, rgba(0,0,0,.52) 100%); }
+
+/* progress ticks along the top of a reel */
+.ticks{ position:absolute; top:0; left:0; right:0; height:7px; display:flex; gap:5px;
+        padding:0 20px; z-index:7; }
+.ticks i{ flex:1; height:7px; background:rgba(232,236,246,.2); border-radius:4px; overflow:hidden; }
+.ticks i b{ display:block; height:100%; width:0; background:var(--blue-light); border-radius:4px; }

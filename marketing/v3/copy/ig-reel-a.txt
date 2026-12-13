@@ -8,7 +8,7 @@ So I stopped designing for the clinic. Nigahban does diabetic retinopathy screen
 
 Then it does the part nobody builds. It names the nearest charitable eye unit. It quotes the cost before anyone travels. It reads the plan out in Urdu. It calls on day 10, whether or not they went.
 
-It isn't a medical device and it hasn't been validated in a clinic, and it says that on screen every single time. On 7,026 held-out eyes it gets 0.903 AUC for referable retinopathy and 0.959 for sight-threatening disease, and its prediction sets cover the truth 89.5% of the time against a 90% target.
+It isn't a medical device and it hasn't been validated in a clinic, and it says that on screen every single time. On 7,026 held-out eyes it gets 0.911 AUC for referable retinopathy and 0.961 for sight-threatening disease, and its prediction sets cover the truth 89.5% of the time against a 90% target.
 
 Built solo for HealthaCon 2027. I'm looking for co-founders who've actually stood behind a pharmacy counter.
 

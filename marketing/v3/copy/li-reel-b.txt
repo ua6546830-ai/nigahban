@@ -12,7 +12,7 @@ So I built the part after the number.
 
 Nigahban grades a retina photo offline on a pharmacist's phone, then names the nearest charitable eye unit, quotes the cost before the patient travels, reads the plan out in Urdu, and calls on day 10.
 
-Honest numbers, on 7,026 held-out eyes: 0.903 AUC for referable retinopathy, 0.959 for sight-threatening disease, prediction sets covering 89.5% against a 90% target. It clears about half the queue without a specialist. No clinical validation. Not a medical device. It says so on screen, every time.
+Honest numbers, on 7,026 held-out eyes: 0.911 AUC for referable retinopathy, 0.961 for sight-threatening disease, prediction sets covering 89.5% against a 90% target. It clears 56% of the queue without a specialist. No clinical validation. Not a medical device. It says so on screen, every time.
 
 We did not solve blindness in 2016. We stopped at the number.
 

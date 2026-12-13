@@ -12,17 +12,17 @@
   "size_mb": 17.11,
   "sha256_12": "e0a8cfd87bc4",
   "val_macro_auc": 0.8727611993138638,
-  "qhat": 0.9279762506484985,
-  "empirical_coverage": 0.8946459412780656,
-  "test_macro_auc": 0.8713087263357389,
+  "qhat": 0.9121585488319397,
+  "empirical_coverage": 0.886873920552677,
+  "test_macro_auc": 0.8778651592482378,
   "per_class_auc": {
-    "Normal": 0.7932836650728345,
-    "Diabetic retinopathy": 0.7664746106890773,
-    "Glaucoma": 0.9346845770192966,
-    "Cataract": 0.9785195936139331,
-    "AMD": 0.9439376876876877,
-    "Hypertensive retinopathy": 0.769887706855792,
-    "Pathological myopia": 0.9982062780269059,
-    "Other abnormality": 0.7854756917203841
+    "Normal": 0.8021644462209345,
+    "Diabetic retinopathy": 0.7819532623011649,
+    "Glaucoma": 0.9418391573848336,
+    "Cataract": 0.9852471612737983,
+    "AMD": 0.9367304804804805,
+    "Hypertensive retinopathy": 0.777452718676123,
+    "Pathological myopia": 0.9981228490979247,
+    "Other abnormality": 0.7994111985506426
   }
 }

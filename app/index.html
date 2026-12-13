@@ -105,7 +105,10 @@ if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
             </div>
           </div>
           <div id="laybody" class="laybody"></div>
-          <div class="row"><button class="btn ghost" id="layspeak" type="button" hidden>Read it to the patient</button></div>
+          <div class="row">
+            <button class="btn" id="handover" type="button">Hand the phone over &rarr;</button>
+            <button class="btn ghost" id="layspeak" type="button" hidden>Read it to the patient</button>
+          </div>
         </section>
 
         <div class="row spaced">
@@ -249,6 +252,26 @@ if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
     <p class="mark">Nigahban &mdash; <span lang="ur">&#1606;&#1711;&#1729;&#1576;&#1575;&#1606;</span> &mdash; guardian.</p>
   </footer>
 </div>
+
+<!-- The patient's screen. Not a modal over the tool: the tool is gone. Big
+     type, their language, the three things they have to leave with, and one
+     way back that only the pharmacist would think to press. -->
+<div id="patient" hidden role="dialog" aria-modal="true" aria-label="For the patient">
+  <div class="psheet">
+    <div class="phead">
+      <div class="langsw" role="group" aria-label="Language">
+        <button class="lb pl active" type="button" data-plang="en" aria-pressed="true">English</button>
+        <button class="lb pl" type="button" data-plang="ur" aria-pressed="false" lang="ur">&#1575;&#1585;&#1583;&#1608;</button>
+      </div>
+      <button class="pclose" id="pclose" type="button" aria-label="Give the phone back to the pharmacist">Done</button>
+    </div>
+    <div id="pbody" class="pbody"></div>
+    <div class="pfoot">
+      <button class="btn" id="pspeak" type="button" hidden>&#9654;&nbsp; Listen</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* Three small bits of behaviour that belong to the page, not to the model. */
 (function(){

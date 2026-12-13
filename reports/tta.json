@@ -1,0 +1,107 @@
+{
+  "alpha": 0.1,
+  "note": "views are flips only; a fundus has no canonical orientation",
+  "diabetic_retinopathy": {
+    "1 view": {
+      "qwk": 0.7326895381454026,
+      "accuracy": 0.7331340734415029,
+      "referable_auc": 0.9030251122086195,
+      "sight_threatening_auc": 0.9594743724353509,
+      "qhat": 0.7725615501403809,
+      "coverage": 0.894534585824082,
+      "mean_set_size": 1.5587816680899516,
+      "auto_cleared": 0.49345288926843156,
+      "accuracy_on_auto_cleared": 0.8728006922411307,
+      "forward_passes": 1,
+      "seconds_per_eye_cpu": 0.0119
+    },
+    "2 views": {
+      "qwk": 0.7380737994038481,
+      "accuracy": 0.7327070879590094,
+      "referable_auc": 0.9073747204839048,
+      "sight_threatening_auc": 0.9596154325396509,
+      "qhat": 0.7652485370635986,
+      "coverage": 0.8928266438941076,
+      "mean_set_size": 1.5062624537432394,
+      "auto_cleared": 0.5367207514944492,
+      "accuracy_on_auto_cleared": 0.8721824449748078,
+      "forward_passes": 2,
+      "seconds_per_eye_cpu": 0.0238
+    },
+    "4 views": {
+      "qwk": 0.7405724716121629,
+      "accuracy": 0.7351266723598064,
+      "referable_auc": 0.9105141809172954,
+      "sight_threatening_auc": 0.960558654437069,
+      "qhat": 0.7629526853561401,
+      "coverage": 0.8926843153999431,
+      "mean_set_size": 1.4830629091944207,
+      "auto_cleared": 0.5549387987475093,
+      "accuracy_on_auto_cleared": 0.8733008463708644,
+      "forward_passes": 4,
+      "seconds_per_eye_cpu": 0.0476
+    }
+  },
+  "ocular_disease": {
+    "1 view": {
+      "macro_auc": 0.8713087263357389,
+      "per_class_auc": {
+        "Normal": 0.7932836650728345,
+        "Diabetic retinopathy": 0.7664746106890773,
+        "Glaucoma": 0.9346845770192966,
+        "Cataract": 0.9785195936139331,
+        "AMD": 0.9439376876876877,
+        "Hypertensive retinopathy": 0.769887706855792,
+        "Pathological myopia": 0.9982062780269059,
+        "Other abnormality": 0.7854756917203841
+      },
+      "accuracy": 0.5207253886010362,
+      "qhat": 0.9279762506484985,
+      "coverage": 0.8946459412780656,
+      "auto_cleared": 0.21070811744386875,
+      "accuracy_on_auto_cleared": 0.7950819672131147,
+      "forward_passes": 1,
+      "seconds_per_eye_cpu": 0.0125
+    },
+    "2 views": {
+      "macro_auc": 0.8746438659759999,
+      "per_class_auc": {
+        "Normal": 0.7969381591087362,
+        "Diabetic retinopathy": 0.7741527721710482,
+        "Glaucoma": 0.9381742275762066,
+        "Cataract": 0.9846495347050286,
+        "AMD": 0.9394331831831833,
+        "Hypertensive retinopathy": 0.7678486997635935,
+        "Pathological myopia": 0.9980394201689436,
+        "Other abnormality": 0.7979149311312591
+      },
+      "accuracy": 0.5414507772020726,
+      "qhat": 0.922492265701294,
+      "coverage": 0.8920552677029361,
+      "auto_cleared": 0.20293609671848015,
+      "accuracy_on_auto_cleared": 0.8127659574468085,
+      "forward_passes": 2,
+      "seconds_per_eye_cpu": 0.0249
+    },
+    "4 views": {
+      "macro_auc": 0.8778651592482378,
+      "per_class_auc": {
+        "Normal": 0.8021644462209345,
+        "Diabetic retinopathy": 0.7819532623011649,
+        "Glaucoma": 0.9418391573848336,
+        "Cataract": 0.9852471612737983,
+        "AMD": 0.9367304804804805,
+        "Hypertensive retinopathy": 0.777452718676123,
+        "Pathological myopia": 0.9981228490979247,
+        "Other abnormality": 0.7994111985506426
+      },
+      "accuracy": 0.5518134715025906,
+      "qhat": 0.9121585488319397,
+      "coverage": 0.886873920552677,
+      "auto_cleared": 0.2081174438687392,
+      "accuracy_on_auto_cleared": 0.8174273858921162,
+      "forward_passes": 4,
+      "seconds_per_eye_cpu": 0.0498
+    }
+  }
+}

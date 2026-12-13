@@ -1,9 +1,14 @@
 {
   "alpha": 0.1,
   "coverage_target": 0.9,
+  "tta": {
+    "views": 4,
+    "kind": "identity, hflip, vflip, hvflip",
+    "why": "a fundus has no canonical orientation; see reports/tta.json"
+  },
   "diabetic_retinopathy": {
-    "qwk": 0.7326895381454026,
-    "accuracy": 0.7331340734415029,
+    "qwk": 0.7405724716121629,
+    "accuracy": 0.7351266723598064,
     "thresholds": [
       0.9072,
       1.6836,
@@ -12,78 +17,79 @@
     ],
     "confusion": [
       [
-        4633,
-        451,
-        54,
-        20,
+        4652,
+        445,
+        45,
+        16,
         4
       ],
       [
-        368,
-        98,
-        22,
-        1,
+        370,
+        99,
+        18,
+        2,
         0
       ],
       [
-        309,
-        254,
-        230,
-        232,
-        33
+        293,
+        277,
+        221,
+        242,
+        25
       ],
       [
         11,
-        12,
-        18,
-        94,
-        40
+        10,
+        20,
+        98,
+        36
       ],
       [
-        5,
-        8,
-        8,
+        6,
+        7,
+        9,
         25,
-        96
+        95
       ]
     ],
     "referable": {
-      "auc": 0.9030251122086195,
-      "sensitivity_at_90spec": 0.744,
+      "auc": 0.9105141809172954,
+      "sensitivity_at_90spec": 0.7585454545454545,
       "specificity_at_90spec": 0.9000176959830118,
-      "operating_point": 0.324226438999176,
+      "operating_point": 0.316974937915802,
       "prevalence": 0.19570167947623116
     },
     "sight_threatening": {
-      "auc": 0.9594743724353509,
+      "auc": 0.960558654437069,
       "prevalence": 0.04511813265015656
     },
     "n": 7026,
     "conformal": {
-      "qhat": 0.7725615501403809,
-      "empirical_coverage": 0.894534585824082,
-      "mean_set_size": 1.5587816680899516,
+      "qhat": 0.7629526853561401,
+      "empirical_coverage": 0.8926843153999431,
+      "mean_set_size": 1.4830629091944207,
       "set_size_histogram": [
         0,
-        3467,
-        3192,
-        367,
+        3899,
+        2860,
+        267,
         0,
         0
       ],
-      "auto_cleared_fraction": 0.49345288926843156,
-      "accuracy_on_auto_cleared": 0.8728006922411307,
-      "accuracy_if_no_deferral": 0.7944776544264162,
-      "deferred_fraction": 0.5065471107315684,
+      "auto_cleared_fraction": 0.5549387987475093,
+      "accuracy_on_auto_cleared": 0.8733008463708644,
+      "accuracy_if_no_deferral": 0.8013094221463137,
+      "deferred_fraction": 0.4450612012524907,
       "n": 7026
     },
     "workload_per_1000": {
       "screens": 1000,
-      "sent_to_ophthalmologist": 507,
-      "resolved_without_a_specialist": 493,
-      "specialist_load_reduction_pct": 49.3
+      "sent_to_ophthalmologist": 445,
+      "resolved_without_a_specialist": 555,
+      "specialist_load_reduction_pct": 55.5
     },
-    "backbone": "mobilenetv3_large_100"
+    "backbone": "mobilenetv3_large_100",
+    "tta_views": 4
   },
   "ocular_disease": {
     "classes": [
@@ -96,19 +102,19 @@
       "Pathological myopia",
       "Other abnormality"
     ],
-    "macro_auc": 0.8713087263357389,
+    "macro_auc": 0.8778651592482378,
     "per_class_auc": {
-      "Normal": 0.7932836650728345,
-      "Diabetic retinopathy": 0.7664746106890773,
-      "Glaucoma": 0.9346845770192966,
-      "Cataract": 0.9785195936139331,
-      "AMD": 0.9439376876876877,
-      "Hypertensive retinopathy": 0.769887706855792,
-      "Pathological myopia": 0.9982062780269059,
-      "Other abnormality": 0.7854756917203841
+      "Normal": 0.8021644462209345,
+      "Diabetic retinopathy": 0.7819532623011649,
+      "Glaucoma": 0.9418391573848336,
+      "Cataract": 0.9852471612737983,
+      "AMD": 0.9367304804804805,
+      "Hypertensive retinopathy": 0.777452718676123,
+      "Pathological myopia": 0.9981228490979247,
+      "Other abnormality": 0.7994111985506426
     },
-    "macro_f1": 0.5301798563083583,
-    "accuracy": 0.5207253886010362,
+    "macro_f1": 0.5505303710877744,
+    "accuracy": 0.5518134715025906,
     "test_distribution": [
       529,
       279,
@@ -121,32 +127,33 @@
     ],
     "n": 1158,
     "split": "patient-level (no eye of a patient spans splits)",
+    "tta_views": 4,
     "conformal": {
-      "qhat": 0.9279762506484985,
-      "empirical_coverage": 0.8946459412780656,
-      "mean_set_size": 2.841105354058722,
+      "qhat": 0.9121585488319397,
+      "empirical_coverage": 0.886873920552677,
+      "mean_set_size": 2.6899827288428324,
       "set_size_histogram": [
         0,
-        244,
-        210,
-        306,
-        296,
-        88,
-        14,
+        241,
+        259,
+        342,
+        255,
+        56,
+        5,
         0,
         0
       ],
-      "auto_cleared_fraction": 0.21070811744386875,
-      "accuracy_on_auto_cleared": 0.7950819672131147,
-      "accuracy_if_no_deferral": 0.5207253886010362,
-      "deferred_fraction": 0.7892918825561313,
+      "auto_cleared_fraction": 0.2081174438687392,
+      "accuracy_on_auto_cleared": 0.8174273858921162,
+      "accuracy_if_no_deferral": 0.5518134715025906,
+      "deferred_fraction": 0.7918825561312608,
       "n": 1158
     },
     "workload_per_1000": {
       "screens": 1000,
-      "sent_to_ophthalmologist": 789,
-      "resolved_without_a_specialist": 211,
-      "specialist_load_reduction_pct": 21.1
+      "sent_to_ophthalmologist": 792,
+      "resolved_without_a_specialist": 208,
+      "specialist_load_reduction_pct": 20.8
     }
   },
   "artifacts": {

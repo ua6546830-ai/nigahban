@@ -37,6 +37,7 @@ let SAMPLES = null, SAMPLE = null;   // the demo eyes and which one is loaded
 let screening = null, currentPlan = null;
 
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -64,15 +65,50 @@ function cropRetina(img) {
   b.getContext("2d").drawImage(a, 0, 0, 224, 224);
   return b;
 }
-function toTensor(canvas) {
+/* flip: 0 none, 1 horizontal, 2 vertical, 3 both.
+
+   The eye is read four times — as photographed, and flipped each way — and
+   the four sets of probabilities are averaged. A fundus photograph has no
+   canonical orientation (the training transform flips and rotates freely),
+   so these are four honest readings of the same eye.
+
+   This is not a flourish. On the held-out set it moves the share of patients
+   the system resolves without a specialist from 49.3% to 55.5% at the same
+   accuracy on those cleared, and the referable AUC from 0.903 to 0.911
+   (src/tta.py has the experiment). It also has to be done here: the
+   conformal threshold shipped in model_meta.json was calibrated on the
+   average of four views, and the 90% guarantee only holds for a system that
+   reads four. */
+function toTensor(canvas, flip) {
   const d = canvas.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, 224, 224).data;
-  const N = 224 * 224, t = new Float32Array(3 * N);
-  for (let i = 0; i < N; i++) {
-    t[i] = (d[i * 4] / 255 - MEAN[0]) / STD[0];
-    t[N + i] = (d[i * 4 + 1] / 255 - MEAN[1]) / STD[1];
-    t[2 * N + i] = (d[i * 4 + 2] / 255 - MEAN[2]) / STD[2];
+  const W = 224, N = W * W, t = new Float32Array(3 * N);
+  for (let y = 0; y < W; y++) {
+    const sy = (flip & 2) ? W - 1 - y : y;
+    for (let x = 0; x < W; x++) {
+      const sx = (flip & 1) ? W - 1 - x : x;
+      const o = (y * W + x), s = (sy * W + sx) * 4;
+      t[o] = (d[s] / 255 - MEAN[0]) / STD[0];
+      t[N + o] = (d[s + 1] / 255 - MEAN[1]) / STD[1];
+      t[2 * N + o] = (d[s + 2] / 255 - MEAN[2]) / STD[2];
+    }
   }
   return new ort.Tensor("float32", t, [1, 3, 224, 224]);
+}
+const VIEWS = [0, 1, 2, 3];
+
+/* Average the softmax over the four views. The class activation map is taken
+   from the unflipped pass only — a mean of four maps in four orientations
+   would be a blur, and the pharmacist is looking at where the model looked
+   in the photograph in front of them. */
+async function readEye(session, canvas) {
+  let sum = null, cam = null;
+  for (const v of VIEWS) {
+    const r = await session.run({ image: toTensor(canvas, v) });
+    const p = softmax(Array.from(r.logits.data));
+    if (v === 0 && r.cam) cam = r.cam.data;
+    sum = sum ? sum.map((s, i) => s + p[i]) : p;
+  }
+  return { probs: sum.map(s => s / VIEWS.length), cam };
 }
 function quality(canvas) {
   const d = canvas.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, 224, 224).data;
@@ -104,6 +140,7 @@ function quality(canvas) {
   if (brightness > 235) reasons.push("the image is over-exposed");
   return { coverage, brightness, focus, gradable: !reasons.length, reasons };
 }
+const ocProbsPresent = r => !!(r && r.ocProbs);
 const softmax = lg => { const m = Math.max(...lg), e = lg.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); };
 const conformalSet = (probs, qhat) => probs.map((p, i) => [i, p]).filter(([, p]) => p >= 1 - qhat).map(([i]) => i);
 
@@ -190,7 +227,8 @@ function showScreening(r) {
     <tr><td>Focus (Laplacian variance)</td><td>${r.quality.focus.toFixed(0)}</td></tr>
     <tr><td>Retina coverage of frame</td><td>${(r.quality.coverage * 100).toFixed(0)}%</td></tr>
     <tr><td>Mean brightness</td><td>${r.quality.brightness.toFixed(0)}</td></tr>
-    <tr><td>Both models, this device</td><td>${r.ms} ms</td></tr>`;
+    <tr><td>Both models, four views each, this device</td><td>${r.ms} ms</td></tr>
+    <tr><td>Forward passes</td><td>${VIEWS.length * (ocProbsPresent(r) ? 2 : 1)}</td></tr>`;
   $("#truth").innerHTML = truthGrade === null ? ""
     : `Ground truth for this sample, from the held-out test set: <b>grade ${truthGrade} — ${esc(DR_GRADES[truthGrade].n)}</b>.`
       + (SAMPLE && SAMPLE.note ? `<br><span class="muted small">Why this eye is here: ${esc(SAMPLE.note)}</span>` : "");
@@ -741,15 +779,83 @@ function copyFrom(srcSel, btnSel, label) {
 }
 copyFrom("#scriptbox", "#copyscript");
 copyFrom("#letterbox", "#copyletter");
-document.querySelectorAll(".lb").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll("#lay .lb").forEach(b => b.addEventListener("click", () => {
   layLang = b.dataset.lang;
-  document.querySelectorAll(".lb").forEach(x => {
+  document.querySelectorAll("#lay .lb").forEach(x => {
     const on = x === b;
     x.classList.toggle("active", on);
     x.setAttribute("aria-pressed", on ? "true" : "false");
   });
   if (screening) renderLay(screening);
 }));
+/* ------------------------------------------------- the patient's screen
+
+   The panel above is for the pharmacist: it sits inside a tool, surrounded by
+   confidence sets and capture metrics. The moment the phone crosses the
+   counter none of that should be on it. This is the same words, at the size
+   somebody reads at arm's length with an eye problem, in their language,
+   with the tool put away — and it closes with a button a patient would not
+   press by accident.                                                        */
+let patientLang = "en";
+
+function renderPatient() {
+  if (!screening) return;
+  const L = patientLang, rtl = L === "ur";
+  const lines = layLines(screening, L), labels = LAY_LABELS[L];
+  const b = $("#pbody");
+  b.lang = L; b.dir = rtl ? "rtl" : "ltr";
+  b.classList.toggle("ur", rtl);
+  b.innerHTML = lines.map((t, i) => {
+    const li = i < labels.length ? i : labels.length - 1;
+    const lab = (lines.length > labels.length && i === 2) ? "" : esc(labels[li]);
+    return `<div class="pq">${lab ? `<p class="pk">${lab}</p>` : ""}<p class="pa">${esc(t)}</p></div>`;
+  }).join("") + `<p class="pfootnote">${esc(LAY_FOOT[L])}</p>`;
+  $$("#patient .pl").forEach(x => {
+    const on = x.dataset.plang === L;
+    x.classList.toggle("active", on);
+    x.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $("#pspeak").hidden = !tts;
+  $("#pspeak").innerHTML = rtl ? "&#9654;&nbsp; سنیں" : "&#9654;&nbsp; Listen";
+  $("#pclose").textContent = rtl ? "واپس" : "Done";
+}
+
+function openPatient() {
+  if (!screening) return;
+  patientLang = layLang;
+  renderPatient();
+  const p = $("#patient");
+  p.hidden = false;
+  document.body.classList.add("handed");
+  /* The tool is not merely covered: it is taken out of the tab order and out
+     of the screen reader, so nothing behind this screen can be reached by a
+     patient prodding at the phone. */
+  document.querySelector(".shell").inert = true;
+  if (p.requestFullscreen) p.requestFullscreen().catch(() => {});
+  $("#pclose").focus();
+}
+function closePatient() {
+  $("#patient").hidden = true;
+  document.body.classList.remove("handed");
+  document.querySelector(".shell").inert = false;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  $("#handover").focus();
+}
+$("#handover").addEventListener("click", openPatient);
+$("#pclose").addEventListener("click", closePatient);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#patient").hidden) closePatient(); });
+$$("#patient .pl").forEach(b => b.addEventListener("click", () => {
+  patientLang = b.dataset.plang; renderPatient();
+}));
+$("#pspeak").addEventListener("click", async () => {
+  if (!tts || !screening) return;
+  const b = $("#pspeak"), was = b.innerHTML;
+  b.disabled = true; b.textContent = patientLang === "ur" ? "…پڑھا جا رہا ہے" : "Reading…";
+  try { await tts.speak(layLines(screening, patientLang).join(" ") + " " + LAY_FOOT[patientLang], { language: patientLang }); }
+  catch (e) {}
+  b.disabled = false; b.innerHTML = was;
+});
+
 $("#layspeak").addEventListener("click", async () => {
   if (!tts || !screening) return;
   const b = $("#layspeak"), was = b.textContent;
@@ -814,22 +920,21 @@ $("#run").addEventListener("click", async () => {
   $("#run").disabled = true; $("#run").textContent = "Screening…";
   $("#run").setAttribute("aria-busy", "true");
   try {
-    const q = quality(lastCanvas), tensor = toTensor(lastCanvas), t0 = performance.now();
-    const dr = await drSession.run({ image: tensor });
+    const q = quality(lastCanvas), t0 = performance.now();
+    const dr = await readEye(drSession, lastCanvas);
     let ocProbs = null, ocSet = null, ocTop = null;
     if (ocSession) {
-      const oc = await ocSession.run({ image: toTensor(lastCanvas) });
-      ocProbs = softmax(Array.from(oc.logits.data));
+      ocProbs = (await readEye(ocSession, lastCanvas)).probs;
       ocSet = conformalSet(ocProbs, OCMETA.qhat != null ? OCMETA.qhat : 0.9);
       const order = ocProbs.map((p, i) => [i, p]).sort((a, b) => b[1] - a[1]);
       ocTop = order.slice(0, 3).map(([i, p]) => ({ condition: (OCMETA.classes || [])[i], probability: +p.toFixed(3) }));
     }
     const ms = Math.round(performance.now() - t0);
-    const drProbs = softmax(Array.from(dr.logits.data));
+    const drProbs = dr.probs;
     const ev = drProbs.reduce((s, p, i) => s + p * i, 0);
     let grade = 0; for (const t of (META.thresholds || [0.5, 1.5, 2.5, 3.5])) if (ev > t) grade++;
     const drSet = conformalSet(drProbs, META.qhat != null ? META.qhat : 0.9);
-    const cam = dr.cam.data, S = 7;
+    const cam = dr.cam, S = 7;
     lastCam = new Float32Array(S * S);
     for (let k = 2; k < 5; k++) for (let i = 0; i < S * S; i++) lastCam[i] += cam[k * S * S + i];
     screening = { drProbs, drSet, grade, worstGrade: drSet.length ? Math.max(grade, ...drSet) : grade,

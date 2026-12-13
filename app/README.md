@@ -47,6 +47,16 @@ node src/offlinetest.js
 It loads the page, waits for the copy to finish, turns the network off **at the
 browser** so the server cannot answer by accident, reloads, and screens an eye.
 
+## The three screens
+
+The tool has three stages — screen, plan, follow up — and a fourth screen that is not
+part of the tool at all. **Hand the phone over** replaces the whole interface with the
+patient's own screen: the same plain-words reading at 31 px, in their language, with
+the tool put inert behind it so nothing can be reached by prodding, and one button back
+that a patient would not press by accident. The pharmacist's panel is for a
+professional reading a confidence set; this is for somebody holding a phone at arm's
+length with an eye problem, once.
+
 ## Design tokens
 
 `app.css` opens with a `:root` / `.dark` pair using the shadcn names

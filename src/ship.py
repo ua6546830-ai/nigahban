@@ -191,9 +191,13 @@ def verify(shipped):
 
     sess = ort.InferenceSession(os.path.join(APP, "dr-model.wasm"),
                                 providers=["CPUExecutionProvider"])
-    logits = sess.run(None, {"image": batch})[0]
-    e = np.exp(logits - logits.max(1, keepdims=True))
-    probs = e / e.sum(1, keepdims=True)
+    # four views, as the browser reads them
+    probs = np.zeros((len(idx), 5), np.float32)
+    for v in (batch, batch[:, :, :, ::-1], batch[:, :, ::-1, :], batch[:, :, ::-1, ::-1]):
+        logits = sess.run(None, {"image": np.ascontiguousarray(v)})[0]
+        e = np.exp(logits - logits.max(1, keepdims=True))
+        probs += e / e.sum(1, keepdims=True)
+    probs /= 4
     pred = probs.argmax(1)
     truth = np.array([y[i] for i in idx])
 

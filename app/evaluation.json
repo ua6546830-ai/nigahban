@@ -4,36 +4,36 @@
   "coverage_target": 0.9,
   "dr": {
     "n_test": 7026,
-    "qwk": 0.7326895381454026,
-    "referable_auc": 0.9030251122086195,
-    "sight_threatening_auc": 0.9594743724353509,
+    "qwk": 0.7405724716121629,
+    "referable_auc": 0.9105141809172954,
+    "sight_threatening_auc": 0.960558654437069,
     "referable_sensitivity": null,
     "referable_specificity": null,
-    "empirical_coverage": 0.894534585824082,
-    "mean_set_size": 1.5587816680899516,
-    "auto_cleared_fraction": 0.49345288926843156,
-    "accuracy_on_auto_cleared": 0.8728006922411307,
+    "empirical_coverage": 0.8926843153999431,
+    "mean_set_size": 1.4830629091944207,
+    "auto_cleared_fraction": 0.5549387987475093,
+    "accuracy_on_auto_cleared": 0.8733008463708644,
     "workload": {
       "screens": 1000,
-      "sent_to_ophthalmologist": 507,
-      "resolved_without_a_specialist": 493,
-      "specialist_load_reduction_pct": 49.3
+      "sent_to_ophthalmologist": 445,
+      "resolved_without_a_specialist": 555,
+      "specialist_load_reduction_pct": 55.5
     }
   },
   "ocular": {
     "n_test": 1158,
-    "macro_auc": 0.8713087263357389,
-    "macro_f1": 0.5301798563083583,
+    "macro_auc": 0.8778651592482378,
+    "macro_f1": 0.5505303710877744,
     "per_class_auc": {
-      "Normal": 0.7932836650728345,
-      "Diabetic retinopathy": 0.7664746106890773,
-      "Glaucoma": 0.9346845770192966,
-      "Cataract": 0.9785195936139331,
-      "AMD": 0.9439376876876877,
-      "Hypertensive retinopathy": 0.769887706855792,
-      "Pathological myopia": 0.9982062780269059,
-      "Other abnormality": 0.7854756917203841
+      "Normal": 0.8021644462209345,
+      "Diabetic retinopathy": 0.7819532623011649,
+      "Glaucoma": 0.9418391573848336,
+      "Cataract": 0.9852471612737983,
+      "AMD": 0.9367304804804805,
+      "Hypertensive retinopathy": 0.777452718676123,
+      "Pathological myopia": 0.9981228490979247,
+      "Other abnormality": 0.7994111985506426
     },
-    "empirical_coverage": 0.8946459412780656
+    "empirical_coverage": 0.886873920552677
   }
 }

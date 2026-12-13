@@ -95,6 +95,7 @@ reports/                training history and evaluation.json
 | Loss | ordinal-smoothed CE (neighbours penalised less) | class-weighted CE, label smoothing 0.05 |
 | Sampling | rebalanced at 1/√frequency (raw set is 73% grade 0) | class weights at `(N/8c)^0.5` |
 | Decoding | `E[grade] = Σ i·pᵢ`, cut points fitted on val for QWK | argmax, macro AUC / macro F1 |
+| Reading | four views averaged — as photographed, hflip, vflip, both | the same |
 | Export | single-file ONNX, ~17 MB, 7×7 CAM second output | the same |
 
 Headline metrics are written to `reports/evaluation.json` by `src/finalize.py`, on the
@@ -113,6 +114,14 @@ calibration.
 - **Ungradable images are refused.** Confidently grading an unreadable photo is the main
   real-world failure of deployed retinal AI. The browser scores brightness, Laplacian
   focus and retinal coverage before it will grade anything.
+- **Four views of every eye.** A fundus photograph has no canonical orientation, so
+  the same graph is run over the image and its three flips and the probabilities are
+  averaged. `src/tta.py` is the experiment that justified the cost: it is the only
+  honest accuracy lever left on four CPU cores — both backbones had converged by epoch
+  7 — and it moves the share of patients resolved without a specialist by six points at
+  the same accuracy on those cleared. The browser does the same four passes, because a
+  conformal threshold calibrated on an average of four views is only valid for a system
+  that reads four.
 - **Identical preprocessing in Python and JavaScript.** `app/app.js` reimplements
   `src/preprocess.py` step for step, so the browser sees exactly what training saw.
 - **A small model on purpose.** MobileNetV3 is not the most accurate backbone available;

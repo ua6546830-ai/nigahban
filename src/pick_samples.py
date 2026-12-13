@@ -81,9 +81,14 @@ def main():
             c, br, f, bad = quality(a)
             Q[s + k] = (c, br, f); BAD[s + k] = bad
         t = torch.stack([eval_tf(torch.from_numpy(a).permute(2, 0, 1)) for a in imgs]).numpy()
-        lg = sess.run(None, {"image": t})[0]
-        e = np.exp(lg - lg.max(1, keepdims=True))
-        P[s:s + B] = e / e.sum(1, keepdims=True)
+        # the same four views the app reads, so a demo eye behaves on the
+        # counter exactly as it behaved when it was picked
+        acc = np.zeros((len(chunk), 5), np.float32)
+        for v in (t, t[:, :, :, ::-1], t[:, :, ::-1, :], t[:, :, ::-1, ::-1]):
+            lg = sess.run(None, {"image": np.ascontiguousarray(v)})[0]
+            e = np.exp(lg - lg.max(1, keepdims=True))
+            acc += e / e.sum(1, keepdims=True)
+        P[s:s + B] = acc / 4
         if s % (B * 20) == 0:
             print(f"  {s}/{n}", flush=True)
 

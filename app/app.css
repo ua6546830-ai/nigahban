@@ -323,6 +323,7 @@ header{
 .laybody .foot{margin:16px 0 0;padding-top:13px;border-top:1px solid hsl(var(--primary)/.2);
   font-size:13.5px;color:var(--mute)}
 .laybody.ur{direction:rtl;text-align:right}
+.laybody.ur .k{font-family:'Noto Nastaliq Urdu',var(--sans);letter-spacing:0;text-transform:none;font-size:13px;line-height:2}
 .laybody.ur .a{font-family:'Noto Nastaliq Urdu',var(--sans);font-size:19px;line-height:2.5}
 .laybody.ur .foot{font-family:'Noto Nastaliq Urdu',var(--sans);font-size:15px;line-height:2.3}
 
@@ -446,3 +447,30 @@ pre{margin:0;white-space:pre-wrap;font:400 14px/1.7 var(--sans);color:var(--fg);
 .colophon .who b{color:var(--fg)}
 .colophon a{color:var(--blue)}
 .colophon .mark{margin:0;font:500 12px/1.6 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+
+/* ── the patient's screen ───────────────────────────────────────────────
+   Everything here is sized for someone holding the phone at arm's length
+   with an eye problem, reading in a second language, once. */
+body.handed{overflow:hidden}
+#patient{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;
+  padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right))
+          max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#patient[hidden]{display:none}
+.psheet{width:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column;flex:1;min-height:0}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0 16px}
+.pclose{min-height:var(--tap);cursor:pointer;font:600 14px/1 var(--sans);
+  background:var(--surface);color:var(--mute);border:1px solid var(--line-2);border-radius:999px;padding:0 20px}
+.pclose:hover{border-color:var(--blue);color:var(--blue)}
+.pbody{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.pq+.pq{margin-top:26px}
+.pk{margin:0 0 6px;font:500 12px/1.3 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}
+.pa{margin:0;font-family:var(--disp);font-weight:500;font-size:clamp(23px,5.6vw,31px);
+  line-height:1.4;letter-spacing:-.02em;color:var(--fg);text-wrap:pretty}
+.pfootnote{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line);
+  font-size:15px;line-height:1.6;color:var(--mute)}
+.pbody.ur{direction:rtl;text-align:right}
+.pbody.ur .pk{font-family:'Noto Nastaliq Urdu',var(--sans);letter-spacing:0;text-transform:none;font-size:14px;line-height:2}
+.pbody.ur .pa{font-family:'Noto Nastaliq Urdu',var(--sans);font-size:clamp(22px,5vw,28px);line-height:2.4}
+.pbody.ur .pfootnote{font-family:'Noto Nastaliq Urdu',var(--sans);font-size:16px;line-height:2.2}
+.pfoot{padding-top:16px}
+.pfoot .btn{width:100%;min-height:54px;font-size:17px}

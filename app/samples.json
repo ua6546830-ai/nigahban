@@ -4,86 +4,86 @@
   "samples": [
     {
       "file": "sample0.jpg",
-      "test_index": 4938,
+      "test_index": 4457,
       "truth": 0,
       "role": "typical",
-      "note": "a held-out eye the model grades correctly \u2014 the median of the 2059 grade-0 eyes it gets right in this scan (rank 1030/2059 by confidence, so neither its best nor its worst)",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 2077 grade-0 eyes it gets right in this scan (rank 1039/2077 by confidence, so neither its best nor its worst)",
       "probs": [
-        0.674,
-        0.2717,
-        0.0508,
-        0.0034,
-        0.0002
+        0.6706,
+        0.1897,
+        0.1148,
+        0.0229,
+        0.002
       ]
     },
     {
       "file": "sample1.jpg",
-      "test_index": 5541,
+      "test_index": 5473,
       "truth": 1,
       "role": "typical",
-      "note": "a held-out eye the model grades correctly \u2014 the median of the 12 grade-1 eyes it gets right in this scan (rank 7/12 by confidence, so neither its best nor its worst)",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 8 grade-1 eyes it gets right in this scan (rank 5/8 by confidence, so neither its best nor its worst)",
       "probs": [
-        0.3235,
-        0.459,
-        0.2015,
-        0.0149,
+        0.3398,
+        0.4793,
+        0.1645,
+        0.0153,
         0.001
       ]
     },
     {
       "file": "sample2.jpg",
-      "test_index": 5916,
+      "test_index": 6241,
       "truth": 2,
       "role": "typical",
-      "note": "a held-out eye the model grades correctly \u2014 the median of the 242 grade-2 eyes it gets right in this scan (rank 122/242 by confidence, so neither its best nor its worst)",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 240 grade-2 eyes it gets right in this scan (rank 121/240 by confidence, so neither its best nor its worst)",
       "probs": [
-        0.0108,
-        0.0526,
-        0.54,
-        0.301,
-        0.0956
+        0.0262,
+        0.0967,
+        0.5376,
+        0.3092,
+        0.0303
       ]
     },
     {
       "file": "sample3.jpg",
-      "test_index": 6796,
+      "test_index": 6744,
       "truth": 3,
       "role": "typical",
-      "note": "a held-out eye the model grades correctly \u2014 the median of the 41 grade-3 eyes it gets right in this scan (rank 21/41 by confidence, so neither its best nor its worst)",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 37 grade-3 eyes it gets right in this scan (rank 19/37 by confidence, so neither its best nor its worst)",
       "probs": [
-        0.0122,
-        0.0237,
-        0.3709,
-        0.5337,
-        0.0595
+        0.0112,
+        0.0454,
+        0.3627,
+        0.5516,
+        0.029
       ]
     },
     {
       "file": "sample4.jpg",
-      "test_index": 6986,
+      "test_index": 7018,
       "truth": 4,
       "role": "typical",
-      "note": "a held-out eye the model grades correctly \u2014 the median of the 39 grade-4 eyes it gets right in this scan (rank 20/39 by confidence, so neither its best nor its worst)",
+      "note": "a held-out eye the model grades correctly \u2014 the median of the 38 grade-4 eyes it gets right in this scan (rank 20/38 by confidence, so neither its best nor its worst)",
       "probs": [
-        0.0036,
-        0.0038,
-        0.0436,
-        0.1206,
-        0.8284
+        0.0077,
+        0.004,
+        0.0315,
+        0.123,
+        0.8339
       ]
     },
     {
       "file": "sample-miss.jpg",
-      "test_index": 6176,
+      "test_index": 5761,
       "truth": 2,
       "role": "miss",
       "note": "the model gets this one WRONG: a held-out grade-2 eye it calls grade 0. Shipped on purpose. Watch what the confidence set does, and read the disclaimer again.",
       "probs": [
-        0.3415,
-        0.2512,
-        0.3393,
-        0.0597,
-        0.0083
+        0.3536,
+        0.2857,
+        0.2757,
+        0.0687,
+        0.0162
       ]
     },
     {

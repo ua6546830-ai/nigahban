@@ -47,7 +47,7 @@ function serve() {
   const br = await chromium.launch();
   const pg = await br.newPage({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2 });
   const errs = [];
-  pg.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+  pg.on('pageerror', e => errs.push('PAGEERROR ' + e.message + ' @ ' + String(e.stack || '').split('\n').slice(1,3).join(' | ')));
   pg.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
 
   await pg.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'load', timeout: 60000 });
@@ -118,6 +118,30 @@ function serve() {
   const steps_n = await pg.$$eval('#agentlog > *', n => n.length);
   ok('every step it took is printed', steps_n >= 3, steps_n + ' steps logged');
   await pg.screenshot({ path: path.join(SHOT, 'apptest-2-plan.png'), fullPage: true });
+
+  // --- 5b. the phone crosses the counter: the tool goes away, the words stay
+  await pg.click('#tab-screen').catch(() => pg.click('[aria-controls="screen"]'));
+  await pg.click('#handover');
+  await pg.waitForSelector('#patient .pa', { timeout: 10000 });
+  const handed = (await pg.textContent('#pbody')).trim();
+  const toolGone = await pg.evaluate(() => {
+    const p = document.getElementById('patient').getBoundingClientRect();
+    return p.width >= innerWidth - 1 && p.height >= innerHeight - 1 && getComputedStyle(document.body).overflow === 'hidden';
+  });
+  ok('the patient screen covers the tool', toolGone);
+  ok('it carries the plain words', handed.length > 120, handed.slice(0, 60).replace(/\s+/g, ' '));
+  await pg.click('#patient .pl[data-plang="ur"]');
+  await pg.waitForTimeout(250);
+  const urdu = (await pg.textContent('#pbody')).trim();
+  ok('and switches to the patient\'s language', /[\u0600-\u06FF]/.test(urdu), 'Urdu present');
+  const bigEnough = await pg.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#patient .pa')).fontSize));
+  ok('at a size somebody can read at arm\'s length', bigEnough >= 22, bigEnough + 'px');
+  await pg.screenshot({ path: path.join(SHOT, 'apptest-5-handover.png') });
+  await pg.click('#pclose');
+  await pg.waitForFunction('document.getElementById("patient").hidden', { timeout: 5000 });
+  ok('and hands back to the pharmacist', await pg.isVisible('#drop'));
+  await pg.click('#tab-case').catch(() => pg.click('[aria-controls="case"]'));
+  await pg.waitForSelector('#savecase', { state: 'visible', timeout: 10000 });
 
   // --- 6. save it, and read it back out of the registry on this device
   await pg.click('#savecase');

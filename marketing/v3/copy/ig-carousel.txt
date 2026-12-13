@@ -1,15 +1,15 @@
-7 in 10 Pakistanis with diabetes have never had their eyes checked. Not once. Here is what I built.
+By the time diabetic retinopathy hurts, the treatment window has already closed. Four of its five stages are silent.
 
-30.8% of Pakistani adults live with diabetes. That's the highest adult prevalence on earth, about 33 million people. Diabetic retinopathy is the thing that takes their sight, and it's painless right through every stage where treatment still works.
+33 million Pakistani adults live with diabetes — the highest adult rate on earth. Seven in ten have never had a retinal screening. Not once.
 
-Seven in ten have never had a retinal screening. Not once. There are roughly 15 eye specialists per million people, one for every 66,000. You don't close a gap that size by building another clinic queue.
+There are about 15 eye specialists per million people here. One for every 66,000. You don't close a gap that size by building another clinic queue, and I'm not going to pretend otherwise.
 
-So I built the screening into the place they already go. Nigahban is offline AI for diabetic retinopathy screening: a retina photo graded in a browser on a pharmacist's phone, in the pharmacy, in about half a second on 17 MB of model.
+So I stopped designing for the clinic. Nigahban is offline AI for diabetic retinopathy screening: a retina photo graded in the browser on a pharmacist's phone, in the pharmacy, in about half a second on 17 MB of model. Turn aeroplane mode on and it still works.
 
-Then the part nobody builds: it names the nearest charitable eye unit, quotes the cost before anyone travels, reads the plan out in Urdu, and calls on day 10.
+Then the part nobody builds. It names the nearest charitable eye unit, quotes the cost before anyone travels, reads the plan out in Urdu, and rings on day 10. A number on a screen isn't a screening programme.
 
-Slide 9 is the honest one. 0.911 AUC for referable retinopathy on 7,026 held-out eyes, 0.961 for sight-threatening disease, prediction sets at 89.5% coverage, no clinical validation, not a medical device.
+Slide 8 is the honest one. 0.911 AUC for referable retinopathy on 7,026 held-out eyes, 0.961 for sight-threatening disease, prediction sets at 89.3% coverage against a 90% target. It hasn't been validated in a clinic and it isn't a medical device. The screen says so every single time, because I'd rather you heard it from me.
 
-Built solo for HealthaCon 2027. Tell me in the comments what you'd test first.
+Built solo for HealthaCon 2027. Comment NIGAHBAN and I'll send you the link to try it on your own phone.
 
 #diabeticretinopathy #healthtech #pakistan #pharmacy #offlineai

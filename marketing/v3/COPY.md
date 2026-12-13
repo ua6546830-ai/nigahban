@@ -8,7 +8,7 @@ by anyone but you.
 |---|---|---|
 | `copy/ig-reel-a.txt` | Reel A | READY · 1 ask (comment EYES) · 5 tags · human 70.6 |
 | `copy/ig-reel-b.txt` | Reel B | READY · 1 ask (save) · 5 tags · human 85.0 |
-| `copy/ig-carousel.txt` | The 10 boards | READY · 1 ask (comment) · 5 tags · human 77.5 |
+| `copy/ig-carousel.txt` | The 10 boards | READY · 1 ask (comment NIGAHBAN) · 5 tags · human 82.1 |
 | `copy/li-reel-a.txt` | Reel A on LinkedIn | human 75.7 PASS |
 | `copy/li-reel-b.txt` | Reel B on LinkedIn | human 79.1 PASS |
 
@@ -21,16 +21,21 @@ phrases that matter — *diabetic retinopathy screening*, *offline AI*,
 
 | # | Chapter | What it carries |
 |---|---|---|
-| 01 | The gap | 7 in 10 have never had their eyes checked · mascot `point-right` |
-| 02 | Why it wins | The symptom card: pain —, blurred vision —, redness —, any warning — |
-| 03 | The scale | 30.8% of adults, 33 million people |
-| 04 | Never screened | The ten-dot grid, seven filled |
-| 05 | The supply | 15 specialists per million, one per 66,000 |
-| 06 | The turn | So I stopped designing for the clinic · mascot `idea` |
-| 07 | The product | The phone, grading offline |
-| 08 | The part after | Clinic named, cost quoted, read in Urdu, call on day 10 |
-| 09 | Honest about it | 0.911 referable AUC, 0.961 sight-threatening, 56% resolved without a specialist, no clinical validation |
-| 10 | Nigahban | The sign-off · mascot `present` |
+| 01 | The cover | Three stages into blindness. No symptom. · mascot `point-right` |
+| 02 | The stake | The symptom card: pain —, blurred vision —, redness —, any warning — |
+| 03 | The scale | The ten-dot grid, seven filled · 33 million adults, 7 in 10 unchecked |
+| 04 | The supply | 15 specialists per million, one per 66,000 |
+| 05 | The turn | So I stopped designing for the clinic · mascot `idea` |
+| 06 | The product | The phone, grading offline |
+| 07 | The part after | Clinic named, cost quoted, read in Urdu, call on day 10 |
+| 08 | Honest about it | 0.911 referable AUC, 0.961 sight-threatening, 56% resolved without a specialist, no clinical validation |
+| 09 | The whole thing | The recap, five lines, built to be screenshotted and sent |
+| 10 | Nigahban | The one ask: comment NIGAHBAN · mascot `present` |
+
+The shape is the one `/ig-carousel` asks for and the old set did not have: a
+cover that survives the grid thumbnail, a stake that stands alone because
+Instagram re-serves a carousel from slide two, six slides of one idea each,
+a recap people screenshot, and exactly one ask at the end.
 
 Alt text for the set, if you are pasting it in: *Ten dark-blue slides about
 offline diabetic-retinopathy screening in Pakistan, with figures on

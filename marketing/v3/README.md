@@ -8,8 +8,8 @@ kit records as the one thing he rejects.
 
 | File | What it is |
 |---|---|
-| `out/nigahban-reel-a-your-eyes-will-not-warn-you.mp4` | Reel A, 1080×1920, 39.9 s, 25 shots |
-| `out/nigahban-reel-b-we-stopped-at-the-number.mp4` | Reel B, 1080×1920, 37.2 s, 23 shots |
+| `out/nigahban-reel-a-your-eyes-will-not-warn-you.mp4` | Reel A, 1080×1920, 42.7 s, 27 shots |
+| `out/nigahban-reel-b-we-stopped-at-the-number.mp4` | Reel B, 1080×1920, 40.3 s, 25 shots |
 | `out/carousel/01.png` … `10.png` | The carousel, 1080×1350 at 2× |
 | `copy/` | Captions and LinkedIn posts, linted |
 
@@ -72,14 +72,21 @@ screenshot, not the drawing.
 
 ## Honest notes
 
-- **The spoken hooks score OK, not STRONG.** `hookscore.py` gives reel A's
-  first line 48.6 and reel B's 48.2 on their own — reel A is thin on
-  specificity, reel B on stakes. That is why each film now opens with a
-  hook card on frame one carrying the number the spoken line lacks
-  (*33 million Pakistanis · no warning*, *90.3% · JAMA 2016 · nothing
-  changed*). If you want the spoken hook itself stronger, change line 1 of
-  the script and re-run the whole chain — the edit is timed to the voice,
-  so the voice has to be rebuilt first.
+- **The spoken hooks were rewritten until they scored.** The first cut
+  opened on *"You will not feel your eyes going blind"* (48.6, thin on
+  specificity) and *"We solved diabetic blindness in 2016"* (48.2, thin on
+  stakes). `hookscore.py` now gives both openings **83.0 STRONG**:
+
+  > Three stages into blindness, your eyes still feel perfectly normal. Yours too.
+
+  > Ten years ago diabetic blindness became preventable. Your street never found out.
+
+  Changing line 1 changes everything downstream, because the edit is timed to
+  the voice: the voiceover was rebuilt, every shot time shifted by the new
+  line starts, two shots added to each opening to keep the 1.5 s cut rhythm,
+  and the music bed's section times moved with the lines. The hook cards on
+  frame one were re-cut to match (*3 of 5 stages gone · still no symptom*,
+  *90.3% · JAMA 2016 · never delivered*).
 - **Chatterbox is not in this container** (`~/.venv-tts` does not exist), so
   the voice is Kokoro `am_michael` directly, which is the reference voice
   Chatterbox would have been conditioned on anyway.

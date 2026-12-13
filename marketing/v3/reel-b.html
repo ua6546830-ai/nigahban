@@ -4,7 +4,7 @@
 <!-- =====================================================================
      REEL B — "We stopped at the number"
 
-     23 shots in 34.3 seconds. 1.49 s a cut.
+     25 shots in 37.3 seconds. 1.49 s a cut.
 
      THE CURRENT is LEFT, as in reel A, so the two films read as one hand.
      Spent vectors:
@@ -38,90 +38,92 @@
 <script>
 FILM.boot({
   name: 'reel-b',
-  endAt: H => 34.30,
+  endAt: H => 37.35,
   endHold: 2.9,
-  flash: [[1.92, .3], [18.45, .62], [22.19, .5], [30.40, .3]],
+  flash: [[1.97, .3], [21.50, .62], [25.24, .5], [33.45, .3]],
   shots: H => [
     // ---- 01  the year it was solved
     { t: 0.00, kind: 'count', label: '01 | THE YEAR', to: 2016, plain: true, run: .8,
-      kick: '<b>90.3%</b> · JAMA 2016 · nothing changed',
-      sub: 'the year a model learned to see this' },
-    { t: 1.50, kind: 'big', paper: true, v: 'up', label: '01 | ON PAPER', lines: ['IT WAS', '<b>SOLVED.</b>'] },
+      kick: '<b>90.3%</b> · JAMA 2016 · never delivered',
+      sub: 'the year it became preventable' },
+    { t: 1.55, kind: 'big', paper: true, label: '01 | ON PAPER', lines: ['IT WAS', '<b>SOLVED.</b>'] },
+    { t: 3.05, kind: 'big', label: '01 | NOT HERE', lines: ['YOUR', 'STREET'] },
+    { t: 4.40, kind: 'big', v: 'up', label: '01 | NEVER HEARD', lines: ['NEVER', '<b>FOUND OUT.</b>'] },
 
     // ---- 02  and yet
-    { t: 3.46, kind: 'draw', v: 'z', label: '02 | AND YET', fn: 'retina',
+    { t: 5.83, kind: 'draw', v: 'z', label: '02 | AND YET', fn: 'retina',
       w: 860, h: 860, cw: 790, ch: 790, capture: 0, grade: .35, marks_at: .75,
       marks: [[-.3, -.22, .11, '#E8A13C', 'haemorrhage'], [.26, .18, .09, '#E8A13C', 'hard exudate'],
               [-.1, .34, .1, '#FF5A4D', 'neovascularisation']] },
 
     // ---- 03  the evidence, three ways
-    { t: 5.79, kind: 'count', label: '03 | SENSITIVITY', to: 90.3, dec: 1, unit: '%',
+    { t: 8.16, kind: 'count', label: '03 | SENSITIVITY', to: 90.3, dec: 1, unit: '%',
       sub: 'for referable diabetic retinopathy' },
-    { t: 7.30, kind: 'count', label: '03 | THE TRAINING SET', to: 128175, unit: 'images', fs: 168,
+    { t: 9.67, kind: 'count', label: '03 | THE TRAINING SET', to: 128175, unit: 'images', fs: 168,
       sub: 'graded by 54 ophthalmologists' },
-    { t: 9.00, kind: 'card', paper: true, v: 'z', label: '03 | PEER REVIEWED',
+    { t: 11.37, kind: 'card', paper: true, v: 'z', label: '03 | PEER REVIEWED',
       eyebrow: 'JAMA · December 2016', title: 'Gulshan et al.', rows: [
         { k: 'Sensitivity', v: '90.3%', c: 'b' }, { k: 'Specificity', v: '98.1%', c: 'b' },
         { k: 'Replicated since', v: 'many times' }] },
 
     // ---- 04  a decade on
-    { t: 10.67, kind: 'count', label: '04 | A DECADE ON', to: 10, unit: 'years later',
+    { t: 13.72, kind: 'count', label: '04 | A DECADE ON', to: 10, unit: 'years later',
       sub: 'Karachi, 2026' },
-    { t: 12.10, kind: 'grid', label: '04 | NOBODY', n: 10, hit: 0,
+    { t: 15.15, kind: 'grid', label: '04 | NOBODY', n: 10, hit: 0,
       sub: 'routine screening programmes a diabetic can walk into' },
 
     // ---- 05  the bottleneck was never the model
-    { t: 13.95, kind: 'bars', label: '05 | THE BOTTLENECK', rows: [
+    { t: 17.00, kind: 'bars', label: '05 | THE BOTTLENECK', rows: [
         { k: 'THE MODEL', w: 430, v: 'solved' },
         { k: 'EVERYTHING AFTER', w: 34, v: '—', dim: true }] },
-    { t: 15.30, kind: 'big', paper: true, v: 'up', label: '05 | NOT THE MODEL',
+    { t: 18.35, kind: 'big', paper: true, v: 'up', label: '05 | NOT THE MODEL',
       lines: ['NOT THE', '<b>MODEL.</b>'] },
 
     // ---- 06  so watch a camp
-    { t: 16.51, kind: 'mascot', paper: true, label: '06 | A SCREENING CAMP', pose: 'point-right',
+    { t: 19.56, kind: 'mascot', paper: true, label: '06 | A SCREENING CAMP', pose: 'point-right',
       h: 880, left: true, top: 560, bottom: 840, fs: 94, lines: ['WATCH', 'A CAMP'] },
 
     // ---- 07  photographed, slipped, sent home
-    { t: 18.16, kind: 'draw', label: '07 | THE PAPER TRAIL', fn: 'slip', vec: 'z',
+    { t: 21.21, kind: 'draw', label: '07 | THE PAPER TRAIL', fn: 'slip', vec: 'z',
       w: 1000, h: 640, cw: 912, ch: 584 },
-    { t: 19.65, kind: 'card', label: '07 | WHAT THEY LEAVE WITH',
+    { t: 22.70, kind: 'card', label: '07 | WHAT THEY LEAVE WITH',
       eyebrow: 'After the camp', title: 'One paper slip', rows: [
         { k: 'Follow-up booked', v: '—', c: 'r' }, { k: 'Clinic named', v: '—', c: 'r' },
         { k: 'Anyone checking they went', v: '—', c: 'r' }] },
 
     // ---- 08  it ends here
-    { t: 21.53, kind: 'big', blue: true, glow: false, v: 'z', label: '08 | IT ENDS HERE', lines: ['IT ENDS', 'HERE.'] },
+    { t: 24.58, kind: 'big', blue: true, glow: false, v: 'z', label: '08 | IT ENDS HERE', lines: ['IT ENDS', 'HERE.'] },
 
     // ---- 09  the part after
-    { t: 23.18, kind: 'mascot', paper: true, label: '09 | THE PART AFTER', pose: 'tablet',
+    { t: 26.23, kind: 'mascot', paper: true, label: '09 | THE PART AFTER', pose: 'tablet',
       h: 900, left: true, top: 560, bottom: 840, fs: 92, lines: ['I BUILT', 'THE REST'] },
-    { t: 24.50, kind: 'big', paper: true, label: '09 | AFTER THE NUMBER',
+    { t: 27.55, kind: 'big', paper: true, label: '09 | AFTER THE NUMBER',
       lines: ['AFTER THE', '<b>NUMBER</b>'] },
 
     // ---- 10  three things the number never did
-    { t: 25.38, kind: 'card', label: '10 | THE CLINIC', eyebrow: 'Step one',
+    { t: 28.43, kind: 'card', label: '10 | THE CLINIC', eyebrow: 'Step one',
       title: 'The clinic', rows: [
         { k: 'Nearest charitable eye unit', v: 'named', c: 'b' },
         { k: 'Chosen on the device, offline', v: 'always' }] },
-    { t: 26.65, kind: 'card', label: '10 | THE PRICE', eyebrow: 'Step two',
+    { t: 29.70, kind: 'card', label: '10 | THE PRICE', eyebrow: 'Step two',
       title: 'The price', rows: [
         { k: 'Quoted before they travel', v: 'Rs 0', c: 'b' },
         { k: 'Read out in Urdu', v: 'yes' }] },
-    { t: 27.70, kind: 'count', v: 'up', label: '10 | DAY 10', to: 10, unit: 'days',
+    { t: 30.75, kind: 'count', v: 'up', label: '10 | DAY 10', to: 10, unit: 'days',
       sub: 'then the phone rings, in their own language' },
 
     // ---- 11  the product, and the year we stopped at
-    { t: 28.83, kind: 'draw', label: '11 | NIGAHBAN', fn: 'phone', top: 420, bottom: 420,
+    { t: 31.88, kind: 'draw', label: '11 | NIGAHBAN', fn: 'phone', top: 420, bottom: 420,
       w: 540, h: 1080, cw: 540, ch: 1080, capture: 0, grade: -1, result: .1, marks_at: -1, marks: [],
       rows: [{ k: 'Clinic named', v: 'free eye unit, nearest first', at: .5 },
              { k: 'Visit priced', v: 'quoted before they travel', at: .78 }] },
-    { t: 30.30, kind: 'count', v: 'z', label: '11 | 2016', to: 2016, plain: true, run: .5,
+    { t: 33.35, kind: 'count', v: 'z', label: '11 | 2016', to: 2016, plain: true, run: .5,
       sub: 'we did not solve it here. We stopped here.' },
 
     // ---- 12  out
-    { t: 31.78, kind: 'big', paper: true, v: 'up', label: '12 | THE NUMBER',
+    { t: 34.83, kind: 'big', paper: true, v: 'up', label: '12 | THE NUMBER',
       fs: 108, lines: ['WE STOPPED AT', '<b>THE NUMBER</b>'] },
-    { t: 33.15, kind: 'mascot', paper: true, label: '12 | NIGAHBAN', pose: 'present', h: 920,
+    { t: 36.20, kind: 'mascot', paper: true, label: '12 | NIGAHBAN', pose: 'present', h: 920,
       left: true, top: 560, bottom: 840, fs: 92, lines: ['NIGAHBAN'] },
   ],
 });

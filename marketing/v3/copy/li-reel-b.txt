@@ -1,6 +1,6 @@
-We solved diabetic blindness in 2016. People here are still going blind.
+Ten years ago diabetic blindness became preventable. Karachi never found out, and I don't think that's an accident.
 
-Gulshan and colleagues published in JAMA that December: 90.3% sensitivity, 98.1% specificity, trained on 128,175 images graded by 54 ophthalmologists. It has been replicated many times since. The model works.
+Gulshan and colleagues published in JAMA that December: 90.3% sensitivity, 98.1% specificity, trained on 128,175 images graded by 54 ophthalmologists. It's been replicated many times since. The model works.
 
 A decade on, almost nobody in Karachi gets screened.
 

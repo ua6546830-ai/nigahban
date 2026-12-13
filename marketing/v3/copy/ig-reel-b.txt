@@ -1,6 +1,6 @@
-Save this if you build health tools and keep shipping models nobody uses.
+Save this if you build health tools: in 2016 this was solved, and nobody here has been screened since.
 
-We solved diabetic blindness in 2016. Gulshan et al., JAMA: 90.3% sensitivity, 98.1% specificity, 128,175 images. It's been replicated plenty since.
+Ten years ago diabetic blindness became preventable. Gulshan et al., JAMA 2016: 90.3% sensitivity, 98.1% specificity, 128,175 images. It's been replicated plenty since.
 
 A decade on, almost nobody in Karachi gets screened. The model was never the bottleneck.
 

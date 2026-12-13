@@ -21,9 +21,11 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const out = []; let bad = 0;
 const ok = (n, c, d = '') => { const l = `${c ? 'PASS' : 'FAIL'}  ${n}${d ? '  — ' + d : ''}`; console.log(l); out.push(l); if (!c) bad++; };
 
+const asked = [];
 function serve() {
   return new Promise(res => {
     const s = http.createServer((q, p) => {
+      asked.push(q.url);
       const f = path.resolve(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
       if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return p.writeHead(404).end('no');
       const ct = MIME[path.extname(f)] || 'application/octet-stream';
@@ -65,6 +67,17 @@ function serve() {
     return (await (await caches.open(k)).keys()).length;
   });
   ok('every file is in the cache', counted >= 30, counted + ' entries');
+
+  // --- a second online visit: the page itself must come from the server, or
+  //     a deploy would be invisible to everyone who already opened the app
+  const before = asked.filter(u => /index\.html|^\/$/.test(u)).length;
+  const modelsBefore = asked.filter(u => /dr-model/.test(u)).length;
+  await pg.reload({ waitUntil: 'load', timeout: 60000 });
+  await pg.waitForSelector('#samples button', { timeout: 60000 });
+  const after = asked.filter(u => /index\.html|^\/$/.test(u)).length;
+  const modelsAfter = asked.filter(u => /dr-model/.test(u)).length;
+  ok('a new deploy is not hidden by the cache', after > before, `page re-fetched ${after - before}x`);
+  ok('but the 17 MB graph is never re-fetched', modelsAfter === modelsBefore, `${modelsAfter - modelsBefore} refetches`);
 
   // --- visit two: network off at the browser, which the server cannot bypass
   await ctx.setOffline(true);

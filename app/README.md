@@ -38,7 +38,10 @@ model host. On the first visit the service worker copies the shell, then the
 runtime, both 17 MB graphs and the demo eyes into the browser's cache, and the
 chip in the masthead says so: *Saved to this device — opens with no network*.
 
-That claim is a test, not a sentence:
+The split matters: the page and its scripts are fetched fresh whenever there
+is a network, so a deploy is never hidden behind the cache, while the two
+graphs, the runtime and the fonts are served from the device and never
+re-fetched. That claim is a test, not a sentence:
 
 ```bash
 node src/offlinetest.js

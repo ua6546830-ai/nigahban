@@ -1,0 +1,19 @@
+4 of the 5 stages of diabetic retinopathy have no symptom at all. Diabetic retinopathy screening is the step Pakistan skips.
+
+By the time it hurts, the window where treatment works has usually closed.
+
+That's the whole problem. Not the laser. Not the injections. Those exist here, in Karachi, today. What's missing is the first look at the back of the eye, and that look currently costs an ophthalmologist's time, one patient at a time.
+
+Pakistan has the highest adult diabetes prevalence in the world. About 34.5 million adults. And roughly fifteen eye specialists per million people, nearly all of them in the big cities. You cannot screen 34.5 million people that way. Nobody can.
+
+So I built Nigahban: offline AI for diabetic retinopathy screening at a pharmacy counter. A retina photo, graded in under a second, on the shop's own laptop with the internet switched off. No upload. No account. No server. There's nothing to leak, because there's nowhere to send it.
+
+On 7,026 held-out eyes it resolves 55.5% of screenings right there, at 87.3% grade accuracy, and refers the other 44.5%.
+
+That second number is the point. It was built to say "I don't know" and hand the patient to a doctor.
+
+It's a research prototype, not a registered medical device, and it hasn't been through a clinical trial. I'm telling you that here, not in a footnote.
+
+Comment NIGAHBAN and I'll send you the link.
+
+#diabeticretinopathy #digitalhealth #pakistanhealthcare #pharmacist #offlineai

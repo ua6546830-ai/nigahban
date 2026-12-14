@@ -1,0 +1,87 @@
+/* =====================================================================
+   The Instagram poster. Two frames out of one file: a 1080x1350 feed
+   post and a 1080x1920 story. Same system as the films and the carousel
+   so the grid reads as one account, not a folder of attachments.
+   ===================================================================== */
+@font-face{font-family:P;src:url(fonts/poppins-600.woff2)format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:P;src:url(fonts/poppins-700.woff2)format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:P;src:url(fonts/poppins-800.woff2)format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-400.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-500.woff2)format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-600.woff2)format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-400-normal.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:U;src:url(fonts/noto-nastaliq-urdu-400.woff2)format('woff2');font-weight:400;font-display:block}
+
+:root{--ink:#0b0d14;--ink2:#141827;--blue:#3f6dff;--deep:#2346c9;--lite:#7ea2ff;
+      --paper:#f1f1ef;--red:#ff5a4d;--M:'M',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2a2a2a;font-family:I,sans-serif;display:flex;flex-direction:column;
+     align-items:center;gap:48px;padding:48px}
+
+.frame{position:relative;overflow:hidden;background:var(--ink);color:#fff;flex:none}
+#feed{width:1080px;height:1350px}
+#story{width:1080px;height:1920px}
+
+/* the optic disc, bled off the corner — the films' opening plate */
+.disc{position:absolute;border-radius:50%;overflow:hidden;opacity:.42;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 71%);
+          mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 71%)}
+.disc img{width:100%;height:100%;object-fit:cover;filter:saturate(.5) contrast(1.12)}
+#feed  .disc{right:-320px;top:-200px;width:980px;height:980px}
+#story .disc{right:-340px;top:-240px;width:1060px;height:1060px}
+
+/* the mark */
+.mark{width:84px;height:84px;border-radius:24px;background:var(--blue);position:relative;flex:none}
+.mark::before,.mark::after{content:"";position:absolute;background:#fff;border-radius:4px}
+.mark::before{left:45%;right:45%;top:22%;bottom:22%}
+.mark::after{top:45%;bottom:45%;left:22%;right:22%}
+
+.hd{position:absolute;left:84px;right:84px;top:84px;z-index:6;display:flex;
+  justify-content:space-between;align-items:center;
+  font:500 26px/1 var(--M);letter-spacing:.2em;text-transform:uppercase;color:var(--lite)}
+.ft{position:absolute;left:84px;right:84px;bottom:76px;max-width:none;z-index:6;display:flex;
+  justify-content:space-between;align-items:flex-end;
+  font:500 25px/1.55 var(--M);letter-spacing:.07em;color:#7a8299}
+.ft b{color:#fff;font-weight:700}
+.ft .r{text-align:right}
+
+.body{position:absolute;left:84px;right:84px;z-index:4;display:flex;flex-direction:column}
+#feed .body{top:176px;bottom:168px;justify-content:space-between}
+#story .body{top:232px;bottom:296px;justify-content:space-between}
+
+.brandrow{display:flex;align-items:center;gap:30px}
+.wordmark{font:800 76px/1 P,sans-serif;letter-spacing:-.04em;color:#fff}
+.wordmark u{text-decoration:none;color:var(--lite)}
+.ur{font-family:U,serif;font-size:40px;line-height:2.2;color:var(--lite);margin-top:-4px}
+
+h1{font:800 86px/1.05 P,sans-serif;letter-spacing:-.038em;color:#fff;max-width:880px}
+#story h1{font-size:90px;max-width:900px}
+h1 em{font-style:normal;color:var(--lite)}
+.sub{font:400 35px/1.44 I,sans-serif;color:#b2bbd0;max-width:862px;margin-top:24px}
+#story .sub{font-size:37px;max-width:900px}
+
+/* the four facts */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px}
+.st{border:2px solid #272e46;border-radius:20px;padding:20px 28px;background:rgba(20,24,39,.72)}
+.st .v{font:700 54px/1 var(--M);letter-spacing:-.045em;color:var(--lite)}
+.st .t{font:400 25px/1.3 I,sans-serif;color:#97a0b8;margin-top:9px}
+
+/* the three steps */
+.steps{display:flex;gap:18px;max-width:912px}
+.sp{flex:1;border-top:4px solid var(--blue);padding-top:22px}
+.sp b{display:block;font:700 25px/1 var(--M);color:var(--blue);letter-spacing:.14em;margin-bottom:14px}
+.sp span{font:500 31px/1.3 I,sans-serif;color:#dfe4f0;display:block}
+.sp i{display:block;font:400 25px/1.35 I,sans-serif;color:#7f879d;font-style:normal;margin-top:8px}
+
+.cta{display:inline-flex;align-items:center;gap:20px;background:var(--blue);color:#fff;
+  border-radius:99px;padding:26px 42px;font:600 34px/1 I,sans-serif;align-self:flex-start}
+.cta u{text-decoration:none;font-family:var(--M);font-weight:700;letter-spacing:.1em}
+
+.note{font:400 25px/1.45 I,sans-serif;color:#6e7691;max-width:860px}
+.mas{position:absolute;right:-20px;bottom:0;height:560px;z-index:2;opacity:.98}
+#story .mas{height:318px;right:-14px;bottom:244px}
+#story .ft{bottom:152px}
+#story .ft .r{max-width:360px}
+#story .note{max-width:640px}

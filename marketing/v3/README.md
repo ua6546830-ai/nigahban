@@ -92,7 +92,7 @@ screenshot, not the drawing.
   Chatterbox would have been conditioned on anyway.
 - **Every number on screen is sourced.** 90.3% sensitivity, 98.1%
   specificity and 128,175 images are Gulshan et al., JAMA, December 2016.
-  30.8% adult prevalence and 33 million adults are the IDF Diabetes Atlas.
+  31.4% adult prevalence and 34.5 million adults are the IDF Diabetes Atlas.
   0.911 referable AUC, 0.961 sight-threatening AUC and 89.3% conformal
   coverage are this repo's own numbers on 7,026 held-out eyes, written by
   `src/finalize.py` into `reports/evaluation.json`. Rs 0 is

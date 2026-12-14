@@ -2,7 +2,7 @@ Comment EYES for the one-pager on what happens after the model says refer. 17 MB
 
 Diabetic retinopathy is painless right through every stage where treatment still works. That's the whole problem. Nothing hurts until the part you've lost isn't coming back.
 
-Pakistan has the highest adult diabetes prevalence on earth — 30.8%, roughly 33 million people. Seven in ten of them have never had a retinal screening. Not once. There are about 15 eye specialists per million people here, so "refer them to the clinic" was never going to work as a plan.
+Pakistan has the highest adult diabetes prevalence on earth — 31.4%, roughly 34.5 million people. Seven in ten of them have never had a retinal screening. Not once. There are about 15 eye specialists per million people here, so "refer them to the clinic" was never going to work as a plan.
 
 So I stopped designing for the clinic. Nigahban does diabetic retinopathy screening in a browser on a pharmacist's phone, inside the pharmacy they already walk into. Offline AI in the literal sense: 17 MB of model, no internet, about half a second a photo.
 

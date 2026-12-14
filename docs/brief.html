@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nigahban — briefing document</title>
+<link rel="stylesheet" href="brief.css">
+</head>
+<body>
+
+<!-- ============================ 1. COVER ============================ -->
+<section class="page cover">
+  <div class="disc"><img src="retina-disc.png" alt=""></div>
+  <div>
+    <div class="mark"></div>
+    <h1>Nigahban<span>.</span></h1>
+    <div class="ur">نگہبان</div>
+    <p class="one">An offline AI that grades diabetic retinopathy from a retina
+      photograph at a pharmacy counter — in about half a second, on the device
+      already in the room, and it says <b>&ldquo;I don't know&rdquo;</b> when it
+      doesn't.</p>
+    <div class="strip">
+      <span class="tag">Briefing document</span>
+      <span class="tag">HealthaCon 2027</span>
+      <span class="tag">PharmEvo &times; TPIC, ICCBS</span>
+    </div>
+  </div>
+  <div class="meta">
+    <b>Dr Uzair Ahmad, R.Ph.</b><br>
+    Pharm.D &middot; Karachi, Pakistan<br>
+    uzair-portfolio-murex.vercel.app<br>
+    github.com/ua6546830-ai/nigahban<br><br>
+    Version 1.0 &middot; December 2026 &middot; 8 pages<br>
+    Status: <b>research prototype, not a registered medical device</b>
+  </div>
+</section>
+
+<!-- ============================ 2. SUMMARY ============================ -->
+<section class="page">
+  <div class="rh"><span>Nigahban — briefing</span><span>01 / Summary</span></div>
+
+  <h2>In one page</h2>
+  <p class="lede">Diabetic retinopathy is the leading cause of blindness in
+    working-age adults, and it is preventable if it is found early. Pakistan has
+    the highest adult diabetes prevalence in the world and roughly fifteen
+    ophthalmologists per million people. The screening step is the one that is
+    missing, not the treatment.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">31.4%</div><div class="t">of Pakistani adults live with diabetes — first in the world<sup class="r">1</sup></div></div>
+    <div class="kpi"><div class="v">34.5M</div><div class="t">adults, projected to 70.2 million by 2050<sup class="r">1</sup></div></div>
+    <div class="kpi"><div class="v">~15</div><div class="t">ophthalmologists per million people<sup class="r">4,5</sup></div></div>
+    <div class="kpi"><div class="v">0.911</div><div class="t">AUC for referable retinopathy, 7,026 held-out eyes<sup class="r">8</sup></div></div>
+  </div>
+
+  <div class="sec">
+    <span class="eb">The idea</span>
+    <p>A pharmacy is the one healthcare building a Pakistani adult with diabetes
+      already walks into — every month, to collect metformin or insulin. Nigahban
+      turns that counter into a screening point. A low-cost fundus camera or a
+      phone-mounted lens takes a retina photograph; Nigahban grades it on the
+      spot, with no internet connection and with no image ever leaving the
+      device; and the pharmacist hands the patient one sentence in Urdu or
+      English and a date.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">What makes it different</span>
+    <p>Retinopathy classifiers are not new — Google's reached 90% sensitivity in
+      2016<sup class="r">2</sup>. Three things here are the actual
+      contribution:</p>
+    <ul>
+      <li><b>It runs with the internet switched off.</b> Two 17 MB models execute
+        inside the browser on the pharmacy's own laptop or phone. Not a cloud API
+        with an offline banner — the test suite loads the page with the network
+        disabled and grades an eye.</li>
+      <li><b>It refuses.</b> A split-conformal calibration layer turns each
+        reading into a <i>set</i> of grades with a guaranteed error rate. When
+        that set is wide, the tool stops and says a specialist is needed. It is
+        the refusal, not the accuracy, that makes it usable by a non-specialist.</li>
+      <li><b>It is built for the person without a car.</b> The output is a
+        patient-facing screen in Urdu, a referral date, and a call-back register
+        so the pharmacy knows who never went.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>The claim, stated narrowly</h3>
+    <p>On 7,026 held-out EyePACS eyes, Nigahban resolves <b>55.5%</b> of
+      screenings without a specialist, at <b>87.3%</b> grade accuracy on exactly
+      those it resolves, and sends the remaining 44.5% onward. It is a triage
+      instrument. It does not diagnose, it does not treat, and it is not a
+      substitute for an ophthalmologist's examination.</p>
+  </div>
+
+  <div class="rf"><span>Dr Uzair Ahmad, R.Ph.</span><span>1</span></div>
+</section>
+
+<!-- ============================ 3. WHY ============================ -->
+<section class="page">
+  <div class="rh"><span>Nigahban — briefing</span><span>02 / Why</span></div>
+
+  <h2>Why this, and why here</h2>
+
+  <div class="sec">
+    <span class="eb">The disease hides</span>
+    <p>Diabetic retinopathy progresses through five stages. For the first four of
+      them — no retinopathy, mild, moderate, and severe non-proliferative —
+      central vision is typically unaffected and the patient has no symptom to
+      report. Pain and vision loss arrive at the proliferative stage or with
+      macular oedema, by which point laser photocoagulation and anti-VEGF therapy
+      are salvage rather than prevention. <b>The window in which treatment works
+      is the window in which nothing hurts.</b> That is the entire argument for
+      screening, and it is why asking patients to come when they notice something
+      does not work.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">The denominator</span>
+    <p>The IDF Diabetes Atlas, 11th edition, puts Pakistan's age-standardised
+      adult diabetes prevalence at <b>31.4%</b> — the highest of any country —
+      across about <b>34.5 million</b> adults, projected to reach 70.2 million by
+      2050. About 26.9% of those cases are undiagnosed.<sup class="r">1</sup></p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">The screening gap</span>
+    <p>Reported screening rates in Pakistan vary widely by setting and are mostly
+      from small single-centre samples. A study across 25 primary-care centres
+      found <b>77.2%</b> of patients with diabetes had never been assessed for
+      retinopathy<sup class="r">3</sup>; hospital-based samples report never-screened
+      fractions of 36% in Islamabad, 53% in Peshawar and 57% in Karachi.
+      <span class="mute">These figures are dated, are not nationally
+      representative, and should be read as a range — not a national
+      statistic.</span> The honest summary is that a majority of Pakistani adults
+      with diabetes have never had a retinal examination, and that the exact
+      majority is not known.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">The supply side</span>
+    <p>Pakistani press reporting in 2025 puts the ophthalmologist workforce at
+      roughly <b>15 per million people</b><sup class="r">4</sup>; the International
+      Council of Ophthalmology's workforce dataset, last updated in 2012, gives
+      about 10 per million<sup class="r">5</sup>. Either way the density is a
+      fraction of what a 34-million-person screening programme would need, and
+      the workforce is concentrated in large cities. <b>Referral is not a plan
+      when there is no one to refer to.</b></p>
+  </div>
+
+  <div class="box warn">
+    <h3>So the bottleneck is the first look, not the treatment</h3>
+    <p>Laser and anti-VEGF are available in Pakistan's tertiary centres. LRBT and
+      similar trusts run free eye units. What is missing is the step that decides
+      <i>who needs to go</i> — and that step currently requires a specialist's
+      time per patient, which is the one input that cannot be scaled.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">Why the pharmacy counter</span>
+    <p>Pakistan has tens of thousands of retail pharmacies, and a patient on oral
+      hypoglycaemics or insulin visits one roughly monthly. It is the highest-frequency,
+      lowest-friction point of contact in the system, it is already staffed by a
+      regulated professional, and it is where medication adherence is already
+      discussed. Putting the screen there costs the patient no extra trip.</p>
+  </div>
+
+  <div class="rf"><span>Dr Uzair Ahmad, R.Ph.</span><span>2</span></div>
+</section>
+
+<!-- ============================ 4. WHAT IT DOES ============================ -->
+<section class="page">
+  <div class="rh"><span>Nigahban — briefing</span><span>03 / What it does</span></div>
+
+  <h2>What it does, step by step</h2>
+  <p class="lede">Three screens, in a fixed order, so the pharmacist cannot get
+    lost: <b>Screen</b> the eye, read the <b>Plan</b>, open the
+    <b>Register</b>. Each step unlocks the next.</p>
+
+  <table>
+    <tr><th style="width:9mm">#</th><th>At the counter</th><th style="width:34mm">Takes</th></tr>
+    <tr><td class="n">1</td><td><b>Photograph the eye.</b> A fundus image from a low-cost handheld camera or a phone-mounted 20 D lens, loaded from the device. No account, no upload.<span class="why">The tool also ships seven demonstration eyes so it can be shown without a camera.</span></td><td class="n">~30 s</td></tr>
+    <tr><td class="n">2</td><td><b>Nigahban reads it.</b> Both models run locally. Each eye is read four times — the image and its three flips — and the four readings are averaged.<span class="why">Measured in-browser on an ordinary laptop: 418–828 ms for both models, all four views.</span></td><td class="n">&lt;1 s</td></tr>
+    <tr><td class="n">3</td><td><b>It returns a grade, or it refuses.</b> One of five retinopathy grades plus a confidence set; or <i>ungradable</i> if the photograph is unusable; or <i>needs a specialist</i> if the confidence set is too wide to act on.</td><td class="n">instant</td></tr>
+    <tr><td class="n">4</td><td><b>The patient screen.</b> A full-screen, large-type panel the pharmacist turns toward the patient, in <b>Urdu or English</b>, saying what was found and what to do — no jargon, no probabilities.</td><td class="n">~1 min</td></tr>
+    <tr><td class="n">5</td><td><b>The plan and the register.</b> The case is saved on the device with a follow-up date. The register shows who is due, who is overdue, and who needs a phone call today.</td><td class="n">~30 s</td></tr>
+  </table>
+
+  <div class="sec">
+    <span class="eb">What it covers</span>
+    <div class="two">
+      <div>
+        <h3>Diabetic retinopathy — 5 grades</h3>
+        <ul class="small">
+          <li>0 — No retinopathy</li>
+          <li>1 — Mild non-proliferative</li>
+          <li>2 — Moderate non-proliferative</li>
+          <li>3 — Severe non-proliferative</li>
+          <li>4 — Proliferative</li>
+        </ul>
+        <p class="small mute">Grades 2–4 are <b>referable</b>; 3–4 are
+          <b>sight-threatening</b>. Both are reported as separate decisions, each
+          with its own measured AUC.</p>
+      </div>
+      <div>
+        <h3>Other ocular findings — 8 classes</h3>
+        <ul class="small">
+          <li>Normal &middot; Diabetic retinopathy</li>
+          <li>Glaucoma &middot; Cataract</li>
+          <li>Age-related macular degeneration</li>
+          <li>Hypertensive retinopathy</li>
+          <li>Pathological myopia</li>
+          <li>Other abnormality</li>
+        </ul>
+        <p class="small mute">A second model, because the eye that walks in with
+          diabetes may be losing sight to something else entirely.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box ok">
+    <h3>What it does not do</h3>
+    <p>No treatment advice. No drug recommendations. No diagnosis of diabetes. No
+      measurement of visual acuity, intraocular pressure or macular thickness. No
+      reading of OCT. It looks at one photograph of one retina and says whether
+      that eye should be seen by a doctor and how soon.</p>
+  </div>
+
+  <div class="rf"><span>Dr Uzair Ahmad, R.Ph.</span><span>3</span></div>
+</section>
+
+<!-- ============================ 5. HOW IT WORKS ============================ -->
+<section class="page">
+  <div class="rh"><span>Nigahban — briefing</span><span>04 / How it works</span></div>
+
+  <h2>How it works</h2>
+
+  <table>
+    <tr><th>Layer</th><th>Choice</th><th style="width:27mm">Why</th></tr>
+    <tr><td><b>Backbone</b></td><td>MobileNetV3-Large<sup class="r">6</sup>, 224 px input, ImageNet-initialised, fine-tuned on CPU only</td><td class="n">17 MB</td></tr>
+    <tr><td><b>Retinopathy data</b></td><td>EyePACS<sup class="r">9</sup> — ~35,000 clinician-graded fundus photographs, 5 grades; 7,026 held out for test</td><td class="n">5 classes</td></tr>
+    <tr><td><b>Ocular data</b></td><td>ODIR-5K<sup class="r">10</sup> — 5,000 patients, both eyes, 8 findings; 1,158 held out for test</td><td class="n">8 classes</td></tr>
+    <tr><td><b>Reading</b></td><td>Four views averaged: identity, horizontal flip, vertical flip, both. A fundus has no canonical orientation, so flips are label-preserving</td><td class="n">4&times;</td></tr>
+    <tr><td><b>Uncertainty</b></td><td>Split-conformal prediction<sup class="r">7</sup> at &alpha;&nbsp;=&nbsp;0.10, calibrated on a held-out split, re-calibrated for the four-view average</td><td class="n">90% target</td></tr>
+    <tr><td><b>Explanation</b></td><td>Class-activation map exported as a second ONNX output and drawn over the photograph</td><td class="n">on-device</td></tr>
+    <tr><td><b>Runtime</b></td><td>ONNX Runtime Web (WASM) in the browser; service worker caches both graphs for genuinely offline use</td><td class="n">34.2 MB</td></tr>
+  </table>
+
+  <div class="sec">
+    <span class="eb">The part that matters — the refusal</span>
+    <p>A plain classifier always answers. Asked about an eye it has never seen
+      the like of, it answers anyway, with a confident-looking number. That is
+      the failure mode that makes AI unsafe in the hands of a non-specialist, and
+      no amount of accuracy fixes it.</p>
+    <p>Conformal prediction<sup class="r">7</sup> fixes it differently. Rather than
+      a single grade, the model returns the <i>smallest set of grades</i> whose
+      combined score clears a threshold calibrated so that the true grade falls
+      inside the set at least 90% of the time — a guarantee that holds without
+      assuming anything about the model, only that the calibration and test data
+      come from the same distribution. If that set is a single grade, the
+      pharmacist can act. If the set spans &ldquo;no retinopathy&rdquo; through
+      &ldquo;severe&rdquo;, the tool says so in those words and sends the patient
+      on. <b>The measured coverage on held-out data is 89.3% against the 90%
+      target</b>, with a mean set size of 1.48 grades.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">Why four views</span>
+    <p>Averaging four flips is not a trick to inflate accuracy — it bought 0.008
+      quadratic-weighted kappa, which is nearly nothing. It bought something else:
+      the confidence sets got <b>narrower</b>, so the fraction of patients
+      resolvable without a specialist rose from 49.3% to <b>55.5%</b> at the same
+      guarantee, with accuracy on those cleared unchanged. Six more patients in
+      every hundred go home with an answer. Because the threshold is calibrated
+      on four views, the browser must also read four — and it does.</p>
+  </div>
+
+  <div class="rf"><span>Dr Uzair Ahmad, R.Ph.</span><span>4</span></div>
+</section>
+
+<!-- ============================ 6. VALIDATION ============================ -->
+<section class="page">
+  <div class="rh"><span>Nigahban — briefing</span><span>05 / Validation</span></div>
+
+  <h2>Validation</h2>
+  <p class="lede">Every number below is written by <span class="mono">src/finalize.py</span>
+    on held-out test data the models never saw during training or calibration, and
+    is read straight out of <span class="mono">app/evaluation.json</span> by the
+    tool itself. None of them are typed by hand.</p>
+
+  <div class="sec">
+    <span class="eb">Diabetic retinopathy — 7,026 held-out EyePACS eyes</span>
+    <table>
+      <tr><th>Measure</th><th style="width:24mm">Result</th><th style="width:30mm">Reading</th></tr>
+      <tr><td>AUC, referable retinopathy (grade &ge; 2)</td><td class="n">0.9105</td><td class="n">the headline</td></tr>
+      <tr><td>Sensitivity at 90% specificity, referable</td><td class="n">75.9%</td><td class="n">operating point</td></tr>
+      <tr><td>AUC, sight-threatening (grade &ge; 3)</td><td class="n">0.9606</td><td class="n">best where it counts</td></tr>
+      <tr><td>Quadratic-weighted kappa, 5 grades</td><td class="n">0.7406</td><td class="n">agreement</td></tr>
+      <tr><td>Exact-grade accuracy</td><td class="n">73.5%</td><td class="n">strictest test</td></tr>
+      <tr><td>Conformal coverage (target 90%)</td><td class="n">89.3%</td><td class="n">the guarantee holds</td></tr>
+      <tr><td>Mean confidence-set size</td><td class="n">1.48</td><td class="n">of 5 grades</td></tr>
+      <tr><td>Resolved without a specialist</td><td class="n">55.5%</td><td class="n">the workload claim</td></tr>
+      <tr><td>Accuracy on those it resolved</td><td class="n">87.3%</td><td class="n">the safety claim</td></tr>
+    </table>
+    <p class="small mute">Per 1,000 screenings: <b>555 resolved at the counter,
+      445 sent to an ophthalmologist.</b> The 445 are the ones the instrument
+      declines to call — not a queue it created.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">Other ocular findings — 1,158 held-out ODIR-5K eyes</span>
+    <table class="split">
+      <tr><th>Class</th><th style="width:20mm">AUC</th><th>Class</th><th style="width:20mm">AUC</th></tr>
+      <tr><td>Pathological myopia</td><td class="n">0.998</td><td>AMD</td><td class="n">0.937</td></tr>
+      <tr><td>Cataract</td><td class="n">0.985</td><td>Normal</td><td class="n">0.802</td></tr>
+      <tr><td>Glaucoma</td><td class="n">0.942</td><td>Other abnormality</td><td class="n">0.799</td></tr>
+      <tr><td>Diabetic retinopathy</td><td class="n">0.782</td><td>Hypertensive retinopathy</td><td class="n">0.777</td></tr>
+    </table>
+    <p class="small mute">Macro AUC <b>0.878</b>, macro F1 0.551, conformal
+      coverage 88.7%. Cataract and myopia are nearly solved; hypertensive
+      retinopathy and the &ldquo;other&rdquo; bucket are weak and are reported as
+      weak. The dedicated retinopathy model is the one used for the DR decision —
+      this second model is a safety net for the non-diabetic causes of sight loss,
+      not a replacement for it.</p>
+  </div>
+
+  <div class="box">
+    <h3>What has <i>not</i> been validated</h3>
+    <p>There is no prospective clinical study. No Pakistani patient cohort. No
+      inter-rater comparison against local ophthalmologists. No real-world camera
+      study. Everything above is retrospective performance on public datasets
+      collected elsewhere, and <b>domain shift from those datasets to a Karachi
+      pharmacy counter is the single largest unknown in this project.</b> A
+      prospective pilot at one site is the next milestone, not an afterthought.</p>
+  </div>
+
+  <div class="rf"><span>Dr Uzair Ahmad, R.Ph.</span><span>5</span></div>
+</section>
+
+<!-- ============================ 7. SAFETY ============================ -->
+<section class="page">
+  <div class="rh"><span>Nigahban — briefing</span><span>06 / Safety</span></div>
+
+  <h2>How it is kept safe</h2>
+  <p class="lede">Safety here is not a disclaimer at the bottom of the screen. It
+    is four gates, each of which stops the tool from producing an answer it has
+    not earned.</p>
+
+  <table>
+    <tr><th style="width:8mm"></th><th>Gate</th><th>What it prevents</th></tr>
+    <tr><td class="n">1</td><td><b>The ungradable gate.</b> Before anything is graded, the image is checked for usable retinal content. A dark, blurred, off-centre or non-retinal photograph is rejected outright.</td><td>A grade produced from a photograph of a thumb, a wall, or an eyelid.</td></tr>
+    <tr><td class="n">2</td><td><b>The conformal deferral rule.</b> If the 90%-coverage confidence set spans more than one clinically distinct action, the tool returns <i>needs a specialist</i> instead of a grade.</td><td>A confident single number on an eye the model does not actually understand.</td></tr>
+    <tr><td class="n">3</td><td><b>The referable floor.</b> Any reading at grade 2 or above is a referral regardless of how narrow the set is. The tool can send a patient onward; it can never send one away.</td><td>A false reassurance on an eye that needs treatment.</td></tr>
+    <tr><td class="n">4</td><td><b>The scope statement, on screen.</b> The patient panel and the plan both state in plain Urdu and English that this is a screening check, not a diagnosis, and that an eye doctor makes the decision.</td><td>A patient leaving believing they have been examined.</td></tr>
+  </table>
+
+  <div class="sec">
+    <span class="eb">Privacy, by architecture rather than by policy</span>
+    <p>No retinal image, no patient name, and no case record is transmitted
+      anywhere. There is no server, no account, no analytics and no telemetry;
+      the application is a static page and two model files. The register is held
+      in the browser's own storage on the pharmacy's device. <b>This is not a
+      privacy promise that has to be trusted — there is no network call to
+      break.</b> The offline test suite asserts it: it loads the page with the
+      network disabled and grades an eye end to end.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">Known failure modes, stated</span>
+    <ul>
+      <li><b>Domain shift.</b> Trained on EyePACS and ODIR-5K cameras; a different handheld camera, a different pupil dilation protocol or a different population will shift performance by an unmeasured amount.</li>
+      <li><b>Media opacity.</b> A dense cataract degrades the retinal view; the ocular model may flag the cataract while the retinopathy reading becomes unreliable. The ungradable gate catches the severe cases, not the borderline ones.</li>
+      <li><b>One photograph, one field.</b> Clinical grading uses multiple fields per eye. A single posterior-pole image can miss peripheral pathology.</li>
+      <li><b>Conformal validity assumes exchangeability.</b> The 90% guarantee is a guarantee about data drawn like the calibration data. On a genuinely different population it is a well-founded estimate, not a proof.</li>
+      <li><b>The clinic directory is unverified.</b> Referral destinations bundled with the tool are compiled from public listings and have not been confirmed site by site.</li>
+    </ul>
+  </div>
+
+  <div class="rf"><span>Dr Uzair Ahmad, R.Ph.</span><span>6</span></div>
+</section>
+
+<!-- ============================ 8. TRUST ============================ -->
+<section class="page">
+  <div class="rh"><span>Nigahban — briefing</span><span>07 / Trust</span></div>
+
+  <h2>Why it can be trusted</h2>
+  <p class="lede">Not because of a claim in a deck. Because every claim in this
+    document can be re-derived by someone who does not take my word for
+    anything.</p>
+
+  <div class="sec">
+    <span class="eb">1 — The whole thing is open and reproducible</span>
+    <p>Source, training scripts, evaluation scripts, export pipeline, the
+      application and this document are in one public repository at
+      <span class="mono">github.com/ua6546830-ai/nigahban</span>. The pipeline
+      runs on four CPU cores with no GPU. The figures in this briefing, in the
+      application's own accuracy panel and in the deck are all read from a single
+      generated file — if the models are retrained, every number moves together or
+      the build is wrong.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">2 — The shipped model is checksummed against the evaluated one</span>
+    <p>The export step records a SHA-256 prefix for each graph
+      (<span class="mono">fc292d86ed0e</span> for retinopathy,
+      <span class="mono">e0a8cfd87bc4</span> for the ocular model) and then
+      re-runs the exported ONNX graph against held-out images to confirm that the
+      file in the browser agrees with the model that was measured. A graph that
+      drifts during export fails the build.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">3 — The behaviour is tested, not demonstrated</span>
+    <p>Two automated suites drive a real browser against the real application:</p>
+    <ul>
+      <li><b>26 assertions</b> covering the full counter workflow — both models
+        load, an eye grades, the confidence set appears, the patient screen opens
+        in Urdu at a readable type size, the case saves, the follow-up falls due,
+        the overdue count appears, and a logged call advances the schedule.</li>
+      <li><b>10 assertions</b> covering offline operation — the service worker
+        registers, the graphs cache, a second visit does not re-download them, and
+        with the network switched off the page opens, both models load, and an eye
+        grades. Zero failed requests.</li>
+    </ul>
+    <p class="small mute">Both suites pass at the commit this document was built
+      from. A screenshot sheet of the interface in light and dark, in English and
+      Urdu, is committed alongside them as evidence rather than illustration.</p>
+  </div>
+
+  <div class="sec">
+    <span class="eb">4 — The limits are in the product, not just the appendix</span>
+    <p>The tool displays its own measured accuracy, its own coverage figure and
+      its own dataset provenance inside the application, on the same screen as the
+      grade. A pharmacist using it can see what it is worth without reading this
+      document.</p>
+  </div>
+
+  <div class="box warn">
+    <h3>Regulatory position, stated plainly</h3>
+    <p>Medical devices in Pakistan are regulated by DRAP under the <b>Medical
+      Devices Rules 2017</b><sup class="r">11</sup>, which classify devices A–D by
+      risk; Class A is enlisted, B–D require registration. No published DRAP
+      guidance specific to <i>Software as a Medical Device</i> was found at the
+      time of writing. <b>Nigahban is currently an unregistered research
+      prototype and is not cleared for clinical use.</b> Any deployment beyond a
+      supervised pilot requires a classification determination from DRAP first.
+      Nothing in this document should be read as a claim of regulatory clearance.</p>
+  </div>
+
+  <div class="rf"><span>Dr Uzair Ahmad, R.Ph.</span><span>7</span></div>
+</section>
+
+<!-- ============================ 9. REFERENCES ============================ -->
+<section class="page">
+  <div class="rh"><span>Nigahban — briefing</span><span>08 / References</span></div>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>International Diabetes Federation. <i>IDF Diabetes Atlas</i>, 11th edition, 2025 — Pakistan country profile: age-standardised adult (20–79) diabetes prevalence 31.4%, 34.5 million adults, 26.9% undiagnosed, projected 70.2 million by 2050. <span class="acc">diabetesatlas.org</span></li>
+    <li>Gulshan V, Peng L, Coram M, <i>et al.</i> Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs. <i>JAMA</i>. 2016;316(22):2402–2410. <span class="acc">doi:10.1001/jama.2016.17216</span></li>
+    <li>Screening for diabetic retinopathy across 25 primary-care centres in Pakistan: 77.2% of patients with diabetes had never been assessed for retinopathy (data collected 2009–2010; re-cited in Pakistani primary-care literature through 2025). <span class="acc">Read as a dated, non-representative upper estimate; single-centre studies report 36–57%.</span></li>
+    <li>Pakistani press reporting on the national ophthalmology workforce, 2025 (<i>The Express Tribune</i>; <i>The Nation</i>): approximately 15 ophthalmologists per million population, concentrated in urban centres.</li>
+    <li>International Council of Ophthalmology, <i>Ophthalmologist workforce</i> dataset (Pakistan entry last updated March 2012): approximately 1,860 ophthalmologists for a population of 189.4 million, ~10 per million. <span class="acc">icoph.org</span></li>
+    <li>Howard A, Sandler M, Chu G, <i>et al.</i> Searching for MobileNetV3. <i>Proc. IEEE/CVF ICCV</i>. 2019:1314–1324. <span class="acc">arXiv:1905.02244</span></li>
+    <li>Angelopoulos AN, Bates S. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. 2021. <span class="acc">arXiv:2107.07511</span> — split-conformal prediction sets, the method used here for the deferral rule.</li>
+    <li>Nigahban evaluation artefacts: <span class="mono">app/evaluation.json</span>, <span class="mono">app/model_meta.json</span>, <span class="mono">app/ocular_meta.json</span>, <span class="mono">reports/tta.json</span>, generated by <span class="mono">src/finalize.py</span>. <span class="acc">github.com/ua6546830-ai/nigahban</span></li>
+    <li>EyePACS / Kaggle Diabetic Retinopathy Detection dataset — clinician-graded fundus photographs, 5-point International Clinical DR Severity Scale. <span class="acc">Used for training, calibration and the 7,026-eye held-out test set.</span></li>
+    <li>ODIR-5K (Ocular Disease Intelligent Recognition), Peking University International Competition on Ocular Disease Intelligent Recognition, 2019 — 5,000 patients, paired fundus images, 8 diagnostic labels. <span class="acc">Used for the ocular model and its 1,158-eye held-out test set.</span></li>
+    <li>Drug Regulatory Authority of Pakistan. <i>Medical Devices Rules, 2017</i> (notified 16 January 2018; consolidated to April 2022; amended by S.R.O. 224/2023 and S.R.O. 1049(I)/2025). Four-tier risk classification A–D. <span class="acc">dra.gov.pk</span></li>
+  </ol>
+
+  <div class="rule"></div>
+
+  <div class="sec">
+    <span class="eb">A note on the numbers in this document</span>
+    <p class="small">Performance figures are reported to four decimal places where
+      the pipeline reports them that way and rounded in prose where that is
+      clearer. Epidemiological figures carry the uncertainty of their sources, and
+      where a source is dated or non-representative this document says so in the
+      same sentence rather than in a footnote. Where two credible sources
+      disagree — as they do on the ophthalmologist count — both are given.</p>
+  </div>
+
+  <div class="sign">
+    <div class="who">
+      <b>Dr Uzair Ahmad, R.Ph.</b><br>
+      Pharm.D &middot; Karachi, Pakistan<br>
+      <span class="mute">Solo founder — seeking clinical and technical co-founders</span>
+    </div>
+    <div class="qr">
+      uzair-portfolio-murex.vercel.app<br>
+      github.com/ua6546830-ai/nigahban<br>
+      @dr.uzair.m.ahmad<br>
+      HealthaCon 2027 &middot; PharmEvo &times; TPIC, ICCBS
+    </div>
+  </div>
+
+  <div class="rf"><span>Nigahban — نگہبان — guardian</span><span>8</span></div>
+</section>
+
+</body>
+</html>

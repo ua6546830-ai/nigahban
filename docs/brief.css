@@ -1,0 +1,152 @@
+/* =====================================================================
+   Nigahban — briefing document, for print.
+
+   Same identity as the app, the films and the carousel: brand blue on
+   off-white, Poppins for display, Inter for reading, JetBrains Mono for
+   anything that is a number or a label. A4 portrait, printed by
+   Chromium, so every measurement here is in millimetres where the page
+   is concerned and pixels where the type is.
+
+   It is a document a judge reads in ten minutes and a clinician reads
+   with a pen. So: one idea per block, every figure carries a reference
+   number, and the limits are not an appendix.
+   ===================================================================== */
+@font-face{font-family:P;src:url(fonts/poppins-600.woff2)format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:P;src:url(fonts/poppins-700.woff2)format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:P;src:url(fonts/poppins-800.woff2)format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-400.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-500.woff2)format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:I;src:url(fonts/inter-600.woff2)format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-400-normal.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-500-normal.woff2)format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:M;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:U;src:url(fonts/noto-nastaliq-urdu-400.woff2)format('woff2');font-weight:400;font-display:block}
+
+:root{
+  --ink:#0b0d14; --ink2:#1b2133; --blue:#3f6dff; --deep:#2346c9; --lite:#7ea2ff;
+  --paper:#f1f1ef; --red:#d8392c; --green:#146b58; --amber:#9a5a12;
+  --mute:#5a6176; --line:#dcdcd8;
+}
+@page{ size:A4 portrait; margin:0; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:I,sans-serif;color:var(--ink);font-size:10.4pt;line-height:1.52;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+
+.page{position:relative;width:210mm;height:297mm;padding:19mm 17mm 16mm;
+  background:#fff;overflow:hidden;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.page.dark{background:var(--ink);color:#fff}
+
+/* running head and foot */
+.rh{position:absolute;top:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;
+  font:500 7.2pt/1 M,monospace;letter-spacing:.17em;text-transform:uppercase;color:var(--blue)}
+.dark .rh{color:var(--lite)}
+.rf{position:absolute;bottom:8mm;left:17mm;right:17mm;display:flex;justify-content:space-between;
+  font:400 7.2pt/1 M,monospace;letter-spacing:.11em;color:#8a90a0}
+
+h1{font:800 31pt/1.05 P,sans-serif;letter-spacing:-.035em;margin:0 0 5mm}
+h2{font:700 15.5pt/1.18 P,sans-serif;letter-spacing:-.025em;margin:0 0 3.5mm;color:var(--ink)}
+.dark h2{color:#fff}
+h3{font:600 11pt/1.3 P,sans-serif;letter-spacing:-.015em;margin:0 0 1.6mm}
+h2+.lede{margin-top:-2mm}
+p{margin:0 0 3.2mm}
+.lede{font-size:11.6pt;line-height:1.5;color:var(--ink2)}
+.dark .lede{color:#c9d0e0}
+b,strong{font-weight:600}
+a{color:var(--deep);text-decoration:none}
+.mono{font-family:M,monospace}
+.mute{color:var(--mute)}
+.small{font-size:8.8pt;line-height:1.45}
+ul{margin:0 0 3.2mm;padding-left:4.6mm}
+li{margin-bottom:1.6mm}
+li::marker{color:var(--blue)}
+.sec{margin-bottom:6.5mm}
+.sec:last-child{margin-bottom:0}
+
+/* the eyebrow that labels every section */
+.eb{font:500 7.6pt/1 M,monospace;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:2.4mm;display:block}
+.dark .eb{color:var(--lite)}
+
+/* reference marks */
+sup.r{font-family:M,monospace;font-size:6.6pt;font-weight:700;color:var(--blue);
+  vertical-align:super;line-height:0;margin-left:.3mm}
+
+/* figures */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm;margin:0 0 4.5mm}
+.kpi{border:.3mm solid var(--line);border-radius:2.4mm;padding:3mm 3.2mm;background:#fafafa}
+.dark .kpi{background:var(--ink2);border-color:#2b3350}
+.kpi .v{font:700 17pt/1 M,monospace;letter-spacing:-.04em;color:var(--deep)}
+.dark .kpi .v{color:var(--lite)}
+.kpi .t{font-size:7.9pt;line-height:1.3;color:var(--mute);margin-top:1.2mm}
+.dark .kpi .t{color:#aeb6c8}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:0 0 3.5mm}
+th{font:500 7.4pt/1 M,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+  text-align:left;padding:0 0 1.8mm;border-bottom:.35mm solid var(--blue)}
+td{padding:2mm 0;border-bottom:.2mm solid var(--line);font-size:9.5pt;line-height:1.4;vertical-align:top}
+td.n{font-family:M,monospace;font-weight:500;text-align:right;white-space:nowrap;padding-left:3mm}
+tr:last-child td{border-bottom:none}
+.dark td{border-color:#2b3350}
+td .why{display:block;color:var(--mute);font-size:8.4pt;line-height:1.35;margin-top:.6mm}
+
+/* call-outs */
+.box{border:.3mm solid var(--line);border-left:1.1mm solid var(--blue);border-radius:0 2.4mm 2.4mm 0;
+  padding:3.4mm 4mm;margin:0 0 3.8mm;background:#f7f8fc}
+.box.warn{border-left-color:var(--red);background:#fdf6f5}
+.box.ok{border-left-color:var(--green);background:#f3f9f7}
+.box h3{margin-bottom:1.4mm}
+.box p:last-child{margin-bottom:0}
+.dark .box{background:var(--ink2);border-color:#2b3350}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+
+/* the cover */
+.cover{display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--ink);color:#fff;padding:24mm 17mm 16mm}
+.cover .mark{width:16mm;height:16mm;border-radius:4.6mm;background:var(--blue);position:relative;
+  margin-bottom:9mm}
+.cover .mark::before,.cover .mark::after{content:"";position:absolute;background:#fff;border-radius:.8mm}
+.cover .mark::before{left:45%;right:45%;top:22%;bottom:22%}
+.cover .mark::after{top:45%;bottom:45%;left:22%;right:22%}
+.cover h1{font-size:44pt;letter-spacing:-.04em;line-height:1}
+.cover h1 span{color:var(--lite)}
+.cover .ur{font-family:U,serif;font-size:21pt;line-height:2;color:var(--lite);margin:1mm 0 6mm}
+.cover .one{font-size:14.5pt;line-height:1.42;color:#dfe4f0;max-width:132mm;font-weight:500}
+.cover .meta{font:400 9pt/1.65 M,monospace;color:#9aa3bb;letter-spacing:.04em}
+.cover .meta b{color:#fff;font-weight:500}
+.cover .strip{display:flex;gap:2.4mm;margin:7mm 0 0;flex-wrap:wrap}
+.cover .tag{font:500 7.6pt/1 M,monospace;letter-spacing:.14em;text-transform:uppercase;
+  border:.3mm solid #39415f;border-radius:99mm;padding:2.2mm 3.4mm;color:#c3cbe0}
+
+/* references */
+ol.refs{counter-reset:r;list-style:none;margin:0;padding:0}
+ol.refs li{counter-increment:r;position:relative;padding-left:7.5mm;margin-bottom:2.4mm;
+  font-size:8.9pt;line-height:1.42}
+ol.refs li::before{content:counter(r);position:absolute;left:0;top:.2mm;
+  font:700 7.4pt/1.6 M,monospace;color:var(--blue);width:5.6mm;text-align:right}
+ol.refs li::marker{content:none}
+ol.refs .acc{color:var(--mute)}
+
+.rule{height:.3mm;background:var(--line);margin:0 0 4.5mm}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;
+  border-top:.35mm solid var(--blue);padding-top:3.4mm;margin-top:5mm}
+.sign .who{font-size:9pt;line-height:1.5}
+.sign .who b{font-weight:600}
+.sign .qr{font:400 7.4pt/1.5 M,monospace;color:var(--mute);text-align:right}
+
+/* a two-pair table (class | AUC | class | AUC) needs air after the inner number */
+table.split td.n:nth-child(2){padding-right:9mm}
+table.split th:nth-child(2){padding-right:9mm}
+
+/* the cover's optic disc — the same plate the films open on */
+.cover .disc{position:absolute;right:-70mm;top:98mm;width:168mm;height:168mm;
+  border-radius:50%;overflow:hidden;opacity:.38;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 42%,transparent 72%);
+          mask-image:radial-gradient(circle at 50% 50%,#000 42%,transparent 72%)}
+.cover .disc img{width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(1.1)}
+.cover>div{position:relative;z-index:1}
+.cover .rule2{height:.3mm;background:#2a3250;margin:0 0 6mm}

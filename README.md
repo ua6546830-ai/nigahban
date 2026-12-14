@@ -81,6 +81,8 @@ manual/                 the counter manual a pharmacist actually reads
 deck/                   the pitch deck
 carousel/               the Instagram carousel + linted caption
 poster/                 the roll-up banner (850 × 2000 mm), with a QR to the demo
+marketing/v3/           the two films, the ten-board carousel and the linted copy
+docs/                   the briefing PDF, the HealthaCon submission text, the IG posters
 reports/                training history and evaluation.json
 ```
 

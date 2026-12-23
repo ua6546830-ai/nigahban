@@ -165,7 +165,7 @@ longer read.
 `Working prototype, publicly deployed and open-source. Models trained and evaluated end-to-end; 36 automated browser assertions pass, including a full offline run. Not clinically validated and not registered with DRAP.`
 
 **Team**
-`Dr Uzair Ahmad, R.Ph. — solo founder. Actively seeking a clinical co-founder (ophthalmology) and a technical co-founder.`
+`Dr Uzair Ahmad, Pharm.D — solo founder. Actively seeking a clinical co-founder (ophthalmology) and a technical co-founder.`
 
 **Regulatory status** *(answer this honestly if asked — it is a strength, not a weakness)*
 `Unregistered research prototype. Medical devices in Pakistan fall under DRAP's Medical Devices Rules 2017 (risk classes A–D); no DRAP guidance specific to Software as a Medical Device was found at the time of writing. A classification determination would be sought before any deployment beyond a supervised pilot. The tool states on screen that it is a screening check and not a diagnosis.`
@@ -197,4 +197,4 @@ refers the rest — because it is built to say "I don't know".
 
 ---
 
-*Prepared by Dr Uzair Ahmad, R.Ph. · Pharm.D · Karachi · December 2026*
+*Prepared by Dr Uzair Ahmad, Pharm.D · Karachi · December 2026*

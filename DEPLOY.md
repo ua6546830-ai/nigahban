@@ -111,4 +111,4 @@ If you change **line one** of a script, the whole chain has to be re-run in
 that order and the shot times moved with it: the edit is timed to the voice,
 not the other way round. `marketing/v3/README.md` says how.
 
-— Dr Uzair Ahmad, R.Ph.
+— Dr Uzair Ahmad, Pharm.D

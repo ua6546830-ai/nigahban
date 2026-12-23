@@ -12,7 +12,7 @@ Everything in this folder renders from source. No frame, board or soundtrack
 here was drawn by hand, which means a wrong number is a one-line fix and a
 re-run, not a redesign.
 
-Credit: **Dr Uzair Ahmad, R.Ph.** · uzair-portfolio-murex.vercel.app · @dr.uzair.m.ahmad
+Credit: **Dr Uzair Ahmad, Pharm.D** · uzair-portfolio-murex.vercel.app · @dr.uzair.m.ahmad
 
 ---
 

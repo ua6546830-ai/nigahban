@@ -82,7 +82,7 @@ def board(idx, dark, body, swipe=True, mascot=None, bg=None, foot=True):
              f'<img src="mascot/{pose}.webp" alt=""></div>')
     right = (f'<span class="swipe">swipe {ARROW}</span>') if swipe else "@dr.uzair.m.ahmad"
     ft = (f'<div class="card-foot" style="color:{muted(dark)}">'
-          f'<span>Dr Uzair Ahmad, R.Ph.</span>{right}</div>') if foot else ""
+          f'<span>Dr Uzair Ahmad, Pharm.D</span>{right}</div>') if foot else ""
     return f'''<section class="stage card {cls}" id="s{idx}"{style}>
   <div class="card-head">
     <span class="chip" style="color:{'var(--on-dark)' if dark else 'var(--ink)'}">
@@ -214,7 +214,7 @@ B.append(board(8, True, f'''
     <p class="ur on" style="text-align:center; font-size:76px; margin-top:6px">نگہبان</p>
     <p class="c-sub" style="text-align:center; color:{muted(True)}; font-size:44px; margin-top:12px">guardian</p>
     <p class="c-sub" style="text-align:center; color:{muted(True)}; font-size:34px; margin-top:46px; max-width:820px; margin-left:auto; margin-right:auto">
-      Built solo by a final-year Pharm.D in Karachi.<br>Save this if you work anywhere near diabetes care.</p>
+      Built solo by a Pharm.D graduate in Karachi.<br>Save this if you work anywhere near diabetes care.</p>
 ''', swipe=False, foot=False, mascot=("wave", "left:-30px", 520)))
 
 

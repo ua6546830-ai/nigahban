@@ -1,6 +1,6 @@
 /* =====================================================================
    Nigahban social design system — motion primitives
-   Dr Uzair Ahmad, R.Ph.
+   Dr Uzair Ahmad, Pharm.D
 
    Every piece in this folder is a pure function of t: given a time in
    seconds it paints exactly one frame, and painting the same t twice

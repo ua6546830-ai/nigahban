@@ -35,7 +35,7 @@ screen as type, so it works with the sound off.
 >
 > It also does the part everybody skips: the named clinic, what the visit costs, the letter, and the call ten days later to ask whether you went.
 >
-> Final-year Pharm.D, building this solo in Karachi for HealthaCon 2027.
+> Pharm.D graduate, building this solo in Karachi for HealthaCon 2027.
 >
 > \#DiabeticRetinopathy #DigitalHealthPakistan #PharmacyPractice #EdgeAI #HealthaCon2027
 
@@ -66,7 +66,7 @@ linter:     READY
 >
 > The 22 seconds attached show it running.
 >
-> I am a final-year Pharm.D building this alone in Karachi, for HealthaCon 2027. I am looking for two people: an ophthalmologist to own clinical governance, and an engineer to own the mobile capture rig.
+> I am a Pharm.D graduate building this alone in Karachi, for HealthaCon 2027. I am looking for two people: an ophthalmologist to own clinical governance, and an engineer to own the mobile capture rig.
 >
 > If that is you, or you know them, my inbox is open.
 >
@@ -104,7 +104,7 @@ card. This is the strategic one: lead with it on LinkedIn.
 >
 > The metric is not accuracy. It is referral completion rate, measured against a paper slip, randomised.
 >
-> Final-year Pharm.D, Karachi. Built for HealthaCon 2027.
+> Pharm.D graduate, Karachi. Built for HealthaCon 2027.
 >
 > \#DiabeticRetinopathy #HealthTech #DigitalHealthPakistan #AIinHealthcare #HealthaCon2027
 

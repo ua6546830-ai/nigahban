@@ -10,12 +10,12 @@
    below; a new deploy ships a new VERSION, the old cache is dropped on
    activate, and nothing in between is a stale-model risk.
 */
-const VERSION = 'nigahban-v1';
+const VERSION = 'nigahban-v2';
 
 /* The shell: enough to open the app, show the interface and say what is
    happening, even before a single model byte has arrived. */
 const SHELL = [
-  './', 'index.html', 'app.css', 'app.js', 'offline.js',
+  './', 'app.css', 'app.js', 'offline.js',
   'manifest.webmanifest',
   'model_meta.json', 'ocular_meta.json', 'evaluation.json', 'samples.json',
   'fonts/inter-latin-400-normal.woff2',
@@ -82,20 +82,24 @@ self.addEventListener('fetch', e => {
       const hit = await c.match(e.request, { ignoreSearch: true });
       if (hit) return hit;
     }
+    const net = fetch(e.request);
     try {
       /* A short timeout, because a pharmacy's "online" is often a connection
          that accepts the socket and then never answers. Three seconds and we
-         stop waiting and use what is on the device. */
-      const res = await Promise.race([
-        fetch(e.request),
+         stop waiting and use what is on the device. If the device has no copy
+         yet (a first visit), there is nothing better to use: keep waiting. */
+      const saved = await c.match(e.request, { ignoreSearch: true });
+      const res = saved ? await Promise.race([
+        net,
         new Promise((_, no) => setTimeout(() => no(new Error('slow')), 3000)),
-      ]);
+      ]) : await net;
       if (res && res.status === 200 && res.type === 'basic') c.put(e.request, res.clone());
       return res;
     } catch (err) {
+      net.catch(() => {});
       const hit = await c.match(e.request, { ignoreSearch: true });
       if (hit) return hit;
-      if (e.request.mode === 'navigate') return (await c.match('index.html')) || Response.error();
+      if (e.request.mode === 'navigate') return (await c.match('./')) || Response.error(); // './', not 'index.html': the host redirects that, and a redirected copy cannot open a page
       throw err;
     }
   })());

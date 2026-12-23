@@ -80,7 +80,7 @@ def main():
         "| step4 | 37.8–43.8 | Call-back screen, completion counter rising. |",
         "| close | 43.8–49.2 | Mascot waving beside the wordmark and the credit line. |",
         "",
-        "Built by Dr Uzair Ahmad, R.Ph. — https://uzair-portfolio-murex.vercel.app/",
+        "Built by Dr Uzair Ahmad, Pharm.D — https://uzair-portfolio-murex.vercel.app/",
         "",
     ]
     (HERE / "TRANSCRIPT.md").write_text("\n".join(md), encoding="utf-8")

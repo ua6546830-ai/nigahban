@@ -3,7 +3,7 @@
 Two vertical films, 1080×1920, 30 fps, H.264 + 48 kHz AAC. Everything below is
 written to be pasted. Nothing here is posted for you.
 
-Credit line on every asset: **Dr Uzair Ahmad, R.Ph.** ·
+Credit line on every asset: **Dr Uzair Ahmad, Pharm.D** ·
 https://uzair-portfolio-murex.vercel.app/ · @dr.uzair.m.ahmad
 
 A note on hashtags: Instagram capped them at five per post on 18 December 2025
@@ -61,7 +61,7 @@ So I stopped designing for the clinic and started designing for the pharmacy cou
 
 Every part of diabetic retinopathy screening that normally needs a hospital now happens where the patient is already standing.
 
-I'm a final-year Pharm.D student in Karachi. I've built all of it on my own for HealthaCon 2027, and I'm looking for co-founders.
+I'm a Pharm.D graduate in Karachi. I've built all of it on my own for HealthaCon 2027, and I'm looking for co-founders.
 
 #diabeticretinopathy #pakistanhealthcare #offlineai #pharmacy #healthtech
 ```
@@ -89,7 +89,7 @@ So I stopped designing for the clinic.
 
 Nigahban is a diabetic retinopathy screener that runs at the pharmacy counter, on the pharmacist's own Android phone, with the network off. A 17 MB model. Half a second per eye. Then the part that usually gets skipped: it names the nearest clinic that will actually see the patient, prices the visit, and rings them on day 10 in Urdu.
 
-I'm a final-year Pharm.D student in Karachi and I've built all of it on my own, for HealthaCon 2027.
+I'm a Pharm.D graduate in Karachi and I've built all of it on my own, for HealthaCon 2027.
 
 If you're an ophthalmologist, or you've run pharmacy field operations here: tell me what would have to be true for you to run this at your counter.
 ```
@@ -141,7 +141,7 @@ So I built the part after the number. Nigahban is offline AI for diabetic retino
 
 We did not solve blindness in 2016. We stopped at the number.
 
-I am a final-year Pharm.D student in Karachi and I built this on my own for HealthaCon 2027.
+I am a Pharm.D graduate in Karachi and I built this on my own for HealthaCon 2027.
 
 #diabeticretinopathy #globalhealth #pakistanhealthcare #offlineai #healthtech
 ```
@@ -168,7 +168,7 @@ Nigahban grades the retina offline at a pharmacy counter, then does the referral
 
 We didn't solve blindness in 2016. We stopped at the number.
 
-I'm a final-year Pharm.D student in Karachi and I built this on my own for HealthaCon 2027. If you've got data on referral completion after a screening camp anywhere in South Asia, I'd like to see it.
+I'm a Pharm.D graduate in Karachi and I built this on my own for HealthaCon 2027. If you've got data on referral completion after a screening camp anywhere in South Asia, I'd like to see it.
 ```
 
 Humanizer: 92.4 PASS.
@@ -210,7 +210,7 @@ The model has been solved since 2016. Gulshan et al. in JAMA, about 90 percent s
 
 So I built the part after the number. Nigahban is offline AI at the pharmacy counter. One retina photo, a 17 MB model on the phone, half a second, no signal needed. Then it names the nearest clinic, prices the visit, and rings the patient on day 10 in Urdu.
 
-I'm a final-year Pharm.D student in Karachi and I've built all of it on my own for HealthaCon 2027.
+I'm a Pharm.D graduate in Karachi and I've built all of it on my own for HealthaCon 2027.
 
 #diabeticretinopathy #pakistanhealthcare #offlineai #pharmacy #globalhealth
 ```

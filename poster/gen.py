@@ -194,7 +194,7 @@ html = f'''<!doctype html>
   <div style="position:absolute; left:0; right:0; bottom:0; background:{INK}; color:#9FB0B2; padding:48px {P}px 58px; display:flex; justify-content:space-between; align-items:flex-end; gap:60px">
     <div>
       <p style="margin:0 0 16px; font-family:'Newsreader',Georgia,serif; font-size:40px; font-weight:300; font-style:italic; color:{PAPER}">Nigahban — نگہبان — guardian.</p>
-      <p style="margin:0; font-size:23px; line-height:1.5; color:{PAPER}"><b style="font-weight:600">Dr Uzair Ahmad, R.Ph.</b> &nbsp;·&nbsp; Pharmacist and independent builder</p>
+      <p style="margin:0; font-size:23px; line-height:1.5; color:{PAPER}"><b style="font-weight:600">Dr Uzair Ahmad, Pharm.D</b> &nbsp;·&nbsp; Independent builder</p>
       <p style="margin:8px 0 0; font-size:21px; color:{AMBER}">uzair-portfolio-murex.vercel.app</p>
       <p style="margin:18px 0 0; font-size:18px; color:#6E7D7F; max-width:820px; line-height:1.5">Built solo. Looking for an ophthalmologist to own clinical governance and an engineer to own the capture rig.</p>
     </div>

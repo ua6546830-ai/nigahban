@@ -3,7 +3,7 @@
 **A retinal screen at the pharmacy counter — and an agent that makes sure the patient is actually treated.**
 
 Built for **HealthaCon 2027** (PharmEvo × Technology Park & Incubation Center, ICCBS, University of Karachi)
-by **Dr Uzair Ahmad, R.Ph.** — pharmacist and independent builder.
+by **Dr Uzair Ahmad, Pharm.D** — independent builder.
 [uzair-portfolio-murex.vercel.app](https://uzair-portfolio-murex.vercel.app/)
 
 Source: [github.com/ua6546830-ai/nigahban](https://github.com/ua6546830-ai/nigahban) ·
@@ -176,7 +176,7 @@ with no GPU.
 
 ## Credits
 
-Conceived, trained, built and written by **Dr Uzair Ahmad, R.Ph.**
+Conceived, trained, built and written by **Dr Uzair Ahmad, Pharm.D**
 Built solo; looking for an ophthalmologist to own clinical governance and an engineer to
 own the capture rig.
 

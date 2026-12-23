@@ -54,4 +54,4 @@ rather than in a footnote, because two of them deserve it:
 - **~15 ophthalmologists per million** — 2025 Pakistani press. The ICO workforce
   dataset, last updated 2012, gives ~10. Both are stated.
 
-— Dr Uzair Ahmad, R.Ph.
+— Dr Uzair Ahmad, Pharm.D

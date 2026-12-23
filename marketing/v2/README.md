@@ -107,4 +107,4 @@ and `bm_george` are all installed.
 The brand name is not in the G2P dictionary, so `PRON` in `vo.py` gives it an
 IPA spelling once. Without that the synthesiser throws.
 
-— Dr Uzair Ahmad, R.Ph.
+— Dr Uzair Ahmad, Pharm.D

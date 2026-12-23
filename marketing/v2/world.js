@@ -1,6 +1,6 @@
 /* =====================================================================
    Nigahban — the 3D stage
-   Dr Uzair Ahmad, R.Ph.
+   Dr Uzair Ahmad, Pharm.D
 
    One Three.js world, driven by world.set(t). Same rule as everything else
    here: pure function of t, no clock, no rAF, no tweening library holding

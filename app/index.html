@@ -7,6 +7,14 @@
 <meta name="theme-color" content="#f1f1ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
 <title>Nigahban — Retinal Screening &amp; Referral Agent</title>
+<meta name="description" content="Research prototype: checks a photo of the back of the eye for signs of diabetic damage, on the device, and plans the referral. Not a medical device.">
+<link rel="canonical" href="https://nigahban.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nigahban: an eye check at the pharmacy counter">
+<meta property="og:description" content="Research prototype: checks a photo of the back of the eye for signs of diabetic damage, on the device, and plans the referral. Not a medical device.">
+<meta property="og:url" content="https://nigahban.vercel.app/">
+<meta property="og:image" content="https://nigahban.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Nigahban is a working prototype of a pharmacy-counter eye screening system for Pakistan. It grades a retina photograph for diabetic retinopathy and seven other eye diseases with two neural networks running offline in the browser, shows a calibrated uncertainty set, then an AI case manager plans the referral: it picks a clinic, writes the patient script and the referral letter, schedules follow-ups and re-plans when a patient does not attend. Three tabs: screen the eye, plan the referral, follow it up.">
 <!-- Every typeface is served from this folder. A tool whose claim is that it
      needs no internet cannot fetch its fonts from Google. -->
@@ -36,7 +44,7 @@ if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
       <p>Retinal screening &amp; referral agent · pharmacy counter · Pakistan</p>
       </div>
     </div>
-    <div class="statuses">
+    <div class="statuses" tabindex="0" role="group" aria-label="App status">
       <div id="mstatus" class="chip" role="status" aria-live="polite">Loading models…</div>
       <div id="astatus" class="chip" role="status" aria-live="polite">Agent: checking…</div>
       <div id="cstatus" class="chip" role="status" aria-live="polite" hidden></div>
@@ -248,7 +256,7 @@ if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();
   </div>
 
   <footer class="colophon">
-    <p class="who">Built by <b>Dr Uzair Ahmad, R.Ph.</b> &mdash; pharmacist and independent builder &mdash; for HealthaCon 2027, PharmEvo &times; Technology Park &amp; Incubation Center, ICCBS, University of Karachi.<br><a href="https://uzair-portfolio-murex.vercel.app/" target="_blank" rel="noopener">uzair-portfolio-murex.vercel.app</a></p>
+    <p class="who">Built by <b>Dr Uzair Ahmad, Pharm.D</b> &mdash; independent builder &mdash; for HealthaCon 2027, PharmEvo &times; Technology Park &amp; Incubation Center, ICCBS, University of Karachi.<br><a href="https://uzair-portfolio-murex.vercel.app/" target="_blank" rel="noopener">uzair-portfolio-murex.vercel.app</a></p>
     <p class="mark">Nigahban &mdash; <span lang="ur">&#1606;&#1711;&#1729;&#1576;&#1575;&#1606;</span> &mdash; guardian.</p>
   </footer>
 </div>

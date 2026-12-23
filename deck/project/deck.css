@@ -149,4 +149,4 @@ table.tight th{ padding:0 28px 13px 0; font-weight:600; vertical-align:bottom; }
   font-size:23px; color:var(--muted-dark); letter-spacing:.2px;
 }
 .credit b{ color:var(--paper); font-weight:600; }
-.folio::after{ content: "NIGAHBAN \2014 DR UZAIR AHMAD, R.Ph."; }
+.folio::after{ content: "NIGAHBAN \2014 DR UZAIR AHMAD, Pharm.D"; }

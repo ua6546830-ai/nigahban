@@ -113,7 +113,7 @@
     <div class="card">
       <p class="k">First</p>
       <h3>The confidence set</h3>
-      <p>Not a single grade but the set of grades the model cannot rule out, calibrated so the true grade is inside it about 90 times out of 100. <b>This is the clinical answer.</b> A set of one means the model is sure. A set of three means it is not, and the patient needs a human.</p>
+      <p>Not a single grade but the set of grades the model cannot rule out, calibrated so the true grade is inside it about 90 times out of 100. <b>This is the clinical answer.</b> The patient goes home only when one grade is left and it is 0 or 1. Anything else, an eye doctor sees the photograph.</p>
     </div>
     <div class="card">
       <p class="k">Second</p>
@@ -132,15 +132,15 @@
     </div>
   </div>
 
-  <h3>What the sizes of the set mean at the counter</h3>
+  <h3>What the set means at the counter</h3>
   <table>
     <thead><tr><th>Confidence set</th><th>What it means</th><th>What you do</th></tr></thead>
     <tbody>
-      <tr><td><b>{0}</b></td><td>Confidently no retinopathy.</td><td>Reassure. Re-screen in twelve months. Log it.</td></tr>
-      <tr><td><b>{1}</b> or <b>{0,1}</b></td><td>Mild or none. No sight-threatening disease.</td><td>Re-screen in twelve months. Reinforce glycaemic control.</td></tr>
-      <tr><td><b>{2}</b>, <b>{2,3}</b></td><td>Referable retinopathy present.</td><td>Refer. Routine, within three months.</td></tr>
-      <tr><td><b>{3}</b>, <b>{4}</b>, <b>{3,4}</b></td><td>Sight-threatening.</td><td>Refer urgently, within two to four weeks.</td></tr>
-      <tr><td><b>three or more grades</b></td><td>The model is not confident enough to screen this patient.</td><td>Refer for a human reading. Do not reassure.</td></tr>
+      <tr><td><b>{0}</b></td><td>No retinopathy found. In testing, about 1 in 20 eyes sent home had disease it missed, so the yearly check matters.</td><td>Reassure. Re-screen in twelve months. Log it.</td></tr>
+      <tr><td><b>{1}</b></td><td>Mild changes only.</td><td>Re-screen in twelve months. Reinforce glycaemic control.</td></tr>
+      <tr><td><b>{0,1}</b></td><td>Not settled between none and mild.</td><td>Do not reassure yet. An eye doctor reads the photograph first. If they agree, re-screen in twelve months.</td></tr>
+      <tr><td><b>Worst grade is 2</b><br>{2}, {1,2}, {0,1,2}</td><td>Referable retinopathy found, or not ruled out.</td><td>Refer. Ophthalmology within four to eight weeks.</td></tr>
+      <tr><td><b>Worst grade is 3 or 4</b><br>{3}, {2,3}, {3,4} and wider</td><td>Sight-threatening disease found, or not ruled out.</td><td>Refer urgently. Ophthalmology within two weeks.</td></tr>
     </tbody>
   </table>
   <p class="src">Grades follow the International Clinical Diabetic Retinopathy severity scale. “Referable” means grade 2 and above, the threshold used in most national screening programmes.</p>
@@ -194,7 +194,7 @@
   <ol class="rules">
     <li><b>Never give a diagnosis.</b> You are reporting a screening result. The words are “this suggests you should see an eye doctor within X weeks”.</li>
     <li><b>Never reassure on a rejected image.</b> “The photo was not good enough” is not “your eyes are fine”. Say the first; never the second.</li>
-    <li><b>Never reassure on a wide confidence set.</b> Three or more grades means refer, even if the most likely grade is zero.</li>
+    <li><b>Never reassure on more than one grade.</b> Two or more grades means an eye doctor reads the photograph, even if the most likely grade is zero.</li>
     <li><b>Refer regardless of grade</b> if the patient reports sudden vision loss, floaters, flashes, eye pain, or vision that has changed in the last month. A screening photograph does not rule out a detachment or an acute glaucoma.</li>
     <li><b>Never dilate pharmacologically</b> unless you are licensed to and a prescriber has authorised it. Dim light and patience, or a clinic.</li>
     <li><b>Never change the referral timing downward</b> because the patient does not want to go. Change the plan; never the urgency.</li>

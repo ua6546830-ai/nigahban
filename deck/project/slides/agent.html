@@ -1,14 +1,16 @@
 <section id="agent" class="dark" data-transition="fade">
-<p class="eyebrow">The case manager</p>
-<h2 style="width:1560px">It does not write a recommendation. It works the case.</h2>
-<div style="display:flex; align-items:stretch; gap:16px">
-<div class="card" style="flex:1"><p class="num">READS</p><h3>The uncertainty, not the label</h3><p>If the calibrated set spans grades 2 and 3, it plans for grade 3 and says so.</p></div>
-<div class="card" style="flex:1"><p class="num">CHOOSES</p><h3>A reachable clinic</h3><p>From a directory of real institutions, filtered by city and by what the patient can pay. It cannot invent one.</p></div>
-<div class="card" style="flex:1"><p class="num">SPEAKS</p><h3>Her language, aloud</h3><p>A script in Urdu, Sindhi, Punjabi or Pashto, read out by the pharmacist — because roughly two in five adults cannot read the slip.</p></div>
-<div class="card" style="flex:1"><p class="num">CHASES</p><h3>A dated follow-up plan</h3><p>Day 3, day 10, by phone or at the counter, with the words to use.</p></div>
-<div class="card" style="flex:1"><p class="num">RE-PLANS</p><h3>When she does not go</h3><p>The failure is an input. It changes the lever — another hospital, a Saturday, an escort — instead of repeating itself.</p></div>
+<img src="/_blob/130b7e5961c6acdc2e4a1004dd148644" alt="Patient screen in Urdu explaining what the photograph shows, what it means and what to do, with a Listen button" class="shot" style="position:absolute; left:1408px; top:112px; width:384px; height:808px; object-position:top">
+<h2 style="width:1160px">It plans around whatever would stop the patient going</h2>
+<div class="panel" style="width:1140px; background:#2f5bf0; border:1px solid #2f5bf0; padding:32px 40px; gap:14px">
+<p class="lab" style="color:#fbfbfa">What the pharmacist types</p>
+<p style="font-size:38px; line-height:1.34; font-weight:500">“She says her eyes feel fine and she cannot travel alone, and a private clinic is out of reach.”</p>
 </div>
-<p class="lede" style="width:1664px">“She says her eyes are fine, she cannot travel alone, her husband works all week.” That sentence is the actual clinical problem, and it is the one the agent is pointed at.</p>
-<p class="folio"></p>
-<aside>Demo this live if the room allows. The re-plan step is the part that makes people sit up: almost every health AI product treats non-attendance as the end of its responsibility.</aside>
+<div class="row push" style="gap:56px"><div class="col top" style="width:540px; gap:8px"><h3>Reads the risk</h3><p class="soft">Grade 2 or 3 is unclear, so it plans for grade 3.</p></div><div class="col top" style="width:540px; gap:8px"><h3>Picks a clinic</h3><p class="soft">LRBT Korangi, where treatment is free, from a list of real hospitals.</p></div></div>
+<div class="row" style="gap:56px"><div class="col top" style="width:540px; gap:8px"><h3>Speaks Urdu</h3><p class="soft">The phone reads the plan aloud, for patients who cannot read a slip.</p></div><div class="col top" style="width:540px; gap:8px"><h3>Calls back</h3><p class="soft">If the patient has not gone, it asks why and changes the plan.</p></div></div>
+<p class="source" style="width:1200px">Offline it follows a written protocol. A language model can take over when connected.</p>
+<aside>Read what the pharmacist typed. She feels fine, she cannot travel alone, and she cannot pay a private clinic. A referral slip answers none of that.
+
+Nigahban does. It assumes the worse of the two possible grades, chooses a free hospital, explains it aloud in Urdu, and schedules the call. If she has not gone, it changes the plan instead of repeating it.
+
+To be exact about the AI: offline, this follows a written protocol on the device. When there is a connection, a language model can do the planning.</aside>
 </section>

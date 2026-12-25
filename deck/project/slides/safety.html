@@ -1,12 +1,20 @@
-<section id="safety" data-section="How it stays safe, how it earns, and what we need next." data-transition="fade">
-<p class="eyebrow">Safety and honest limits</p>
-<h2 style="width:1560px">What this is not, stated before anyone asks.</h2>
-<div class="kpis" style="grid-template-columns:repeat(2, 1fr)">
-<div class="kpi"><h3>It triages. It does not diagnose.</h3><p class="cap">No treatment decision is made by the model. Every amber and red case ends with a human ophthalmologist. The pharmacist’s role is to start the referral, not to replace the clinician.</p></div>
-<div class="kpi"><h3>It is tuned to miss as little as possible.</h3><p class="cap">The operating point favours sensitivity over specificity. A false alarm costs one clinic visit. A missed case costs an eye. In screening, those are not symmetric.</p></div>
-<div class="kpi"><h3>It refuses unreadable photos.</h3><p class="cap">Confidently grading an ungradable image is the main real-world failure of deployed retinal AI. A low-quality capture returns “retake”, never a grade.</p></div>
-<div class="kpi"><h3>It was trained on American eyes.</h3><p class="cap">EyePACS is a US screening population. Before any claim is made here, the model must be re-validated on Pakistani fundus images, and registered with DRAP as a medical device. That is Phase 1, not an afterthought.</p></div>
+<section id="safety" data-transition="fade">
+<h2>What we have not proven yet, and how we will</h2>
+<table>
+<tr><th style="width:24%">Open question</th><th style="width:40%">Where we stand</th><th style="width:36%">How we close it</th></tr>
+<tr><td><b>Pakistani eyes</b></td><td>Trained on US and Chinese photographs. Never tested on Pakistani patients.</td><td>Phase 1: about 5,000 local images with ICCBS</td></tr>
+<tr><td><b>Phone photographs</b></td><td>Test images came from clinic cameras. A phone lens is harder to use.</td><td>Phase 1: phone and clinic camera on the same eyes</td></tr>
+<tr><td><b>Missed disease</b></td><td>23 in 1,000 eyes went home needing a referral. 11 of 317 severe cases were missed.</td><td>At the same workload a plain risk cut-off caught 93.5% of referable eyes, against 88.3%. Test both locally.</td></tr>
+<tr><td><b>Legal status</b></td><td>A research prototype. Not registered with DRAP.</td><td>Ethics approval first, then DRAP registration</td></tr>
+</table>
+<div class="row push">
+<div class="col top grow"><h3>It refuses bad photos</h3><p class="soft">Dark or blurred images get “retake”, never a grade.</p></div>
+<div class="col top grow"><h3>Photos stay on the phone</h3><p class="soft">No upload and no account.</p></div>
+<div class="col top grow"><h3>A doctor decides treatment</h3><p class="soft">Nigahban sorts and refers. It does not diagnose.</p></div>
 </div>
-<p class="folio"></p>
-<aside>Put this slide before the business model, not at the end. Volunteering the EyePACS domain-shift limitation is the strongest credibility move in the whole deck — every informed judge is already thinking it, and naming it first turns a weakness into evidence of rigour.</aside>
+<aside>You will be thinking about the weaknesses, so here they are.
+
+It has never seen a Pakistani eye. The test photographs came from clinic cameras, and a phone lens is harder. It misses some disease, and a simpler cut-off caught more in our own test, so Phase 1 compares both rules. And it is a prototype, not a registered device.
+
+Phase 1 exists to answer the first three. Until it does, nobody should be treated on the strength of this tool, and I would say no if someone asked me to.</aside>
 </section>

@@ -85,9 +85,9 @@
 
   <div class="box">
     <h3>The claim, stated narrowly</h3>
-    <p>On 7,026 held-out EyePACS eyes, Nigahban resolves <b>55.5%</b> of
-      screenings without a specialist, at <b>87.3%</b> grade accuracy on exactly
-      those it resolves, and sends the remaining 44.5% onward. It is a triage
+    <p>On 7,026 held-out EyePACS eyes, Nigahban sends <b>96.5%</b> of
+      sight-threatening eyes to a specialist and lets 478 of every 1,000 go home.
+      Of those 478, 23 had disease that needed a referral. It is a triage
       instrument. It does not diagnose, it does not treat, and it is not a
       substitute for an ophthalmologist's examination.</p>
   </div>
@@ -267,10 +267,9 @@
     <span class="eb">Why four views</span>
     <p>Averaging four flips is not a trick to inflate accuracy — it bought 0.008
       quadratic-weighted kappa, which is nearly nothing. It bought something else:
-      the confidence sets got <b>narrower</b>, so the fraction of patients
-      resolvable without a specialist rose from 49.3% to <b>55.5%</b> at the same
-      guarantee, with accuracy on those cleared unchanged. Six more patients in
-      every hundred go home with an answer. Because the threshold is calibrated
+      the confidence sets got <b>narrower</b>, so the fraction of eyes
+      left with a single possible grade rose from 49.3% to <b>55.5%</b> at the same
+      guarantee, with accuracy on those unchanged. Because the threshold is calibrated
       on four views, the browser must also read four — and it does.</p>
   </div>
 
@@ -298,12 +297,13 @@
       <tr><td>Exact-grade accuracy</td><td class="n">73.5%</td><td class="n">strictest test</td></tr>
       <tr><td>Conformal coverage (target 90%)</td><td class="n">89.3%</td><td class="n">the guarantee holds</td></tr>
       <tr><td>Mean confidence-set size</td><td class="n">1.48</td><td class="n">of 5 grades</td></tr>
-      <tr><td>Resolved without a specialist</td><td class="n">55.5%</td><td class="n">the workload claim</td></tr>
-      <tr><td>Accuracy on those it resolved</td><td class="n">87.3%</td><td class="n">the safety claim</td></tr>
+      <tr><td>Sight-threatening eyes sent to a specialist</td><td class="n">96.5%</td><td class="n">counter rule</td></tr>
+      <tr><td>Referable eyes sent to a specialist</td><td class="n">88.3%</td><td class="n">counter rule</td></tr>
     </table>
-    <p class="small mute">Per 1,000 screenings: <b>555 resolved at the counter,
-      445 sent to an ophthalmologist.</b> The 445 are the ones the instrument
-      declines to call — not a queue it created.</p>
+    <p class="small mute">Per 1,000 eyes: <b>478 go home, 522 go to an
+      ophthalmologist.</b> An eye goes home only when a single grade of 0 or 1
+      is left. A plain risk cut-off at the same workload caught 93.5% of
+      referable eyes, so the pilot compares both rules.</p>
   </div>
 
   <div class="sec">

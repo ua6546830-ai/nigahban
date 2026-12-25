@@ -65,10 +65,10 @@ FIELDS = [
      "Retinopathy classifiers are not new — Google published one at 90% sensitivity in "
      "JAMA in 2016. Nothing from that decade of work reaches a pharmacy in Karachi. Three "
      "choices here are the actual contribution:\n\n"
-     "1. It is genuinely offline. Two 17 MB models execute in-browser; the automated test "
-     "suite loads the page with the network disabled and grades an eye. There is no "
-     "server, no account and no upload, so patient images cannot leak — not as a policy, "
-     "as an architecture.\n\n"
+     "1. It manages the referral. The case manager picks a clinic the patient can reach "
+     "and afford, writes the letter, books the follow-up calls and re-plans when the "
+     "patient does not go. Offline graders already exist (Remidio Medios in India); we "
+     "found no product that does this part.\n\n"
      "2. It refuses. Conformal prediction converts accuracy into a calibrated \u201cI "
      "don't know\u201d, which is what makes an AI safe in non-specialist hands.\n\n"
      "3. It is designed for the patient, not the operator: Urdu patient screen, a printed "
@@ -83,21 +83,20 @@ FIELDS = [
      "• AUC, sight-threatening disease (grade ≥ 3) — 0.961\n"
      "• Quadratic-weighted kappa across 5 grades — 0.741\n"
      "• Conformal coverage against a 90% target — 89.3%\n"
-     "• Resolved without a specialist — 55.5%\n"
-     "• Grade accuracy on exactly those it resolved — 87.3%\n\n"
+     "• Sight-threatening eyes sent to a specialist by the counter rule — 96.5%\n"
+     "• Referable eyes sent to a specialist by the counter rule — 88.3%\n\n"
      "Other ocular findings — 1,158 held-out ODIR-5K eyes: macro AUC 0.878; cataract "
      "0.985, pathological myopia 0.998, glaucoma 0.942, AMD 0.937.\n\n"
-     "Per 1,000 screenings: 555 resolved at the counter, 445 sent onward.\n\n"
+     "Per 1,000 eyes: 478 go home, 23 of them with referable disease that was missed, "
+     "and 522 go to a specialist.\n\n"
      "Not yet validated: no prospective study, no Pakistani cohort, no real-world camera "
-     "trial. A single-site pilot is the next milestone."),
+     "trial. Validation on about 5,000 Pakistani images is next."),
 
     ("8", "Impact", "≈110 words",
      "If a pharmacy screens 20 patients with diabetes a month, the held-out figures say "
-     "about 11 of them get an answer at the counter and about 9 are referred — with the "
-     "referrals being the eyes the instrument declined to call rather than a queue it "
-     "invented.\n\n"
-     "The scarce resource in Pakistani eye care is specialist time, and Nigahban does not "
-     "consume any of it until a patient genuinely needs it. Because the tool costs nothing "
+     "about 10 of them go home with a routine recall and about 10 are referred.\n\n"
+     "The scarce resource in Pakistani eye care is specialist time, and with Nigahban "
+     "a specialist reads 522 eyes in place of 1,000. Because the tool costs nothing "
      "to run per screening, needs no connectivity and adds no trip for the patient, the "
      "cost of finding one case of referable retinopathy falls to the price of the "
      "photograph.\n\n"
@@ -126,26 +125,37 @@ SPARE = [
      "would be sought before any deployment beyond a supervised pilot. The tool states on "
      "screen that it is a screening check and not a diagnosis."),
     ("What support are you seeking?",
-     "A clinical partner for a single-site prospective pilot (approximately 300 eyes, read "
-     "in parallel by an ophthalmologist), access to a low-cost fundus camera, and "
-     "introductions to a pharmacy chain willing to run the pilot at the counter."),
+     "From ICCBS: incubation, access to about 5,000 Pakistani retinal images and an ethics "
+     "route for the validation study. From PharmEvo: introductions to 50 Karachi pharmacy "
+     "counters for the pilot. Also two co-founders, an ophthalmologist and a hardware engineer."),
     ("Business model, if asked",
-     "The screening tool is free and open-source. Revenue, if the pilot works, comes from "
-     "the camera hardware bundle and a per-site support subscription for pharmacy chains — "
-     "not from the patient, and never from the image."),
+     "The code is open-source. First, a diabetes-care company sponsors screening as a "
+     "patient-support programme. Next, patient-paid screens at a planned PKR 200–300, with a "
+     "share for the pharmacy. Later, a consented, de-identified registry for the health "
+     "ministry and researchers. Prices are assumptions the pilot will test."),
 ]
 
 FOUNDER = [("Name", "Uzair Ahmad"),
            ("Qualification",
             "Pharm.D, Federal Urdu University of Arts, Science & Technology (FUUAST), "
             "Karachi"),
-           ("Experience", """Pharm.D, Federal Urdu University of Arts, Science & Technology (FUUAST), Karachi.
+           ("Experience", """Pharm.D, Federal Urdu University of Arts, Science & Technology (FUUAST), Karachi, graduated December 2026; pharmacy council registration applied for. Diploma in Brand Management & Marketing, IBA Karachi (2024). Google Project Management Professional Certificate (2024). Cybersecurity & Ethical Hacking, NED University (in progress).
 
-Sole builder of Nigahban, end to end: dataset preparation, model training and calibration, the browser application, the offline runtime, and the clinical framing. Both models were trained on four CPU cores with no GPU — a MobileNetV3-Large diabetic-retinopathy grader (0.911 referable AUC on 7,026 held-out EyePACS eyes) and an 8-class ocular model (0.878 macro AUC on 1,158 held-out ODIR-5K eyes) — then exported to ONNX and wrapped in a split-conformal layer so the tool defers to a specialist rather than guessing. The whole project is open-source, with 36 automated browser assertions covering the counter workflow and a full offline run.
+CLINICAL & REGULATORY
+Clinical Pharmacist Intern, Patel Hospital and Naimat Begum Hospital (Nov 2023 – Feb 2025) — ward and dispensing rotations; the last check before the patient.
+Regulatory & Forensic Intern, Provisional Drug Testing Laboratory (Jul – Aug 2025) — testing whether a medicine is what its label says. HPLC techniques and applications workshop, PCSIR (2024).
 
-Independent builder and designer: several shipped web products and marketing systems, listed at uzair-portfolio-murex.vercel.app. Writes and publishes on pharmacy practice and health technology as @dr.uzair.m.ahmad.
+INDUSTRY
+Marketing Intern, Cardio Division, PharmEvo, Karachi (Jun – Jul 2026) — carried trial evidence through to a field campaign.
 
-[ADD YOUR OWN: hospital and community pharmacy rotations, internships, any employment or research assistantship, with dates. The form expects these and I have not invented them.]""")]
+LEADERSHIP
+President, FUUAST Pharmacy Society (Mar 2024 – 2026, two-year tenure) — restarted an inactive society and ran its cabinet, three committees and 60+ volunteers. Led Summer Skills Catalyst '26, a free programme that trained 127+ students.
+Digital Marketing & Social Media Manager, freelance and Zen Vacation Homes (Apr 2019 – present, remote).
+
+BUILDING
+Eleven shipped builds, seven of them clinical, each labelled with the stage it is honestly at: Nigahban (offline diabetic retinopathy screening), AMR-Shield PK (antibiotic exposure history), Samjha Rx (prescriptions in plain Urdu), DiVascura, AMR Pulse, BP Passport, MindPause AI. Nigahban was built solo end to end — CPU-only model training and conformal calibration, the offline browser application, and the clinical framing — and is open-source.
+
+Portfolio: uzair-portfolio-murex.vercel.app""")]
 
 LINKS = [("Live tool", "deployed from github.com/ua6546830-ai/nigahban"),
          ("Source code", "github.com/ua6546830-ai/nigahban"),
@@ -154,9 +164,9 @@ LINKS = [("Live tool", "deployed from github.com/ua6546830-ai/nigahban"),
 
 ONE_SENTENCE = (
     "Nigahban is an offline AI that grades diabetic retinopathy from a retina photograph "
-    "at a Pakistani pharmacy counter in under a second, resolves 55.5% of screenings "
-    "without a specialist at 87.3% accuracy on those it resolves, and refers the rest — "
-    "because it is built to say \u201cI don't know\u201d.")
+    "at a Pakistani pharmacy counter in under a second, sends 96.5% of "
+    "sight-threatening eyes to a specialist, and follows each referred patient until "
+    "they have been seen.")
 
 
 def count(t):

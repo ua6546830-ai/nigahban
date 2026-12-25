@@ -11,7 +11,7 @@
       "project/deck.css"
     ]
   },
-  "title": "Nigahban \u2014 HealthaCon Pitch",
+  "title": "Nigahban — HealthaCon Pitch",
   "cover": "cover",
   "order": [
     "cover",
@@ -20,53 +20,62 @@
     "why-fails",
     "real-failure",
     "insight",
+    "channel",
     "solution",
     "agent",
-    "channel",
-    "pipeline",
-    "uncertainty",
-    "model",
-    "results",
-    "triage",
-    "safety",
-    "demo",
     "film",
+    "uncertainty",
+    "workload",
+    "results",
+    "landscape",
+    "safety",
     "business",
     "roadmap",
+    "team",
     "ask",
-    "film-script",
-    "film-script-2"
+    "triage",
+    "pipeline",
+    "sources",
+    "film-script"
   ],
   "sections": {
     "s1": {
-      "description": "Pakistan leads the world in diabetes, and almost none of it is screened.",
-      "start": "scale"
+      "description": "One in three adults has diabetes, their eyes go unchecked, and most who are referred never go.",
+      "start": "cover"
     },
     "s2": {
-      "description": "Screening is solved; the referral after it is not.",
-      "start": "real-failure"
+      "description": "Detection is solved; reaching the patient is the open problem, and the pharmacy is where to do it.",
+      "start": "insight"
     },
     "s3": {
-      "description": "What we built: two models, a calibration layer and an agent.",
-      "start": "pipeline"
+      "description": "What Nigahban does at the counter, from photo to follow-up.",
+      "start": "solution"
     },
     "s4": {
-      "description": "How it stays safe, how it earns, and what we need next.",
-      "start": "safety"
+      "description": "What the tests show, who else is in the field, and what is still unproven.",
+      "start": "uncertainty"
     },
     "s5": {
-      "description": "Appendix: the patient explainer, word for word, in Urdu and English.",
-      "start": "film-script"
+      "description": "How it earns, the 24-month plan, who is building it and what we need.",
+      "start": "business"
+    },
+    "s6": {
+      "description": "Appendix: protocol, model, sources and the film transcript.",
+      "start": "triage"
     }
   },
   "faces": {
-    "newsreader": {
-      "family": "Newsreader",
-      "href": "https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300..700;1,300..600&family=Inter:wght@400;500;600;700&display=swap"
+    "poppins": {
+      "family": "Poppins",
+      "href": "https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     },
     "inter": {
       "family": "Inter",
-      "href": "https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300..700;1,300..600&family=Inter:wght@400;500;600;700&display=swap"
+      "href": "https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     },
     "noto-nastaliq-urdu": {
       "family": "Noto Nastaliq Urdu",

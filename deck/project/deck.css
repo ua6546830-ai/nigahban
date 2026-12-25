@@ -1,152 +1,83 @@
-/* Nigahban — Newsreader display over Inter, bone paper and deep ink.
-   Editorial-clinical: the look of an institute monograph, not a SaaS deck. */
+/* Nigahban pitch, in the product's own brand: Poppins over Inter, with
+   JetBrains Mono for labels and data. Ink, paper and one blue.
+   Amber marks "unsure" and red marks "missed"; neither is decoration. */
 :root{
-  --ink:#0F1A1C;
-  --ink-2:#16262A;
-  --paper:#F5F1E8;
-  --paper-2:#FBF8F1;
-  --amber:#E0953A;
-  --amber-ink:#9A5416;
-  --teal:#14534F;
-  --muted-light:#4C5558;
-  --muted-dark:#9FB0B2;
-  --line-light:#E0D8C8;
-  --line-dark:#26393C;
+  --ink:#0b0d14; --ink2:#161b29; --paper:#f1f1ef; --white:#fbfbfa;
+  --blue:#2f5bf0; --lite:#8fadff; --amber:#e08a1e; --red:#c8281c;
+  --mute:#4d5468; --mute-d:#a9b1c6; --line:#d5d6d3; --line-d:#2b3248;
 }
-
+body{ font-family:'Inter',Arial,sans-serif; font-variant-numeric:tabular-nums; }
 section{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:'Inter', Arial, sans-serif;
-  padding:120px 128px 152px;
-  display:flex;
-  flex-direction:column;
-  gap:38px;
   counter-increment:page;
-  font-variant-numeric:tabular-nums;
+  background:var(--paper); color:var(--ink);
+  padding:112px 128px 160px;
+  display:flex; flex-direction:column; gap:34px;
 }
-h1,h2,h3{ font-family:'Newsreader', Georgia, serif; font-weight:500; }
-h1{ font-size:132px; line-height:0.98; letter-spacing:-4px; }
-h2{ font-size:74px; line-height:1.06; letter-spacing:-1.6px; }
-h3{ font-size:31px; line-height:1.22; letter-spacing:-.3px; font-weight:600; }
-p { font-size:27px; line-height:1.45; }
+section::after{
+  content:counter(page); position:absolute; right:128px; bottom:64px;
+  font-family:'JetBrains Mono',monospace; font-size:24px; line-height:1.2; color:var(--mute);
+}
+.dark{ background:var(--ink); color:var(--white); }
+.dark::after{ color:var(--mute-d); }
+.cover::after{ content:none; }
+.blue{ background:var(--blue); color:var(--white); justify-content:center; }
+.blue::after{ color:var(--white); }
 
-/* ---- dark variant ---- */
-.dark{ background:var(--ink); color:var(--paper); }
-.dark p{ color:var(--muted-dark); }
-.dark .eyebrow{ color:var(--amber); }
-.dark .card{ background:var(--ink-2); border:1px solid var(--line-dark); }
-.dark .card h3{ color:var(--paper); }
-.dark .card .num{ color:var(--amber); }
-.dark .rule{ background:var(--amber); }
-.dark table{ color:var(--paper); }
-
-/* ---- the eyebrow sits above a hairline, like a running head ---- */
-.eyebrow{
-  font-family:'Inter', Arial, sans-serif;
-  font-size:21px; font-weight:600; letter-spacing:3.4px;
-  color:var(--amber-ink); text-transform:uppercase;
+h1,h2,h3{ font-family:'Poppins',Arial,sans-serif; }
+h1{ font-size:164px; line-height:1; font-weight:700; letter-spacing:-6px; }
+h2{ font-size:60px; line-height:1.12; font-weight:700; letter-spacing:-1.6px; }
+h3{ font-size:32px; line-height:1.22; font-weight:600; letter-spacing:-.4px; }
+p{ font-size:28px; line-height:1.42; }
+.lab{
+  font-family:'JetBrains Mono',monospace; font-size:24px; line-height:1.25;
+  font-weight:500; color:var(--blue);
 }
-.lede{
-  font-family:'Newsreader', Georgia, serif;
-  font-size:37px; font-weight:300; line-height:1.38; letter-spacing:-.4px;
-  color:var(--muted-light);
+.dark .lab{ color:var(--lite); }
+.blue .lab{ color:var(--white); }
+.soft{ color:var(--mute); }
+.dark .soft{ color:var(--mute-d); }
+.lead{ font-size:34px; line-height:1.38; }
+.fig{
+  font-family:'Poppins',Arial,sans-serif; font-weight:700;
+  font-size:88px; line-height:1; letter-spacing:-3px;
 }
-.dark .lede{ color:var(--muted-dark); }
-
-/* ---- cards: a top accent rule, no boxed-in SaaS look ---- */
-.cards{ display:flex; gap:28px; }
-.card{
-  flex:1;
-  background:var(--paper-2);
-  border:1px solid var(--line-light);
-  border-top:3px solid var(--amber-ink);
-  border-radius:4px;
-  padding:34px 32px 36px;
-  display:flex; flex-direction:column; gap:13px;
+.fig-xl{
+  font-family:'Poppins',Arial,sans-serif; font-weight:700;
+  font-size:240px; line-height:.95; letter-spacing:-11px; color:var(--blue);
 }
-.card p{ font-size:25px; line-height:1.42; color:var(--muted-light); }
-.card .num{
-  font-family:'Inter', Arial, sans-serif;
-  font-size:18px; font-weight:700; color:var(--amber-ink);
-  letter-spacing:2.6px;
-}
-.dark .card{ border-top:3px solid var(--amber); }
-
-/* ---- figures ---- */
-.kpis{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
-.kpi{
-  background:var(--paper-2); border:1px solid var(--line-light);
-  border-top:3px solid var(--teal); border-radius:4px;
-  padding:34px 32px; display:flex; flex-direction:column; gap:8px;
-}
-.dark .kpi{ background:var(--ink-2); border:1px solid var(--line-dark); border-top:3px solid var(--amber); }
-.kpi .figure{
-  font-family:'Newsreader', Georgia, serif;
-  font-size:108px; font-weight:400; line-height:1; color:var(--ink);
-  letter-spacing:-3px;
-}
-.dark .kpi .figure{ color:var(--amber); }
-.kpi .cap{ font-size:24px; line-height:1.35; color:var(--muted-light); }
-.dark .kpi .cap{ color:var(--muted-dark); }
-.kpi h3{ font-size:29px; }
-
-.rule{ height:3px; width:112px; background:var(--amber-ink); }
-
-/* ---- running foot ---- */
+.dark .fig-xl{ color:var(--lite); }
 .source{
-  position:absolute; left:128px; bottom:60px; right:420px;
-  font-size:19px; line-height:1.4; color:#78807F;
+  position:absolute; left:128px; bottom:64px; width:1480px;
+  font-size:24px; line-height:1.2; color:var(--mute);
 }
-.dark .source{ color:#6E7D7F; }
-.folio{
-  position:absolute; right:128px; bottom:60px;
-  font-size:19px; color:#78807F; letter-spacing:1.6px;
+.dark .source{ color:var(--mute-d); }
+.blue .source{ color:var(--white); }
+
+.row{ display:flex; gap:48px; }
+.col{ display:flex; flex-direction:column; gap:14px; }
+.grow{ flex:1; }
+.push{ margin-top:auto; }
+/* a rule above a block of text: the deck's only divider */
+.top{ border-top:2px solid var(--ink); padding-top:22px; }
+.dark .top{ border-top:2px solid var(--line-d); }
+.panel{
+  background:var(--white); border:1px solid var(--line); border-radius:20px;
+  padding:34px 36px; box-sizing:border-box; display:flex; flex-direction:column; gap:14px;
 }
-.dark .folio{ color:#6E7D7F; }
+.dark .panel{ background:var(--ink2); border:1px solid var(--line-d); }
+.shot{ border-radius:24px; border:1px solid var(--line); object-fit:cover; }
+.dark .shot{ border:1px solid var(--line-d); }
+.eye{ border-radius:50%; object-fit:cover; }
 
-table{
-  font-family:'Inter', Arial, sans-serif; font-size:26px; color:var(--ink);
-  border-collapse:collapse; text-align:left;
-}
-table td{
-  padding:20px 32px 20px 0; border-bottom:1px solid var(--line-light);
-  vertical-align:middle; line-height:1.38;
-}
-table td:first-child{ font-weight:600; }
-table td:last-child{ color:var(--muted-light); font-size:23px; padding-right:0; }
-table tr:first-child td{ border-top:3px solid var(--ink); }
-.dark table td{ border-bottom-color:var(--line-dark); }
-.dark table td:last-child{ color:var(--muted-dark); }
-.dark table tr:first-child td{ border-top-color:var(--amber); }
+table{ font-size:26px; line-height:1.36; width:1664px; color:var(--ink); }
+td,th{ padding:15px 18px; text-align:left; }
+th{ color:var(--mute); font-weight:500; }
 
-/* a denser table, for the two slides that carry a real protocol grid */
-table.tight td{ padding:14px 28px 14px 0; }
-table.tight th{ padding:0 28px 13px 0; font-weight:600; vertical-align:bottom; }
-
-.pill{
-  font-family:'Inter', Arial, sans-serif;
-  font-size:22px; font-weight:600; padding:9px 20px;
-  border-radius:3px; background:var(--amber-ink); color:var(--paper);
-  align-self:flex-start; letter-spacing:1.4px; text-transform:uppercase;
-}
-.pill-teal{ background:var(--teal); }
-
-/* ---- the vessel motif, used as a quiet watermark ---- */
-.motif{ position:absolute; opacity:0.07; }
-.dark .motif{ opacity:0.13; }
-
-/* ---- Urdu: Nastaliq needs the air, so it gets a line-height of its own ---- */
 .ur{
-  font-family:'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
-  direction:rtl; text-align:right;
-  color:var(--ink);
+  font-family:'Noto Nastaliq Urdu',serif; direction:rtl; text-align:right;
+  line-height:2;
 }
-.dark .ur{ color:var(--paper); }
 
-.credit{
-  font-family:'Inter', Arial, sans-serif;
-  font-size:23px; color:var(--muted-dark); letter-spacing:.2px;
-}
-.credit b{ color:var(--paper); font-weight:600; }
-.folio::after{ content: "NIGAHBAN \2014 DR UZAIR AHMAD, Pharm.D"; }
+/* charts wipe in once, left to right, when the slide arrives */
+@keyframes wipe{ from{ opacity:0; clip-path:inset(0 100% 0 0) } to{ opacity:1; clip-path:inset(0 0 0 0) } }
+.wipe{ animation:wipe .9s ease-out both; }

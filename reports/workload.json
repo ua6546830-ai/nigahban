@@ -1,0 +1,21 @@
+{
+  "n": 7026,
+  "cutoff": 0.237,
+  "referable_eyes": 1375,
+  "severe_eyes": 317,
+  "per_1000": {
+    "home": 477.5,
+    "home_correct": 454.6,
+    "home_missed": 22.9,
+    "to_specialist": 522.5,
+    "single_referable_grade": 77.4,
+    "unsure": 445.1
+  },
+  "sensitivity_referable": 0.8829,
+  "sensitivity_severe": 0.9653,
+  "specificity_referable": 0.5652,
+  "same_workload_plain_cutoff": {
+    "sensitivity_referable": 0.9345,
+    "sensitivity_severe": 0.9748
+  }
+}

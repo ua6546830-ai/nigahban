@@ -1,12 +1,30 @@
 <section id="uncertainty" class="dark" data-transition="fade">
-<p class="eyebrow">The part that is actually novel</p>
-<h2 style="width:1600px">The scarce resource is not model capacity. It is the 3,500 ophthalmologists.</h2>
-<div class="cards">
-<div class="card"><p class="num">THE PROBLEM</p><h3>A softmax is not a probability</h3><p>Neural networks are confidently wrong. “87% sure it is grade 2” is a number with no guarantee attached, and a screening programme cannot be built on it.</p></div>
-<div class="card"><p class="num">WHAT WE DO</p><h3>Conformal prediction</h3><p>Calibrated on a held-out split, the model returns a <i>set</i> of grades that contains the truth at a stated rate — 90% here — whatever the network’s own miscalibration.</p></div>
-<div class="card"><p class="num">WHY IT MATTERS</p><h3>A defensible deferral rule</h3><p>One grade in the set, and the screen resolves at the counter. More than one, and it goes to a specialist. That is a workload policy with a proof behind it, not a threshold someone picked.</p></div>
+<h2>When the model is unsure, the patient sees a doctor</h2>
+<div class="row" style="gap:32px">
+<div class="panel" style="width:816px; gap:26px; padding:34px 38px">
+<p class="lab">Eye A</p>
+<div class="row" style="gap:36px; align-items:center">
+<img src="/_blob/39621b9f5f880e09f959b9a9e87b3c61" alt="Retina photograph of an eye graded 0 by the human grader" class="eye" style="width:220px; height:220px">
+<div style="position:relative; width:480px; height:258px"><p style="position:absolute; left:0px; top:0px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 0</p><div class="wipe" style="position:absolute; left:120px; top:2px; width:201px; height:30px; background:#8fadff; border-radius:4px"></div><p style="position:absolute; left:390px; top:0px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:600">67%</p><p style="position:absolute; left:0px; top:52px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 1</p><div class="wipe" style="position:absolute; left:120px; top:54px; width:57px; height:30px; background:#59627e; border-radius:4px"></div><p style="position:absolute; left:390px; top:52px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:400">19%</p><p style="position:absolute; left:0px; top:104px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 2</p><div class="wipe" style="position:absolute; left:120px; top:106px; width:34px; height:30px; background:#59627e; border-radius:4px"></div><p style="position:absolute; left:390px; top:104px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:400">11%</p><p style="position:absolute; left:0px; top:156px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 3</p><div class="wipe" style="position:absolute; left:120px; top:158px; width:7px; height:30px; background:#59627e; border-radius:4px"></div><p style="position:absolute; left:390px; top:156px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:400">2%</p><p style="position:absolute; left:0px; top:208px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 4</p><div class="wipe" style="position:absolute; left:120px; top:210px; width:4px; height:30px; background:#59627e; border-radius:4px"></div><p style="position:absolute; left:390px; top:208px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:400">0%</p><div style="position:absolute; left:191px; top:-10px; width:2px; height:268px; background:#fbfbfa"></div></div>
 </div>
-<p class="lede" style="width:1664px">It lets us answer the only question a health ministry will ask: for every thousand people screened, how many of your scarce specialists does this actually consume?</p>
-<p class="folio"></p>
-<aside>This is the technical contribution worth defending in the Q&A. Nobody deploying retinal AI in South Asia publishes a coverage guarantee; they publish an AUC and pick a threshold. Measured numbers are on the next slide.</aside>
+<h3 style="font-size:38px; color:#8fadff">One grade left: go home</h3>
+<p class="soft">Only grade 0 clears the line, and the human grader agreed. Come back in 12 months.</p>
+</div>
+<div class="panel" style="width:816px; gap:26px; padding:34px 38px">
+<p class="lab">Eye B</p>
+<div class="row" style="gap:36px; align-items:center">
+<img src="/_blob/8bdfda8ed7ae8b40c4f0feeb209401a2" alt="Retina photograph of an eye graded 2 by the human grader, which the model alone would have called grade 0" class="eye" style="width:220px; height:220px">
+<div style="position:relative; width:480px; height:258px"><p style="position:absolute; left:0px; top:0px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 0</p><div class="wipe" style="position:absolute; left:120px; top:2px; width:106px; height:30px; background:#f0a640; border-radius:4px"></div><p style="position:absolute; left:390px; top:0px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:600">35%</p><p style="position:absolute; left:0px; top:52px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 1</p><div class="wipe" style="position:absolute; left:120px; top:54px; width:86px; height:30px; background:#f0a640; border-radius:4px"></div><p style="position:absolute; left:390px; top:52px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:600">29%</p><p style="position:absolute; left:0px; top:104px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 2</p><div class="wipe" style="position:absolute; left:120px; top:106px; width:83px; height:30px; background:#f0a640; border-radius:4px"></div><p style="position:absolute; left:390px; top:104px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:600">28%</p><p style="position:absolute; left:0px; top:156px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 3</p><div class="wipe" style="position:absolute; left:120px; top:158px; width:21px; height:30px; background:#59627e; border-radius:4px"></div><p style="position:absolute; left:390px; top:156px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:400">7%</p><p style="position:absolute; left:0px; top:208px; width:110px; font-size:24px; line-height:1.4; margin:0">Grade 4</p><div class="wipe" style="position:absolute; left:120px; top:210px; width:5px; height:30px; background:#59627e; border-radius:4px"></div><p style="position:absolute; left:390px; top:208px; width:80px; text-align:right; font-size:24px; line-height:1.4; margin:0; font-weight:400">2%</p><div style="position:absolute; left:191px; top:-10px; width:2px; height:268px; background:#fbfbfa"></div></div>
+</div>
+<h3 style="font-size:38px; color:#f0a640">Three grades left: see a doctor</h3>
+<p class="soft">Its best guess was grade 0. The human grader said 2, so the best guess alone would have missed it.</p>
+</div>
+</div>
+<p class="lead push" style="width:1640px">Any grade above the white line stays possible. The line is set so the true grade is kept 9 times in 10. On test eyes it was kept 89.3% of the time.</p>
+<p class="source">Split conformal prediction, cut-off 23.7%. Both eyes are from the held-out test set.</p>
+<aside>This is the technical idea, and it is simple. The model does not give me one answer. It gives me every grade it cannot rule out.
+
+Eye A: only grade zero is left, so the patient goes home. Eye B is a real mistake. The model's best guess was healthy, and it was wrong. But three grades were still possible, so our rule sends that patient to a doctor.
+
+The method is called conformal prediction. We asked for ninety percent coverage and measured eighty-nine point three on eyes it had never seen.</aside>
 </section>

@@ -1,16 +1,23 @@
-<section id="pipeline" data-section="What we built and how well it screens." data-transition="fade">
-<p class="eyebrow">Architecture</p>
-<h2 style="width:1500px">The whole sensor fits in a browser tab.</h2>
-<div style="display:flex; align-items:center; gap:14px">
-<div class="card" style="flex:1"><p class="num">INPUT</p><h3>Retina photo</h3><p>Phone lens or any handheld fundus camera the site owns.</p></div>
-<x-shape kind="arrow-right" style="width:48px; height:24px; background:#D98A2B"></x-shape>
-<div class="card" style="flex:1"><p class="num">PREPARE</p><h3>Crop &amp; gate</h3><p>Disc found, squared, 224 px. Focus, coverage and exposure measured — an unreadable photo is refused, not guessed.</p></div>
-<x-shape kind="arrow-right" style="width:48px; height:24px; background:#D98A2B"></x-shape>
-<div class="card" style="flex:1"><p class="num">TWO MODELS</p><h3>Severity + disease</h3><p>MobileNetV3 graded 0–4 on EyePACS; a second on ODIR-5K for seven other causes of blindness. 4.2 M parameters each.</p></div>
-<x-shape kind="arrow-right" style="width:48px; height:24px; background:#D98A2B"></x-shape>
-<div class="card" style="flex:1"><p class="num">CALIBRATE</p><h3>A set, not a guess</h3><p>Conformal prediction turns the output into a set with a coverage guarantee, and hands the ambiguous ones to a human.</p></div>
+<section id="pipeline" data-transition="fade">
+<p class="lab">Appendix</p>
+<h2>How the model works</h2>
+<div style="display:flex; align-items:center; gap:30px">
+<div class="panel" style="width:360px; padding:28px 28px"><p class="lab">Check</p><h3 style="font-size:29px">Is it readable?</h3><p class="soft" style="font-size:25px">Focus, light and coverage are measured before any grading.</p></div><x-shape kind="arrow-right" style="width:44px; height:24px; background:#2f5bf0"></x-shape>
+<div class="panel" style="width:360px; padding:28px 28px"><p class="lab">Grade</p><h3 style="font-size:29px">Severity, 0 to 4</h3><p class="soft" style="font-size:25px">MobileNetV3, 4.2M parameters, trained on EyePACS.</p></div><x-shape kind="arrow-right" style="width:44px; height:24px; background:#2f5bf0"></x-shape>
+<div class="panel" style="width:360px; padding:28px 28px"><p class="lab">Look wider</p><h3 style="font-size:29px">Five more diseases</h3><p class="soft" style="font-size:25px">Second model, trained on ODIR-5K. AUC 0.878.</p></div><x-shape kind="arrow-right" style="width:44px; height:24px; background:#2f5bf0"></x-shape>
+<div class="panel" style="width:360px; padding:28px 28px"><p class="lab">Decide</p><h3 style="font-size:29px">Which grades remain</h3><p class="soft" style="font-size:25px">Conformal prediction at a 90% coverage target.</p></div>
 </div>
-<p class="lede" style="width:1664px">Identical preprocessing in Python and JavaScript, so the browser sees exactly what training saw. Nothing is uploaded; there is no server to call and no per-scan cost.</p>
-<p class="folio"></p>
-<aside>The gate and the calibration are the two steps that student projects skip, and they are the two that decide whether a screening tool is safe to put in front of a patient.</aside>
+<table style="font-size:25px">
+<tr><th style="width:30%">Choice</th><th style="width:70%">Reason</th></tr>
+<tr><td><b>A small model</b></td><td>17 MB, so it runs in a phone browser. Twice as fast as EfficientNet-B0 here.</td></tr>
+<tr><td><b>Four views of each eye</b></td><td>Averaging flipped copies raised single-grade answers from 49.3% to 55.5% of eyes.</td></tr>
+<tr><td><b>Ordered grades</b></td><td>Mistaking grade 3 for 0 is penalised more than mistaking it for 4.</td></tr>
+<tr><td><b>Image only</b></td><td>Age and sex raise the score, but let the model guess without looking at the retina.</td></tr>
+</table>
+<p class="source">The ocular model is weaker: macro F1 0.551 on 1,158 eyes. It supports the grade and does not decide the referral.</p>
+<aside>Backup slide for a technical judge.
+
+If asked why not a bigger model: the constraint is a mid-range phone with no internet. A model that needs a server does not solve this problem.
+
+If asked about the second model: it is a supporting signal, and it is weaker. I would not refer someone on it alone.</aside>
 </section>

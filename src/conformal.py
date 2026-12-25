@@ -33,7 +33,7 @@ def evaluate(probs: np.ndarray, y: np.ndarray, qhat: float) -> dict:
     sizes = sets.sum(1)
     covered = sets[np.arange(len(y)), y]
     singleton = sizes == 1
-    # Deferral: keep the cases the model resolves to one label, send the rest to a human
+    # Accuracy where one grade is left. Not the counter rule: see goes_home().
     keep_acc = float((probs[singleton].argmax(1) == y[singleton]).mean()) if singleton.any() else float("nan")
     base_acc = float((probs.argmax(1) == y).mean())
     return {
@@ -49,12 +49,25 @@ def evaluate(probs: np.ndarray, y: np.ndarray, qhat: float) -> dict:
     }
 
 
-def workload(res: dict, per_1000: int = 1000) -> dict:
-    """Translate the policy into the number that actually matters to a health system."""
-    deferred = res["deferred_fraction"] * per_1000
+def goes_home(probs: np.ndarray, qhat: float) -> np.ndarray:
+    """The counter rule: home only if one grade is left and it is 0 or 1.
+
+    A single grade of 2, 3 or 4 is a confident answer, and the answer is that
+    the patient needs an ophthalmologist. It is not a case resolved without one.
+    """
+    sets = predict_sets(probs, qhat)
+    return (sets.sum(1) == 1) & (sets.argmax(1) <= 1)
+
+
+def workload(probs: np.ndarray, y: np.ndarray, qhat: float) -> dict:
+    """The counter rule, in the numbers that matter to a health system."""
+    home, ref, severe = goes_home(probs, qhat), y >= 2, y >= 3
+    per = lambda m: round(1000 * float(m.mean()))
     return {
-        "screens": per_1000,
-        "sent_to_ophthalmologist": round(deferred),
-        "resolved_without_a_specialist": round(per_1000 - deferred),
-        "specialist_load_reduction_pct": round(100 * (1 - res["deferred_fraction"]), 1),
+        "screens": 1000,
+        "sent_home": per(home),
+        "sent_home_missed_referable": per(home & ref),
+        "sent_to_ophthalmologist": 1000 - per(home),
+        "sensitivity_referable": round(float((~home & ref).sum() / ref.sum()), 4),
+        "sensitivity_sight_threatening": round(float((~home & severe).sum() / severe.sum()), 4),
     }

@@ -5,7 +5,8 @@ cut-off and that grade is 0 or 1. Every other eye goes to an ophthalmologist.
 
 Reads per-eye probabilities (npz with p [n,5] and y [n], averaged over the four
 views) for the held-out EyePACS test set, takes the conformal cut-off from
-reports/evaluation.json, and writes reports/workload.json.
+reports/evaluation.json, writes reports/workload.json and refreshes the
+workload block inside evaluation.json.
 
     python src/workload.py test_probs.npz
 """
@@ -15,15 +16,17 @@ import sys
 
 import numpy as np
 
+import conformal as C
+
 d = np.load(sys.argv[1])
 p, y = d["p"], d["y"]
 reports = pathlib.Path(__file__).resolve().parent.parent / "reports"
 ev = json.loads((reports / "evaluation.json").read_text())["diabetic_retinopathy"]
-thr = 1 - ev["conformal"]["qhat"]
-keep = p >= thr
-size, top = keep.sum(1), p.argmax(1)
-only = np.where(size == 1, keep.argmax(1), -1)
-home = (only == 0) | (only == 1)
+qhat = ev["conformal"]["qhat"]
+thr = 1 - qhat
+keep = C.predict_sets(p, qhat)
+only = np.where(keep.sum(1) == 1, keep.argmax(1), -1)
+home = C.goes_home(p, qhat)
 ref, severe, n = y >= 2, y >= 3, len(y)
 per1000 = lambda m: round(1000 * float(m.sum()) / n, 1)
 
@@ -46,4 +49,8 @@ out = {
 }
 dst = reports / "workload.json"
 dst.write_text(json.dumps(out, indent=2) + "\n")
+full = json.loads((reports / "evaluation.json").read_text())
+full["diabetic_retinopathy"]["workload_per_1000"] = C.workload(p, y, qhat)
+full["ocular_disease"].pop("workload_per_1000", None)
+(reports / "evaluation.json").write_text(json.dumps(full, indent=2))
 print(json.dumps(out, indent=2))

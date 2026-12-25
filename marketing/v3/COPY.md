@@ -29,7 +29,7 @@ phrases that matter — *diabetic retinopathy screening*, *offline AI*,
 | 05 | The turn | So I stopped designing for the clinic · mascot `idea` |
 | 06 | The product | The phone, grading offline |
 | 07 | The part after | Clinic named, cost quoted, read in Urdu, call on day 10 |
-| 08 | Honest about it | 0.911 referable AUC, 0.961 sight-threatening, 56% resolved without a specialist, no clinical validation |
+| 08 | Honest about it | 0.911 referable AUC, 0.961 sight-threatening, 522 of 1,000 eyes sent to a specialist, no clinical validation |
 | 09 | The whole thing | The recap, five lines, built to be screenshotted and sent |
 | 10 | Nigahban | The one ask: comment NIGAHBAN · mascot `present` |
 
@@ -52,7 +52,7 @@ the app, and an illustrated pharmacist character.*
 | ~15 ophthalmologists per million | Pakistan ophthalmic workforce estimates |
 | 1 per 66,000 people | Arithmetic on the line above |
 | 90.3% sensitivity, 98.1% specificity, 128,175 images, 54 graders | Gulshan et al., *JAMA* 2016;316(22):2402–2410 |
-| 0.911 referable AUC, 0.961 sight-threatening AUC, 0.741 QWK, 89.3% conformal coverage, 55.5% resolved without a specialist | This repo, 7,026 held-out EyePACS eyes, `reports/evaluation.json` |
+| 0.911 referable AUC, 0.961 sight-threatening AUC, 0.741 QWK, 89.3% conformal coverage, 478 of 1,000 eyes go home (23 with missed referable disease), 522 go to a specialist | This repo, 7,026 held-out EyePACS eyes, `reports/evaluation.json` and `reports/workload.json` |
 | 0.878 macro AUC across eight ocular findings | This repo, 1,158 held-out ODIR-5K eyes, patient-level split |
 | 17 MB, half a second, no internet | The shipped ONNX graph and its browser runtime |
 | Rs 0 | What a charitable eye unit (e.g. LRBT) charges |

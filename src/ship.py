@@ -135,8 +135,6 @@ def main():
                 "referable_specificity": (dr.get("referable") or {}).get("specificity"),
                 "empirical_coverage": conf.get("empirical_coverage"),
                 "mean_set_size": conf.get("mean_set_size"),
-                "auto_cleared_fraction": conf.get("auto_cleared_fraction"),
-                "accuracy_on_auto_cleared": conf.get("accuracy_on_auto_cleared"),
                 "workload": dr.get("workload_per_1000"),
             }
         oc = ev.get("ocular_disease")

@@ -120,8 +120,10 @@ calibration.
   the same graph is run over the image and its three flips and the probabilities are
   averaged. `src/tta.py` is the experiment that justified the cost: it is the only
   honest accuracy lever left on four CPU cores — both backbones had converged by epoch
-  7 — and it moves the share of patients resolved without a specialist by six points at
-  the same accuracy on those cleared. The browser does the same four passes, because a
+  7 — and it moves the share of eyes left with a single possible grade by six points at
+  the same accuracy on those eyes. By the counter rule, 478 of 1,000 eyes go home
+  (23 of them with missed referable disease) and an ophthalmologist reads 522
+  (`src/workload.py`). The browser does the same four passes, because a
   conformal threshold calibrated on an average of four views is only valid for a system
   that reads four.
 - **Identical preprocessing in Python and JavaScript.** `app/app.js` reimplements

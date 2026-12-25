@@ -34,7 +34,7 @@ static and the model runs in the browser.
 Both suites run green in the repo and they are the gate:
 
 ```bash
-node src/apptest.js       # 26 assertions: screen, plan, hand over, follow up
+node src/apptest.js       # 28 assertions: screen, plan, hand over, follow up
 node src/offlinetest.js   # 10 assertions: it works with the network off
 ```
 

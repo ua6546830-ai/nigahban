@@ -12,6 +12,12 @@ const DR_GRADES = [
   { n: "Severe non-proliferative",   tri: "Red — urgent",    col: "r", act: "Ophthalmology within 2 weeks." },
   { n: "Proliferative",              tri: "Red — urgent",    col: "r", act: "Ophthalmology within 2 weeks." },
 ];
+/* Grades 0 and 1 both mean "come back in a year", so a set of {0, 1} looks
+   routine. It is not settled: the rule is that an eye goes home only when one
+   grade is left and it is 0 or 1. Here an ophthalmologist reads the photo. */
+const PHOTO_READ = { tri: "Amber — a doctor reads this photo", col: "a",
+  act: "Show this photograph to an ophthalmologist before the patient is reassured. If they agree, rescreen in 12 months." };
+const needsRead = r => r.worstGrade < 2 && r.drSet.length !== 1;
 const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
 
 /* Real Pakistani eye-care institutions. Contact details are deliberately
@@ -72,9 +78,9 @@ function cropRetina(img) {
    canonical orientation (the training transform flips and rotates freely),
    so these are four honest readings of the same eye.
 
-   This is not a flourish. On the held-out set it moves the share of patients
-   the system resolves without a specialist from 49.3% to 55.5% at the same
-   accuracy on those cleared, and the referable AUC from 0.903 to 0.911
+   This is not a flourish. On the held-out set it moves the share of eyes left
+   with a single possible grade from 49.3% to 55.5% at the same accuracy on
+   those eyes, and the referable AUC from 0.903 to 0.911
    (src/tta.py has the experiment). It also has to be done here: the
    conformal threshold shipped in model_meta.json was calibrated on the
    average of four views, and the 90% guarantee only holds for a system that
@@ -199,12 +205,12 @@ function showScreening(r) {
       <div class="headline">Image not gradable</div>
       <div class="act">No grade issued because ${esc(r.quality.reasons.join(", and "))}. Recapture; if it stays unreadable, refer anyway.</div>`;
   } else {
-    const G = DR_GRADES[r.worstGrade];
+    const G = needsRead(r) ? PHOTO_READ : DR_GRADES[r.worstGrade];
     v.style.borderTopColor = `var(--${G.col})`;
     const spread = r.drSet.length > 1
-      ? ` The model cannot separate grade ${r.drSet[0]} from grade ${r.drSet[r.drSet.length - 1]}, so this is planned at the worse one.` : "";
+      ? ` The model cannot separate grade ${r.drSet[0]} from grade ${r.drSet[r.drSet.length - 1]}${needsRead(r) ? "." : ", so this is planned at the worse one."}` : "";
     v.innerHTML = `<div class="tri" style="color:var(--${G.col})">${esc(G.tri)}</div>
-      <div class="headline">Grade ${r.grade} — ${esc(DR_GRADES[r.grade].n)}</div>
+      <div class="headline">${needsRead(r) ? "Grade 0 or 1 — not settled" : `Grade ${r.grade} — ${esc(DR_GRADES[r.grade].n)}`}</div>
       <div class="act">${esc(G.act)}${esc(spread)}</div>`;
   }
   renderLay(r);
@@ -214,7 +220,9 @@ function showScreening(r) {
   $("#confvals").innerHTML = DR_GRADES.map((g, i) =>
     `<span class="cv${r.drSet.includes(i) ? " in" : ""}">${i}</span>`).join("");
   $("#conftext").textContent = r.drSet.length === 1
-    ? `A single grade at ${Math.round((META.coverage_target || 0.9) * 100)}% guaranteed coverage — this screen resolves without a specialist.`
+    ? `A single grade at ${Math.round((META.coverage_target || 0.9) * 100)}% guaranteed coverage. ${r.worstGrade < 2
+        ? "It is grade 0 or 1, so this eye can go home with a yearly recall."
+        : "It is grade 2 or above, so this patient needs an ophthalmologist."}`
     : `${r.drSet.length} grades cannot be separated at ${Math.round((META.coverage_target || 0.9) * 100)}% guaranteed coverage. Conformal prediction flags this as one for a human to read.`;
 
   if (r.ocProbs) {
@@ -302,6 +310,10 @@ const LAY_UNSURE = {
   en: (a, b) => `The computer could not decide between stage ${a} and stage ${b}, so we are acting on the more serious one. A doctor needs to look at this photograph with their own eyes.`,
   ur: (a, b) => `کمپیوٹر درجہ ${a} اور درجہ ${b} کے درمیان فیصلہ نہیں کر سکا، اس لیے ہم زیادہ سنگین درجے کے حساب سے چل رہے ہیں۔ یہ تصویر ڈاکٹر کو اپنی آنکھ سے دیکھنی ہوگی۔`,
 };
+const LAY_READ_FIRST = {
+  en: "Let a doctor look at this photograph first. If they agree, come back for another one in a year.",
+  ur: "پہلے ڈاکٹر کو یہ تصویر دیکھنے دیں۔ اگر وہ بھی یہی کہیں تو ایک سال بعد دوبارہ تصویر بنوائیں۔",
+};
 const LAY_UNGRADED = {
   en: ["The photograph did not come out clear enough to read, so no result was given.",
        "This is a problem with the picture, not with your eye. Nothing has been found and nothing has been ruled out.",
@@ -322,6 +334,7 @@ function layLines(r, L) {
   const lines = LAY[r.worstGrade][L].slice();
   if (r.drSet.length > 1) {
     lines.splice(2, 0, LAY_UNSURE[L](r.drSet[0], r.drSet[r.drSet.length - 1]));
+    if (needsRead(r)) lines[lines.length - 1] = LAY_READ_FIRST[L];
   }
   return lines;
 }
@@ -370,7 +383,7 @@ A pharmacist has just screened a patient's retina. Your goal is NOT to issue a r
 
 Rules you must follow:
 - Call get_screening_result first, before anything else.
-- The calibrated prediction set, not the single grade, is the clinical truth. If the set spans several grades, plan for the WORST grade in it and say plainly that you did.
+- The calibrated prediction set, not the single grade, is the clinical truth. If the set spans several grades, plan for the WORST grade in it and say plainly that you did. If photo_must_be_read_by_ophthalmologist is true, an ophthalmologist must read the photograph even when the urgency is routine: say so in the script and make it the first follow-up.
 - Call search_clinics before naming any clinic, and name only clinics it returns. Never invent a clinic, an address, a phone number or an appointment time.
 - Choose somewhere the patient can actually reach and afford. Free and charitable hospitals come first unless the patient can clearly pay.
 - Treat the stated barrier as the real problem to solve. Do not restate the referral louder. If she cannot travel alone, the plan involves an escort. If cost is the barrier, the plan is a free hospital. If the patient feels fine, the plan addresses that retinopathy is painless.
@@ -395,6 +408,7 @@ function agentTools() {
           dr_prediction_set: screening.drSet,
           dr_prediction_set_meaning: screening.drSet.map(i => `${i}: ${DR_GRADES[i].n}`),
           worst_grade_in_set: screening.worstGrade,
+          photo_must_be_read_by_ophthalmologist: screening.drSet.length !== 1,
           coverage_guarantee: META.coverage_target || 0.9,
           probability_referable: +(screening.drProbs.slice(2).reduce((a, b) => a + b, 0)).toFixed(3),
           other_disease_top: screening.ocTop || null,
@@ -985,14 +999,16 @@ $("#run").addEventListener("click", async () => {
       d.sight_threatening_auc != null ? row("Sight-threatening disease, AUC", f3(d.sight_threatening_auc)) : "",
       row("Agreement with the grader (quadratic kappa)", f3(d.qwk)),
       row(`Prediction sets: coverage against a ${pc(ev.coverage_target)} target`, pc(d.empirical_coverage)),
-      row("Screens resolved without a specialist", pc(d.auto_cleared_fraction)),
-      row("Of those, graded correctly", pc(d.accuracy_on_auto_cleared)),
+      row("Sight-threatening eyes sent to an ophthalmologist", pc(d.workload.sensitivity_sight_threatening)),
+      row("Referable eyes sent to an ophthalmologist", pc(d.workload.sensitivity_referable)),
+      row("Eyes sent home, per 1,000", String(d.workload.sent_home)),
+      row("Of those, referable disease missed", String(d.workload.sent_home_missed_referable)),
       row("Eight ocular findings, macro AUC", f3(o.macro_auc)),
     ].join("");
     $("#howgoodnote").textContent =
       `Measured on ${d.n_test.toLocaleString()} held-out retinas and ${o.n_test.toLocaleString()} held-out ocular `
-      + `studies, neither seen in training or calibration. Per 1,000 screens it sends `
-      + `${d.workload.sent_to_ophthalmologist} to an ophthalmologist and settles the rest here. `
+      + `studies, neither seen in training or calibration. Of every 1,000 eyes, `
+      + `${d.workload.sent_to_ophthalmologist} go to an ophthalmologist. An eye goes home only when one grade is left and it is 0 or 1. `
       + `This is a triage aid, not a diagnosis: it has never been validated in a clinic and it is not an `
       + `approved medical device.`;
   } catch (e) {

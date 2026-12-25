@@ -84,9 +84,11 @@
     },
     "workload_per_1000": {
       "screens": 1000,
-      "sent_to_ophthalmologist": 445,
-      "resolved_without_a_specialist": 555,
-      "specialist_load_reduction_pct": 55.5
+      "sent_home": 478,
+      "sent_home_missed_referable": 23,
+      "sent_to_ophthalmologist": 522,
+      "sensitivity_referable": 0.8829,
+      "sensitivity_sight_threatening": 0.9653
     },
     "backbone": "mobilenetv3_large_100",
     "tta_views": 4
@@ -148,12 +150,6 @@
       "accuracy_if_no_deferral": 0.5518134715025906,
       "deferred_fraction": 0.7918825561312608,
       "n": 1158
-    },
-    "workload_per_1000": {
-      "screens": 1000,
-      "sent_to_ophthalmologist": 792,
-      "resolved_without_a_specialist": 208,
-      "specialist_load_reduction_pct": 20.8
     }
   },
   "artifacts": {

@@ -61,7 +61,7 @@ pt, yt = probs(m, RetinaDS("test"))
 q = C.calibrate(pv, yv, ALPHA)
 dr = full_report(yt, pt, ck["thresholds"])
 dr["conformal"] = C.evaluate(pt, yt, q)
-dr["workload_per_1000"] = C.workload(dr["conformal"])
+dr["workload_per_1000"] = C.workload(pt, yt, q)
 dr["backbone"] = "mobilenetv3_large_100"
 dr["tta_views"] = len(VIEWS)
 out["diabetic_retinopathy"] = dr
@@ -89,7 +89,6 @@ if os.path.exists(f"{OUT}/odir_best.pt"):
         "tta_views": len(VIEWS),
     }
     oc["conformal"] = C.evaluate(pt2, yt2, q2)
-    oc["workload_per_1000"] = C.workload(oc["conformal"])
     out["ocular_disease"] = oc
     print("ODIR macro AUC", round(mauc, 4), "| coverage",
           round(oc["conformal"]["empirical_coverage"], 3), flush=True)

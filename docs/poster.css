@@ -85,3 +85,9 @@ h1 em{font-style:normal;color:var(--lite)}
 #story .ft{bottom:152px}
 #story .ft .r{max-width:360px}
 #story .note{max-width:640px}
+/* air between blocks: the frame is full, so the type gives a little */
+#feed h1{font-size:78px;margin-top:14px!important}
+#feed .sub{font-size:32px;margin-top:18px}
+#story h1{font-size:82px;margin-top:22px!important}
+#story .sub{font-size:33px;margin-top:18px}
+.ur{line-height:1.8}

@@ -27,13 +27,13 @@ def fmt(v, pct=False, dp=1):
     return f"{v*100:.{dp}f}" if pct else f"{v:.{dp+2}f}"
 
 if ev:
-    dr = ev["dr"]["test"]; cf = ev["dr"]["conformal"]
+    dr = ev["diabetic_retinopathy"]; cf = dr["conformal"]; wl = dr["workload_per_1000"]; ref = dr["referable"]
     METRICS = [
-        ("Quadratic weighted kappa", fmt(dr.get("qwk"), dp=1).lstrip("0") or "—", "agreement with the human grade"),
-        ("Referable DR, AUC",        fmt(dr.get("referable_auc"), dp=1).lstrip("0"), "grade 2 and above"),
-        ("Sensitivity at 90% spec.", fmt(dr.get("referable_sens_at_90spec"), pct=True) + "%", "the screening operating point"),
-        ("Conformal coverage",       fmt(cf.get("coverage"), pct=True) + "%", f"target {int((1-cf.get('alpha',0.1))*100)}%, held on unseen data"),
-        ("Specialist load removed",  f"{cf.get('workload',{}).get('specialist_load_reduction_pct', 0):.0f}%", "of screens resolved without an ophthalmologist"),
+        ("Quadratic weighted kappa", fmt(dr["qwk"], dp=1), "agreement with the human grade"),
+        ("Referable DR, AUC",        fmt(ref["auc"], dp=1), "grade 2 and above"),
+        ("Sensitivity at 90% spec.", fmt(ref["sensitivity_at_90spec"], pct=True) + "%", "the screening operating point"),
+        ("Conformal coverage",       fmt(cf["empirical_coverage"], pct=True) + "%", f"against a {ev['coverage_target']*100:.0f}% target, on unseen data"),
+        ("Eyes sent home, per 1,000", str(wl["sent_home"]), f"{wl['sent_home_missed_referable']} of them had disease it missed"),
         ("Inference, mid-range CPU", "under 1 s", "offline, in the browser, no server"),
     ]
     STATUS = "Held-out EyePACS test set, 7,026 images, never seen in training or calibration."
@@ -43,7 +43,7 @@ else:
         ("Referable DR, AUC", "grade 2 and above"),
         ("Sensitivity at 90% spec.", "the screening operating point"),
         ("Conformal coverage", "target 90%, held on unseen data"),
-        ("Specialist load removed", "of screens resolved without an ophthalmologist"),
+        ("Eyes sent home, per 1,000", "an ophthalmologist reads the rest"),
         ("Inference, mid-range CPU", "offline, in the browser, no server"),
     ]]
     STATUS = "Training in progress — final figures pending."
@@ -132,7 +132,7 @@ html = f'''<!doctype html>
       {stat("~15", "ophthalmologists per million people", "SEVA Foundation / national press")}
       {stat("&gt;70%", "of diabetics in clinic studies had never had a retinal exam", "Pakistani single-centre studies")}
     </div>
-    <p style="margin:40px 0 0; font-size:27px; line-height:1.52; max-width:1420px; color:{INK}">Diabetic retinopathy is the leading cause of blindness in working-age adults, it is almost completely preventable when caught, and it is silent until it is not. Pakistan has no national screening programme. There is no cadre of screeners to build one with — but there are roughly eighty thousand pharmacies, and almost every person with diabetes walks into one every month.</p>
+    <p style="margin:40px 0 0; font-size:27px; line-height:1.52; max-width:1420px; color:{INK}">Diabetic retinopathy is the leading cause of blindness in working-age adults, it is almost completely preventable when caught, and it is silent until it is not. Pakistan has no national screening programme. There is no cadre of screeners to build one with — but there are tens of thousands of pharmacies, and almost every person with diabetes walks into one every month.</p>
   </div>
 
   <!-- the insight -->
@@ -144,7 +144,7 @@ html = f'''<!doctype html>
         <p style="margin:0; font-family:'Newsreader',Georgia,serif; font-size:60px; font-weight:400; font-style:italic; line-height:1.1; letter-spacing:-1.6px; color:{PAPER}">The algorithm was solved in 2016. The delivery never was.</p>
       </div>
       <div style="padding-top:46px">
-        <p style="margin:0 0 18px; font-size:24px; line-height:1.58; color:#C8D2D3">Gulshan et al. reached 90.3% sensitivity and 98.1% specificity on EyePACS-1 a decade ago. Nothing since has changed that. What has not been built is the part after the finding: a screen that reaches the patient, admits when it does not know, and follows the referral to its end.</p>
+        <p style="margin:0 0 18px; font-size:24px; line-height:1.58; color:#C8D2D3">Gulshan et al. reached 90.3% sensitivity and 98.1% specificity on EyePACS-1 a decade ago. Nothing since has changed that. What is still missing is the part after the finding: a screen that reaches the patient, admits when it does not know, and follows the referral to its end.</p>
         <p style="margin:0; font-size:19px; color:#7E9092; line-height:1.5">Gulshan V, et al. <i>JAMA</i>. 2016;316(22):2402–2410.</p>
       </div>
     </div>
@@ -156,7 +156,7 @@ html = f'''<!doctype html>
     {head("Three layers. Only the first one is a model.", 62, 1200)}
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:52px; margin:36px 0 0">
       {layer("THE SENSOR", "A grader that fits in a browser tab", "MobileNetV3 trained on 25,290 EyePACS images with an ordinal-smoothed objective, plus an eight-class ocular model on ODIR-5K split by patient. 17 MB of ONNX, graded on the device, in under a second, with no connection.", AMBER)}
-      {layer("THE RAILS", "Conformal prediction, not a softmax score", "Split conformal calibration returns the set of grades that cannot be ruled out, with coverage guaranteed on unseen data. A set of one is screened. A set of three is a patient the model has formally declined to grade, and that is a provable deferral policy rather than a threshold someone picked.", TEAL)}
+      {layer("THE RAILS", "Conformal prediction, not a softmax score", "Split conformal calibration returns the set of grades that cannot be ruled out, with coverage guaranteed on unseen data. A patient goes home only when one grade is left and it is 0 or 1. Every other eye goes to an ophthalmologist, including the ones the model has formally declined to grade.", TEAL)}
       {layer("THE AGENT", "A plan built around the barrier, not the diagnosis", "The agent reads the confidence set, searches real Pakistani eye hospitals, and writes an urgency, a named clinic with its true cost, a spoken script in Urdu, Sindhi, Punjabi or Pashto, and a referral letter. When the patient does not attend, it is told the plan failed and must not repeat it.", RUST)}
     </div>
   </div>
@@ -200,7 +200,7 @@ html = f'''<!doctype html>
     </div>
     <div style="text-align:right">
       <div style="background:{PAPER}; padding:14px; display:inline-block">{QR}</div>
-      <p style="margin:12px 0 0; font-size:17px; letter-spacing:2.2px; color:#6E7D7F">SCAN FOR THE LIVE DEMO</p>
+      <p style="margin:12px 0 0; font-size:17px; letter-spacing:2.2px; color:#6E7D7F">SCAN FOR THE PORTFOLIO</p>
     </div>
   </div>
 

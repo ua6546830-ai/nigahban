@@ -204,7 +204,7 @@
     },
   };
 
-  function followups(urgency, barrier) {
+  function followups(urgency, barrier, readFirst) {
     const b = barrier ? barrier.id : "none";
     if (urgency === "urgent") return [
       { day: 1, channel: "phone call", message: `Has the hospital visit been fixed for a day this week? If not, fix it on this call.${b === "escort" ? " Confirm who is going with them." : ""}` },
@@ -219,6 +219,7 @@
       { day: 60, channel: "phone call", message: "Confirm the ophthalmologist saw them and record the outcome." },
     ];
     return [
+      ...(readFirst ? [{ day: 3, channel: "phone call", message: "Has an ophthalmologist read the photograph? If not, get it read today. Tell the patient the answer, and raise a referral if they see grade 2 or above." }] : []),
       { day: 180, channel: "SMS", message: "Six-month reminder: sugar control is the eye treatment at this stage." },
       { day: 365, channel: "counter visit", message: "Yearly rescreen due. Photograph the same eye again." },
     ];
@@ -231,12 +232,15 @@
     const win = WINDOW[p.urgency][L];
     const fix = (FIX[p.barrierId] || FIX.none)[L](p.clinic);
     const unsure = p.set.length > 1;
+    const readFirst = unsure && p.urgency === "routine";
 
     if (L === "ur") {
       const out = [
         `آپ کی آنکھ کی تصویر ہم نے ابھی اسی مشین پر دیکھی ہے۔ اس میں ${seen} نظر آیا ہے۔`,
         unsure ? `مشین دو درجوں کے درمیان فیصلہ نہیں کر سکی، اس لیے ہم زیادہ سنگین درجے کے حساب سے چل رہے ہیں۔ یہ محفوظ طریقہ ہے۔` : ``,
-        p.urgency === "routine"
+        readFirst
+          ? `یہ تصویر پہلے آنکھوں کے ڈاکٹر دیکھیں گے، اور ہم آپ کو فون کر کے بتائیں گے۔ اگر وہ بھی یہی کہیں تو سال میں ایک بار یہ تصویر دوبارہ بنوائیں، اور شوگر قابو میں رکھیں۔`
+          : p.urgency === "routine"
           ? `ابھی آنکھوں کے ڈاکٹر کے پاس فوری جانے کی ضرورت نہیں۔ سال میں ایک بار یہ تصویر دوبارہ بنوائیں، اور شوگر قابو میں رکھیں — اس درجے پر شوگر کا قابو ہی آنکھ کا علاج ہے۔`
           : `آپ کو آنکھوں کے ڈاکٹر کو دکھانا ہے — ${win}۔`,
         p.urgency === "routine" ? `` : `جگہ یہ ہے:\n${p.clinic.name} — ${p.clinic.city}\n${p.clinic.costUr}`,
@@ -245,7 +249,7 @@
         p.urgency === "routine" ? `` : `اگر نہ گئے تو کیا ہوگا، یہ بھی سن لیں: ${p.urgency === "urgent"
           ? `اس درجے پر نظر اچانک جا سکتی ہے، اور جو نظر چلی جائے وہ واپس نہیں آتی۔ علاج موجود ہے، لیکن علاج نظر جانے سے پہلے ہوتا ہے۔`
           : `یہ درجہ آگے بڑھتا رہتا ہے اور کسی تکلیف کے بغیر بڑھتا ہے۔ ابھی علاج آسان ہے، بعد میں مشکل۔`}`,
-        `یہ تصویر کمپیوٹر نے پڑھی ہے، ڈاکٹر نے نہیں۔ یہ غلط بھی ہو سکتا ہے۔ اسی لیے ہم آپ کو ڈاکٹر کے پاس بھیج رہے ہیں۔`,
+        `یہ تصویر کمپیوٹر نے پڑھی ہے، ڈاکٹر نے نہیں۔ یہ غلط بھی ہو سکتا ہے۔${p.urgency === "routine" ? `` : ` اسی لیے ہم آپ کو ڈاکٹر کے پاس بھیج رہے ہیں۔`}`,
       ];
       return out.filter(Boolean).join("\n\n");
     }
@@ -253,7 +257,9 @@
     const out = [
       `We looked at the photograph of your eye here, on this machine, just now. It shows ${seen}.`,
       unsure ? `The machine could not decide between two stages, so we are working to the more serious one. That is the safe way round.` : ``,
-      p.urgency === "routine"
+      readFirst
+        ? `An eye doctor will look at this photograph first, and we will phone you with the answer. If they agree, have it taken again in a year, and keep your sugar controlled.`
+        : p.urgency === "routine"
         ? `You do not need an eye doctor urgently. Have this photograph taken again in a year, and keep your sugar controlled — at this stage sugar control is the eye treatment.`
         : `You need to be seen by an eye doctor — ${win}.`,
       p.urgency === "routine" ? `` : `The place is:\n${p.clinic.name} — ${p.clinic.city}\n${p.clinic.costEn}`,
@@ -262,7 +268,7 @@
       p.urgency === "routine" ? `` : `Hear what happens if you do not go: ${p.urgency === "urgent"
         ? `at this stage sight can go suddenly, and sight that goes does not come back. There is treatment, but treatment happens before the sight goes, not after.`
         : `this stage keeps moving, and it moves without hurting. It is easy to treat now and hard to treat later.`}`,
-      `A computer read this photograph, not a doctor. It can be wrong. That is exactly why we are sending you to a doctor.`,
+      `A computer read this photograph, not a doctor. It can be wrong.${p.urgency === "routine" ? `` : ` That is exactly why we are sending you to a doctor.`}`,
     ];
     return out.filter(Boolean).join("\n\n");
   }
@@ -281,6 +287,7 @@
       ``,
       `Referred for: ${p.urgency === "urgent" ? "URGENT ophthalmology assessment (within 2 weeks)"
         : p.urgency === "referable" ? "Ophthalmology assessment within 4–8 weeks"
+        : p.set.length > 1 ? "Reading of the photograph by an ophthalmologist. Routine annual rescreen if they agree"
         : "Routine annual rescreen — no referral required at this time"}`,
       ``,
       `AI SCREENING OUTPUT — NOT A DIAGNOSIS`,
@@ -369,7 +376,9 @@
           ? `The set spans grades ${screening.drSet.join(" and ")}, so the model is formally undecided and the plan takes the worse of them. `
           : `The set is a single grade, so the model resolved this one on its own. `) +
         (urgency === "routine"
-          ? `No referral is raised; the plan is a rescreen and sugar control.`
+          ? (screening.drSet.length > 1
+            ? `An ophthalmologist reads the photograph first. If they agree, the plan is a rescreen and sugar control.`
+            : `No referral is raised; the plan is a rescreen and sugar control.`)
           : `${clinic.name} was chosen because it is ${pick.nearby ? "in the patient's own city" : "the nearest listed service"} and ${clinic.cost === "private" ? "the only option on file" : "it is " + clinic.cost}.`),
       barrier_strategy: barrier
         ? `The barrier recorded was ${barrier.en}. ${p.barrierPlanEn}`
@@ -377,7 +386,7 @@
       patient_script_native: nativeIsUrdu ? script("ur", p) : script("en", p),
       patient_script_english: script("en", p),
       referral_letter: letter(p),
-      followups: followups(urgency, barrier),
+      followups: followups(urgency, barrier, screening.drSet.length > 1),
     };
     step("✓", `wrote the <b>care plan</b> — ${urgency}, ${out.followups.length} follow-ups`);
     return out;

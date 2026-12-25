@@ -232,7 +232,7 @@ S.append(slide("S5.dc.html", 5, "It is allowed to say I do not know", "The rails
 {head(f'It is allowed to say {em("&ldquo;I don&rsquo;t know.&rdquo;", False)}', False, 72, 1.04, -2.4)}
 {sub("Most screening AI returns one grade and a confidence score nobody can check. Nigahban returns the <b style='color:#10131C; font-weight:600'>set</b> of grades it cannot rule out, with a coverage guarantee that holds on data it has never seen.", False, 36, 28)}
 <div style="display:flex; flex-direction:column; gap:28px; margin-top:38px">
-{iconrow("&#10003;", GREEN, "&#123;2&#125; &mdash; one grade", "The model is sure. Screened at the counter, no specialist needed.", False, 28, 46, 37)}
+{iconrow("&#10003;", GREEN, "&#123;0&#125; &mdash; one grade", "Only grade 0 is left. This patient goes home and comes back in a year.", False, 28, 46, 37)}
 {iconrow("&times;", RED, "&#123;1, 2, 3&#125; &mdash; three grades", "The model has formally declined to grade this eye. A human reads it.", False, 28, 46, 37)}
 </div>
 {bigstat(RAILS_STAT, RAILS_LABEL, False)}''',

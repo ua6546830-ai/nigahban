@@ -10,7 +10,7 @@
    below; a new deploy ships a new VERSION, the old cache is dropped on
    activate, and nothing in between is a stale-model risk.
 */
-const VERSION = 'nigahban-v2';
+const VERSION = 'nigahban-v3';
 
 /* The shell: enough to open the app, show the interface and say what is
    happening, even before a single model byte has arrived. */

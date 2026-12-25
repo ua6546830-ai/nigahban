@@ -80,6 +80,16 @@ function serve() {
   ok('quality and timing measured', /ms/.test(meta));
   await pg.screenshot({ path: path.join(SHOT, 'apptest-1-screen.png'), fullPage: true });
 
+  // --- 3b. an unsettled {0, 1} eye is not waved through as routine
+  const g1 = btns.findIndex(t => t === 'Grade 1');
+  await pg.click(`#samples button:nth-child(${g1 + 1})`);
+  await pg.waitForFunction('!document.querySelector("#run").disabled', { timeout: 30000 });
+  await pg.click('#run');
+  await pg.waitForFunction('/grade 1/i.test(document.querySelector("#truth").textContent)', { timeout: 120000 });
+  const v1 = (await pg.textContent('#verdict')).replace(/\s+/g, ' ').trim();
+  ok('grades 0 and 1 unseparated: a doctor reads the photo', /doctor reads/i.test(v1) && !/green/i.test(v1), v1.slice(0, 90));
+  ok('the performance panel states the counter rule', hg.includes('478') && hg.includes('96.5%'), hg.join(' | '));
+
   // --- 4. the ungradable eye must be refused, not graded
   const ui = btns.indexOf('Ungradable');
   if (ui >= 0) {

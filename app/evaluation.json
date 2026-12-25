@@ -11,13 +11,13 @@
     "referable_specificity": null,
     "empirical_coverage": 0.8926843153999431,
     "mean_set_size": 1.4830629091944207,
-    "auto_cleared_fraction": 0.5549387987475093,
-    "accuracy_on_auto_cleared": 0.8733008463708644,
     "workload": {
       "screens": 1000,
-      "sent_to_ophthalmologist": 445,
-      "resolved_without_a_specialist": 555,
-      "specialist_load_reduction_pct": 55.5
+      "sent_home": 478,
+      "sent_home_missed_referable": 23,
+      "sent_to_ophthalmologist": 522,
+      "sensitivity_referable": 0.8829,
+      "sensitivity_sight_threatening": 0.9653
     }
   },
   "ocular": {

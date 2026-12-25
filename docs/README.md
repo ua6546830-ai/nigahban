@@ -8,7 +8,11 @@ hand that the pipeline already computes.
 | --- | --- |
 | `nigahban-briefing.pdf` | **The briefing document.** 9 pages, A4 portrait. Idea, problem, what it does, what it covers, how it works, validation, safety, trust, limits, regulatory position, 11 numbered references. |
 | `brief.html` / `brief.css` | Its source. Edit these, not the PDF. |
-| `healthacon-form.md` | **The HealthaCon / PharmEvo submission text.** Every field written to length and ready to paste, plus a bank of spare answers for fields the form may ask that aren't listed. |
+| `healthacon-3000.txt` | **The whole project in one block, 2,954 characters,** for a form with a single ≤3,000-character description field. The only file here with a hard limit on it, so it lives on its own. |
+| `nigahban-healthacon.pdf` | **The submission as a PDF.** The one block, every field with its measured length, the founder answers, and the spare-answer bank. |
+| `healthacon-form.md` | The same thing as markdown, for pasting. |
+| `healthacon_build.py` | Writes both of the two above from one source, measuring every character count rather than claiming it. Edit this, not them. |
+| `healthacon.html` / `healthacon.css` | The generated print document and its extra styles. |
 | `nigahban-poster-feed-1080x1350.png` | **The Instagram feed poster.** |
 | `nigahban-poster-story-1080x1920.png` | **The Instagram story poster.** |
 | `poster.html` / `poster.css` | Their source. Both frames come out of one file. |
@@ -22,9 +26,15 @@ hand that the pipeline already computes.
 ```bash
 cd docs
 node build.js brief        # -> nigahban-briefing.pdf
+python3 healthacon_build.py && node build.js healthacon   # -> nigahban-healthacon.pdf
 node shootposter.js        # -> both PNGs
 node fit.js brief          # check nothing overflows a page
 ```
+
+`healthacon_build.py` prints the measured length of every field as it writes them,
+including how much headroom the 3,000-character block has left. The briefing is a
+fixed-page document, so `fit.js` applies to it; the submission flows and Chromium
+paginates it, so it does not.
 
 `fit.js` prints the slack in pixels at the bottom of every page. A negative
 number means content is running past the margin and the PDF will spill onto an

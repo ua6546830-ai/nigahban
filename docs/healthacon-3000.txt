@@ -1,0 +1,25 @@
+NIGAHBAN (نگہبان, "guardian") — offline AI that screens for diabetic retinopathy at the pharmacy counter.
+
+THE PROBLEM
+Four of diabetic retinopathy's five stages are silent. By the time it is noticed, the treatment window has usually closed. Pakistan has the highest adult diabetes prevalence in the world — 31.4%, about 34.5 million adults (IDF Diabetes Atlas, 11th ed., 2025) — and roughly 15 ophthalmologists per million people, nearly all urban. Laser and anti-VEGF therapy exist here. What is missing is the first look at the back of the eye, and it costs a specialist's time, one patient at a time.
+
+THE SOLUTION
+Nigahban puts the first look where the patient already goes every month. A fundus photo from a low-cost handheld camera is read on the pharmacy's own laptop by two models: a 5-grade diabetic retinopathy model and an 8-class ocular model (glaucoma, cataract, AMD, hypertensive retinopathy, pathological myopia). Both run in the browser with the network switched off; each eye is read four times and averaged, in under a second.
+
+The output is not a number to interpret: a full-screen patient panel in Urdu or English, a referral urgency, a follow-up date, and a register flagging who is overdue and who needs a call today.
+
+WHAT IS NEW
+1. It is genuinely offline. Two 17 MB models run in-browser; the test suite loads the page with the network disabled and grades an eye. No server, no account, no upload, so patient images cannot leak — not as a policy, as an architecture.
+2. It refuses. A conformal-prediction layer gives every reading a confidence set with a 90% coverage guarantee; when that set is too wide to act on, the tool says a specialist is needed. A calibrated "I don't know" is what makes AI safe in non-specialist hands.
+
+VALIDATION (held-out test data, written by script, not typed)
+7,026 EyePACS eyes: referable-retinopathy AUC 0.911; sensitivity 75.9% at 90% specificity; sight-threatening AUC 0.961; QWK 0.741; conformal coverage 89.3% against a 90% target; 55.5% resolved at the counter at 87.3% accuracy on those resolved. 1,158 ODIR-5K eyes: macro AUC 0.878. Per 1,000 screenings: 555 answered at the counter, 445 referred.
+
+IMPACT
+Specialist time is the scarce resource in Pakistani eye care, and Nigahban uses none of it until a patient needs it. With no per-screening cost, no connectivity and no extra trip, finding one case of referable retinopathy costs the price of the photograph.
+
+STATUS, STATED HONESTLY
+Working prototype, open-source, 36 automated browser assertions passing, including a full offline run. No prospective study, no Pakistani cohort, no camera trial yet; a single-site pilot is the next milestone. An unregistered research prototype under DRAP's Medical Devices Rules 2017. The tool states on screen that it is a screening check, not a diagnosis.
+
+Built solo by Dr Uzair Ahmad, Pharm.D (Karachi). Seeking a clinical co-founder and a pilot partner.
+github.com/ua6546830-ai/nigahban

@@ -1,0 +1,47 @@
+/* The submission document. Inherits everything from brief.css; this file
+   only adds the field block — a labelled box that shows its own measured
+   length, so the person pasting can see at a glance whether it fits. */
+.cov{margin-bottom:7mm}
+.cov .mark{width:14mm;height:14mm;border-radius:4mm;background:var(--blue);
+  position:relative;margin-bottom:6mm}
+.cov .mark::before,.cov .mark::after{content:"";position:absolute;background:#fff;border-radius:.7mm}
+.cov .mark::before{left:45%;right:45%;top:22%;bottom:22%}
+.cov .mark::after{top:45%;bottom:45%;left:22%;right:22%}
+.cov h1{font-size:30pt;margin-bottom:4mm}
+.cov h1 span{color:var(--blue)}
+.cov .lede{max-width:150mm;margin-bottom:3mm}
+
+.fld{border:.3mm solid var(--line);border-radius:2.6mm;overflow:hidden;margin:0 0 4.4mm;
+  background:#fff;break-inside:avoid}
+.fld.big{border-color:var(--blue);border-width:.45mm}
+.fh{display:flex;align-items:baseline;gap:3mm;padding:2.6mm 4mm;background:#f5f6fa;
+  border-bottom:.3mm solid var(--line)}
+.fld.big .fh{background:var(--blue);border-bottom:none}
+.fn{font:700 8.6pt/1 M,monospace;color:var(--blue);letter-spacing:.06em;flex:none}
+.fld.big .fn{color:#fff}
+.ft{font:600 10pt/1.2 P,sans-serif;letter-spacing:-.01em;color:var(--ink);flex:1}
+.fld.big .ft{color:#fff}
+.ft i{font:400 8.4pt/1 I,sans-serif;color:var(--mute);font-style:italic}
+.fld.big .ft i{color:#d4ddff}
+.fc{font:500 7.6pt/1 M,monospace;color:var(--mute);white-space:nowrap;flex:none}
+.fld.big .fc{color:#fff}
+.fb{padding:3.2mm 4mm}
+.fb p{margin:0 0 2.4mm;font-size:9.8pt;line-height:1.46}
+.fb p:last-child{margin-bottom:0}
+
+.page .fld:last-of-type{margin-bottom:0}
+
+/* ------------------------------------------------------------------
+   This document flows: Chromium decides where the pages break, and
+   draws the running head and foot in the page margin. A field block
+   is never split across a break.                                    */
+@page{size:A4 portrait;margin:19mm 17mm 16mm}
+body.flow{background:#fff;padding:0}
+body.flow .cov{margin-bottom:9mm}
+.ch{margin-bottom:7mm}
+.ch>.eb{display:block;padding-bottom:1.8mm;margin-bottom:4mm;
+  border-bottom:.35mm solid var(--blue)}
+.ch .lede{margin-bottom:4mm}
+.ch h3{margin:0 0 2.4mm}
+.fld{break-inside:avoid;page-break-inside:avoid}
+.sign{break-inside:avoid}

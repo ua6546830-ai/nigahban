@@ -104,6 +104,14 @@ Headline metrics are written to `reports/evaluation.json` by `src/finalize.py`, 
 held-out test splits, which are never seen in training, threshold fitting or conformal
 calibration.
 
+**The EyePACS split is by eye, not by patient.** For 5,038 of the 7,026 test eyes the
+same patient's other eye is in the training set. `src/patients.py` repeats the scores on
+the 1,988 eyes whose patient is not: referable AUC is unchanged at 0.911, sight-threatening
+AUC falls from 0.961 to 0.942, and the counter rule sends 94.4% of sight-threatening eyes
+(85 of 90) to a doctor. Counted by patient, with both eyes checked (719 patients), 327 of
+1,000 go home, 312 need only their photographs read by a doctor and 362 are referred in
+person; 11 of 1,000 go home with missed referable disease.
+
 ## Design decisions worth defending
 
 - **Screening metrics, not accuracy.** Accuracy is meaningless at 73% grade-0

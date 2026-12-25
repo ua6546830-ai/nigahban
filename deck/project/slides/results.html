@@ -16,10 +16,12 @@
 <div class="row top" style="gap:34px; align-items:center; padding-top:20px"><p class="fig" style="font-size:76px; width:270px">0.741</p><div class="col" style="gap:4px; width:560px"><h3 style="font-size:29px">Agreement with human graders</h3><p class="soft" style="font-size:25px">Quadratic weighted kappa, five grades</p></div></div>
 </div>
 </div>
-<p class="source">7,026 EyePACS eyes held out from training, tuning and calibration. Code and results are public on GitHub.</p>
+<p class="source">7,026 held-out EyePACS eyes. On the 1,988 whose patient was never in training: AUC 0.911 and 0.942.</p>
 <aside>On seven thousand eyes it had never seen, the rule sent ninety-six and a half percent of sight-threatening disease to a doctor, and eighty-eight percent of everything that needed a referral.
 
 The third number is the price. We send home fifty-six percent of the people who did not need a doctor, so the others get a visit they could have avoided. A false alarm costs a visit. A miss can cost an eye.
+
+If asked whether the test is clean: the test eyes were never in training, but for most of them the same patient’s other eye was. On the one thousand nine hundred and eighty-eight eyes from patients the model never met, referable AUC is the same, zero point nine one one, and sight-threatening falls to zero point nine four two.
 
 If asked for one operating point: at ninety percent specificity, sensitivity is seventy-five point nine percent.
 

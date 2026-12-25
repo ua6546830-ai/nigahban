@@ -270,14 +270,14 @@ slide("workload",f'''
 </div>
 <div class="row push" style="gap:64px">
 <div class="col top grow"><h3>The counter rule</h3><p class="soft">Only a single grade of 0 or 1 goes home. An ophthalmologist reads every other eye.</p></div>
-<div class="col top grow"><h3>What it saves</h3><p class="soft">An ophthalmologist reads 522 eyes instead of 1,000. That nearly doubles how many patients each one can cover.</p></div>
+<div class="col top grow"><h3>By patient, with both eyes checked</h3><p class="soft">327 of 1,000 go home. Each ophthalmologist can cover about one and a half times as many patients.</p></div>
 </div>
-<p class="source">Scaled from 7,026 held-out EyePACS eyes, where 19.6% had referable disease. Pakistani results may differ.</p>
+<p class="source">7,026 held-out EyePACS eyes, 19.6% referable; 719 patients with both eyes. Pakistani results may differ.</p>
 ''','''Every dot is an eye. Blue goes home. Amber goes to a doctor because the model is not sure. Black goes because it is sure there is disease. Red is what we got wrong: twenty-three in a thousand went home with disease that needed a referral.
 
 I am showing you the red dots on purpose. Without screening, all of the people with disease go home.
 
-So the answer for a health ministry is this: for every thousand eyes, a specialist reads five hundred and twenty-two. That is close to twice the reach from the same number of doctors.''')
+A person has two eyes, and goes home only if both are clear. Counted that way, about a third of patients go home, and eleven in a thousand go home with missed disease. The other two thirds need a doctor, but nearly half of those need only their photographs read. So the same doctors can cover about one and a half times as many people.''')
 
 # 13 ------------------------------------------------------------- results
 roc=json.load(open(ROOT/"roc.json"));W=600
@@ -306,10 +306,12 @@ slide("results",f'''
 {met("0.741","Agreement with human graders","Quadratic weighted kappa, five grades")}
 </div>
 </div>
-<p class="source">7,026 EyePACS eyes held out from training, tuning and calibration. Code and results are public on GitHub.</p>
+<p class="source">7,026 held-out EyePACS eyes. On the 1,988 whose patient was never in training: AUC 0.911 and 0.942.</p>
 ''','''On seven thousand eyes it had never seen, the rule sent ninety-six and a half percent of sight-threatening disease to a doctor, and eighty-eight percent of everything that needed a referral.
 
 The third number is the price. We send home fifty-six percent of the people who did not need a doctor, so the others get a visit they could have avoided. A false alarm costs a visit. A miss can cost an eye.
+
+If asked whether the test is clean: the test eyes were never in training, but for most of them the same patient’s other eye was. On the one thousand nine hundred and eighty-eight eyes from patients the model never met, referable AUC is the same, zero point nine one one, and sight-threatening falls to zero point nine four two.
 
 If asked for one operating point: at ninety percent specificity, sensitivity is seventy-five point nine percent.
 

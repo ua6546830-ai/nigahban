@@ -94,9 +94,9 @@ FIELDS = [
 
     ("8", "Impact", "≈110 words",
      "If a pharmacy screens 20 patients with diabetes a month, the held-out figures say "
-     "about 10 of them go home with a routine recall and about 10 are referred.\n\n"
+     "about 7 go home with a yearly recall, about 6 need only their photographs read by a doctor, and about 7 are referred in person.\n\n"
      "The scarce resource in Pakistani eye care is specialist time, and with Nigahban "
-     "a specialist reads 522 eyes in place of 1,000. Because the tool costs nothing "
+     "each specialist can cover about one and a half times as many patients. Because the tool costs nothing "
      "to run per screening, needs no connectivity and adds no trip for the patient, the "
      "cost of finding one case of referable retinopathy falls to the price of the "
      "photograph.\n\n"

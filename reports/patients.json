@@ -1,0 +1,132 @@
+{
+  "eyes_all": {
+    "eyes": 7026,
+    "referable_auc": 0.911,
+    "sight_threatening_auc": 0.961,
+    "coverage": 0.893,
+    "referable_sent": {
+      "k": 1214,
+      "n": 1375,
+      "share": 0.8829,
+      "ci95": [
+        0.865,
+        0.899
+      ]
+    },
+    "sight_threatening_sent": {
+      "k": 306,
+      "n": 317,
+      "share": 0.9653,
+      "ci95": [
+        0.939,
+        0.981
+      ]
+    }
+  },
+  "eyes_other_eye_in_training": {
+    "eyes": 5038,
+    "referable_auc": 0.91,
+    "sight_threatening_auc": 0.968,
+    "coverage": 0.892,
+    "referable_sent": {
+      "k": 855,
+      "n": 971,
+      "share": 0.8805,
+      "ci95": [
+        0.859,
+        0.899
+      ]
+    },
+    "sight_threatening_sent": {
+      "k": 221,
+      "n": 227,
+      "share": 0.9736,
+      "ci95": [
+        0.944,
+        0.988
+      ]
+    }
+  },
+  "eyes_patient_not_in_training": {
+    "eyes": 1988,
+    "referable_auc": 0.911,
+    "sight_threatening_auc": 0.942,
+    "coverage": 0.895,
+    "referable_sent": {
+      "k": 359,
+      "n": 404,
+      "share": 0.8886,
+      "ci95": [
+        0.854,
+        0.916
+      ]
+    },
+    "sight_threatening_sent": {
+      "k": 85,
+      "n": 90,
+      "share": 0.9444,
+      "ci95": [
+        0.876,
+        0.976
+      ]
+    }
+  },
+  "patients_both_eyes": {
+    "patients": 719,
+    "referable_prevalence": 0.239,
+    "home": {
+      "k": 235,
+      "n": 719,
+      "share": 0.3268,
+      "ci95": [
+        0.294,
+        0.362
+      ]
+    },
+    "photo_read_by_doctor": {
+      "k": 224,
+      "n": 719,
+      "share": 0.3115,
+      "ci95": [
+        0.279,
+        0.346
+      ]
+    },
+    "referred_in_person": {
+      "k": 260,
+      "n": 719,
+      "share": 0.3616,
+      "ci95": [
+        0.327,
+        0.397
+      ]
+    },
+    "home_missed": {
+      "k": 8,
+      "n": 719,
+      "share": 0.0111,
+      "ci95": [
+        0.006,
+        0.022
+      ]
+    },
+    "referable_sent": {
+      "k": 164,
+      "n": 172,
+      "share": 0.9535,
+      "ci95": [
+        0.911,
+        0.976
+      ]
+    },
+    "sight_threatening_sent": {
+      "k": 40,
+      "n": 41,
+      "share": 0.9756,
+      "ci95": [
+        0.874,
+        0.996
+      ]
+    }
+  }
+}

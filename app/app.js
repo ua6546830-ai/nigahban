@@ -56,20 +56,50 @@ function cropRetina(img) {
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const o = (j * w + i) * 4;
-    if (0.299 * d[o] + 0.587 * d[o + 1] + 0.114 * d[o + 2] > 12) {
+    if (((19595 * d[o] + 38470 * d[o + 1] + 7471 * d[o + 2] + 32768) >> 16) > 12) {
       if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j;
     }
   }
   if (x1 < 0 || x1 - x0 < 32 || y1 - y0 < 32) { x0 = 0; y0 = 0; x1 = w - 1; y1 = h - 1; }
   const cw = x1 - x0 + 1, ch = y1 - y0 + 1, s = Math.max(cw, ch);
   const sq = document.createElement("canvas"); sq.width = sq.height = s;
-  const sx = sq.getContext("2d"); sx.fillStyle = "#000"; sx.fillRect(0, 0, s, s);
+  const sx = sq.getContext("2d", { willReadFrequently: true }); sx.fillStyle = "#000"; sx.fillRect(0, 0, s, s);
   sx.drawImage(c, x0, y0, cw, ch, Math.floor((s - cw) / 2), Math.floor((s - ch) / 2), cw, ch);
-  const a = document.createElement("canvas"); a.width = a.height = 256;
-  a.getContext("2d").drawImage(sq, 0, 0, 256, 256);
+  const small = resample(resample(sx.getImageData(0, 0, s, s), 256), 224);
   const b = document.createElement("canvas"); b.width = b.height = 224;
-  b.getContext("2d").drawImage(a, 0, 0, 224, 224);
+  b.getContext("2d").putImageData(small, 0, 0);
   return b;
+}
+/* Shrink a square picture the way Pillow and torchvision do: a triangle filter
+   as wide as the shrink factor, across then down, rounded to bytes after each.
+   Canvas drawImage skips source pixels when it shrinks this far. That was enough
+   to change the possible grades on 15 eyes in 100, so the app did not behave
+   like the system that was tested. */
+function resample(src, n) {
+  const w = src.width, scale = Math.max(w / n, 1), from = [], weights = [];
+  for (let i = 0; i < n; i++) {
+    const mid = (i + 0.5) * w / n;
+    const lo = Math.max(0, Math.floor(mid - scale + 0.5)), hi = Math.min(w, Math.floor(mid + scale + 0.5));
+    const k = []; let sum = 0;
+    for (let j = lo; j < hi; j++) { const v = Math.max(0, 1 - Math.abs((j + 0.5 - mid) / scale)); k.push(v); sum += v; }
+    from.push(lo); weights.push(k.map(v => v / sum));
+  }
+  const across = new Uint8ClampedArray(n * w * 4), out = new ImageData(n, n);
+  for (let y = 0; y < w; y++) for (let x = 0; x < n; x++) for (let c = 0; c < 3; c++) {
+    let v = 0; const k = weights[x]; let o = (y * w + from[x]) * 4 + c;
+    for (let j = 0; j < k.length; j++, o += 4) v += k[j] * src.data[o];
+    across[(y * n + x) * 4 + c] = v;
+  }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const k = weights[y], to = (y * n + x) * 4;
+    for (let c = 0; c < 3; c++) {
+      let v = 0, o = (from[y] * n + x) * 4 + c;
+      for (let j = 0; j < k.length; j++, o += n * 4) v += k[j] * across[o];
+      out.data[to + c] = v;
+    }
+    out.data[to + 3] = 255;
+  }
+  return out;
 }
 /* flip: 0 none, 1 horizontal, 2 vertical, 3 both.
 
@@ -220,10 +250,10 @@ function showScreening(r) {
   $("#confvals").innerHTML = DR_GRADES.map((g, i) =>
     `<span class="cv${r.drSet.includes(i) ? " in" : ""}">${i}</span>`).join("");
   $("#conftext").textContent = r.drSet.length === 1
-    ? `A single grade at ${Math.round((META.coverage_target || 0.9) * 100)}% guaranteed coverage. ${r.worstGrade < 2
+    ? `A single grade at ${Math.round((META.coverage_target || 0.9) * 100)}% target coverage. ${r.worstGrade < 2
         ? "It is grade 0 or 1, so this eye can go home with a yearly recall."
         : "It is grade 2 or above, so this patient needs an ophthalmologist."}`
-    : `${r.drSet.length} grades cannot be separated at ${Math.round((META.coverage_target || 0.9) * 100)}% guaranteed coverage. Conformal prediction flags this as one for a human to read.`;
+    : `${r.drSet.length} grades cannot be separated at ${Math.round((META.coverage_target || 0.9) * 100)}% target coverage. Conformal prediction flags this as one for a human to read.`;
 
   if (r.ocProbs) {
     bars($("#ocbars"), OCMETA.classes || [], r.ocProbs, r.ocSet || []);

@@ -28,10 +28,11 @@ import sys
 import numpy as np
 import onnxruntime as ort
 import torch
-from PIL import Image
+import pyarrow.parquet as pq
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
+RAW_TEST = os.environ.get("NIGAHBAN_TEST_PARQUET", "/tmp/claude-0/s/453496263570/scratchpad/data/raw/test-00000-of-00001.parquet")
 APP = os.path.join(ROOT, "app")
 sys.path.insert(0, HERE)
 from data import CACHE, eval_tf          # noqa: E402
@@ -146,9 +147,15 @@ def main():
                         "focus": round(float(Q[j, 2]), 1)},
         })
 
+    # The original photograph, not the 256-pixel cache: shrinking and re-saving
+    # it moved the probabilities enough to change what the demo shows.
+    raw, i = {p["test_index"]: None for p in picks}, 0
+    for b in pq.ParquetFile(RAW_TEST).iter_batches(batch_size=200, columns=["image"]):
+        for r in b.column(0).field("bytes"):
+            if i in raw: raw[i] = r.as_py()
+            i += 1
     for p in picks:
-        im = Image.fromarray(np.ascontiguousarray(x[p["test_index"]]))
-        im.save(os.path.join(APP, p["file"]), quality=92)
+        with open(os.path.join(APP, p["file"]), "wb") as f: f.write(raw[p["test_index"]])
         print(f"  wrote app/{p['file']}  (test #{p['test_index']}, truth {p['truth']}, {p['role']})")
 
     json.dump({"source": "EyePACS held-out test split, never seen in training or calibration",

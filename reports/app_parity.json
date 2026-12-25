@@ -1,0 +1,13 @@
+{
+ "eyes": 7026,
+ "same_set": 0.972,
+ "home_pipeline": 0.4775,
+ "home_app": 0.4842,
+ "coverage_app": 0.8918,
+ "missed_pipeline": 161,
+ "missed_app": 164,
+ "referable": 1375,
+ "sent_severe_app": 305,
+ "severe": 317,
+ "gradable": 0.9818
+}
